@@ -3,162 +3,321 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#030914" />
     <title>Civil & Interior | AI TAGS INNOVATION</title>
     <link rel="stylesheet" href="style.css" />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/jsm/"
+        }
+      }
+    </script>
   </head>
-  <body>
+
+  <body class="civil-page">
+    <div id="scrollProgress"></div>
+
+    <button id="backToTop" aria-label="Back to top">↑</button>
     <header class="header">
-      <div class="logo">AI TAGS <span>INNOVATION</span></div>
+      <a href="index.html" class="logo">AI TAGS <span>INNOVATION</span></a>
       <nav class="navbar">
         <a href="index.html">Home</a>
         <a href="#civil-services">Services</a>
+        <a href="#civil-projects">Projects</a>
         <a href="#contact">Contact</a>
       </nav>
+      <a href="#contact" class="civil-nav-cta">Get a Quote ↗</a>
     </header>
 
-    <section class="civil-hero">
-      <div class="civil-hero-glow"></div>
+    <main>
+      <!-- HERO -->
+      <section class="civil-hero">
+        <div class="civil-hero-grid"></div>
+        <div class="civil-hero-glow"></div>
 
-      <div class="civil-hero-content">
-        <span class="civil-tag">AI TAGS INNOVATION · CIVIL DIVISION</span>
+        <div class="civil-hero-content">
+          <span class="civil-tag">AI TAGS INNOVATION / CIVIL DIVISION</span>
 
-        <h1>
-          DESIGNING<br />
-          <span>YOUR FUTURE</span>
-        </h1>
+          <h1>
+            WE DESIGN.<br />
+            WE BUILD.<br />
+            <span>YOU LIVE.</span>
+          </h1>
 
-        <p class="civil-subtitle">BUILDING SPACES. CREATING BETTER LIVING.</p>
+          <p class="civil-subtitle">ENGINEERING TOMORROW'S SPACES.</p>
 
-        <p class="civil-description">
-          Professional construction, modern interiors and intelligent
-          architectural planning for tomorrow's spaces.
-        </p>
+          <div class="civil-hero-actions">
+            <a href="#civil-services" class="civil-explore-btn"
+              >EXPLORE SERVICES ↗</a
+            >
+            <a href="#contact" class="civil-secondary-btn">START A PROJECT</a>
+          </div>
 
-        <a href="#civil-services" class="civil-explore-btn">
-          EXPLORE OUR SERVICES ↗
-        </a>
-      </div>
-
-      <div class="civil-hero-visual">
-        <div class="building-orbit orbit-a"></div>
-        <div class="building-orbit orbit-b"></div>
-        <div class="civil-light-beam beam-one"></div>
-        <div class="civil-light-beam beam-two"></div>
-        <canvas id="civilBuildingCanvas"></canvas>
-        <div class="civil-floating-label">
-          <span>🏗️</span>
-          <div>
-            <strong>SMART CONSTRUCTION</strong>
-            <small>Building Tomorrow</small>
+          <div class="civil-hero-meta">
+            <span>01 — CONSTRUCTION</span>
+            <span>02 — INTERIOR DESIGN</span>
+            <span>03 — ARCHITECTURAL PLANNING</span>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section id="civil-services" class="services-section">
-      <div class="section-heading">
-        <p class="section-label">WHAT WE DO</p>
-        <h2>Our Civil & Interior Services</h2>
-        <p>Innovative solutions for modern spaces and construction.</p>
-      </div>
+        <div class="civil-hero-visual civil-3d-container">
+          <div class="building-orbit orbit-a"></div>
+          <div class="building-orbit orbit-b"></div>
+          <div class="civil-light-beam beam-one"></div>
+          <div class="civil-light-beam beam-two"></div>
 
-      <div class="services-grid">
-        <div class="service-card">
-          <div class="service-icon">🏗️</div>
-          <h3>Civil Construction</h3>
+          <canvas id="civilBuildingCanvas"></canvas>
+
+          <div class="civil-floating-label">
+            <span>🏗️</span>
+            <div>
+              <strong>SMART CONSTRUCTION</strong>
+              <small>Building Tomorrow</small>
+            </div>
+          </div>
+
+          <div class="civil-visual-caption">ARCHITECTURE / 3D EXPERIENCE</div>
+        </div>
+
+        <div class="civil-scroll-indicator">
+          <span></span> SCROLL TO EXPLORE
+        </div>
+      </section>
+
+      <!-- INTRO -->
+      <section class="civil-intro">
+        <div class="civil-intro-left">
+          <span class="civil-section-tag">01 / OUR EXPERTISE</span>
+          <h2>Spaces that inspire.<br /><span>Structures that last.</span></h2>
+        </div>
+        <div class="civil-intro-right">
           <p>
-            Quality building construction, renovation and project development.
+            We combine practical engineering, modern design and creative
+            thinking to deliver spaces that balance beauty, functionality and
+            quality.
           </p>
-          <a href="#contact">Send Enquiry →</a>
+          <a href="#contact">DISCUSS YOUR PROJECT ↗</a>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="civil-services" class="civil-services-section">
+        <div class="civil-section-heading">
+          <span class="civil-section-tag">02 / WHAT WE DO</span>
+          <h2>Our Civil & <span>Interior Services</span></h2>
+          <p>Complete solutions for every stage of your project.</p>
         </div>
 
-        <div class="service-card">
-          <div class="service-icon">🏠</div>
-          <h3>Interior Designing</h3>
-          <p>Modern interior concepts for beautiful and functional spaces.</p>
-          <a href="#contact">Send Enquiry →</a>
+        <div class="civil-services-grid">
+          <article class="civil-service-card">
+            <span class="civil-card-number">01</span>
+            <div class="civil-service-icon">🏗️</div>
+            <h3>Civil Construction</h3>
+            <p>
+              Quality construction, building development and renovation
+              solutions designed around your requirements.
+            </p>
+            <a href="#contact">DISCUSS PROJECT ↗</a>
+          </article>
+
+          <article class="civil-service-card">
+            <span class="civil-card-number">02</span>
+            <div class="civil-service-icon">🏠</div>
+            <h3>Interior Designing</h3>
+            <p>
+              Contemporary interior concepts that bring comfort, elegance and
+              functionality into your spaces.
+            </p>
+            <a href="#contact">DISCUSS PROJECT ↗</a>
+          </article>
+
+          <article class="civil-service-card">
+            <span class="civil-card-number">03</span>
+            <div class="civil-service-icon">📐</div>
+            <h3>2D & 3D Floor Plans</h3>
+            <p>
+              Detailed floor plans and realistic 3D visualizations to help you
+              understand your future space.
+            </p>
+            <a href="#contact">DISCUSS PROJECT ↗</a>
+          </article>
+
+          <article class="civil-service-card">
+            <span class="civil-card-number">04</span>
+            <div class="civil-service-icon">👷</div>
+            <h3>Construction Consulting</h3>
+            <p>
+              Professional planning guidance and project consultation to help
+              you make informed decisions.
+            </p>
+            <a href="#contact">DISCUSS PROJECT ↗</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- PROCESS -->
+      <section class="civil-process-section">
+        <div class="civil-section-heading">
+          <span class="civil-section-tag">03 / HOW WE WORK</span>
+          <h2>From vision <span>to reality.</span></h2>
+          <p>A thoughtful process for turning your ideas into spaces.</p>
         </div>
 
-        <div class="service-card">
-          <div class="service-icon">📐</div>
-          <h3>2D & 3D Floor Plans</h3>
-          <p>Professional floor plans and realistic 3D visualizations.</p>
-          <a href="#contact">Send Enquiry →</a>
+        <div class="civil-process-grid">
+          <div class="civil-process-card">
+            <span>01</span>
+            <h3>Discover</h3>
+            <p>We understand your ideas, requirements and project goals.</p>
+          </div>
+          <div class="civil-process-card">
+            <span>02</span>
+            <h3>Design</h3>
+            <p>We develop planning concepts and design solutions.</p>
+          </div>
+          <div class="civil-process-card">
+            <span>03</span>
+            <h3>Develop</h3>
+            <p>We help move your project forward with a clear plan.</p>
+          </div>
+          <div class="civil-process-card">
+            <span>04</span>
+            <h3>Deliver</h3>
+            <p>We focus on quality, detail and your project vision.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECT SHOWCASE -->
+      <section id="civil-projects" class="civil-projects-section">
+        <div class="civil-section-heading">
+          <span class="civil-section-tag">04 / OUR WORK</span>
+          <h2>Ideas into <span>architecture.</span></h2>
+          <p>Explore the possibilities of modern design and construction.</p>
         </div>
 
-        <div class="service-card">
-          <div class="service-icon">👷</div>
-          <h3>Construction Consulting</h3>
-          <p>
-            Expert guidance for planning and managing construction projects.
-          </p>
-          <a href="#contact">Send Enquiry →</a>
+        <div class="civil-projects-grid">
+          <div class="civil-project-card civil-project-large">
+            <div class="civil-project-art civil-art-one">
+              <span>01 / ARCHITECTURE</span>
+              <div class="civil-building-shape"></div>
+            </div>
+            <div class="civil-project-info">
+              <div>
+                <h3>Modern Architecture</h3>
+                <p>Contemporary building concepts</p>
+              </div>
+              <span>↗</span>
+            </div>
+          </div>
+
+          <div class="civil-project-card">
+            <div class="civil-project-art civil-art-two">
+              <span>02 / INTERIOR</span>
+              <div class="civil-room-shape"></div>
+            </div>
+            <div class="civil-project-info">
+              <div>
+                <h3>Luxury Interiors</h3>
+                <p>Modern interior concepts</p>
+              </div>
+              <span>↗</span>
+            </div>
+          </div>
+
+          <div class="civil-project-card">
+            <div class="civil-project-art civil-art-three">
+              <span>03 / PLANNING</span>
+              <div class="civil-plan-shape">⌖</div>
+            </div>
+            <div class="civil-project-info">
+              <div>
+                <h3>Architectural Planning</h3>
+                <p>2D and 3D planning concepts</p>
+              </div>
+              <span>↗</span>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
-    <section id="contact" class="contact-section">
-      <h2>Send Your Enquiry</h2>
-      <p>Contact Our Civil Team – Dharmapuri | Salem | Hosur</p>
-      <div class="contact-options">
-        <a
-          href="https://mail.google.com/mail/?view=cm&fs=1&to=aitagsinnovation@gmail.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="contact-option"
-        >
-          ✉️ Email Us
-        </a>
-        <a
-          href="https://wa.me/917603898500"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="contact-option whatsapp-disabled"
-        >
-          💬 WhatsApp Us
-        </a>
-      </div>
 
-      <form id="civilEnquiryForm" class="enquiry-form">
-        <label for="customerName">Your Name</label>
-        <input
-          type="text"
-          id="customerName"
-          name="customerName"
-          placeholder="Enter your name"
-          required
-        />
+        <p class="civil-project-note">
+          Concept showcase — replace these visuals with completed client
+          projects as your portfolio grows.
+        </p>
+      </section>
 
-        <label for="customerPhone">Phone Number</label>
-        <input
-          type="tel"
-          id="customerPhone"
-          name="customerPhone"
-          placeholder="Enter your phone number"
-          required
-        />
+      <!-- CONTACT -->
+      <section id="contact" class="contact-section civil-contact-section">
+        <div class="civil-contact-heading">
+          <span class="civil-section-tag">05 / LET'S BUILD SOMETHING</span>
+          <h2>Have a project<br /><span>in mind?</span></h2>
+          <p>Tell us your vision. Let's discuss how we can bring it to life.</p>
+          <p class="civil-contact-location">DHARMAPURI · SALEM · HOSUR</p>
 
-        <label for="civilService">Select Service</label>
-        <select id="civilService" name="civilService" required>
-          <option value="">Choose a service</option>
-          <option value="Civil Construction">Civil Construction</option>
-          <option value="Interior Designing">Interior Designing</option>
-          <option value="2D & 3D Floor Plans">2D & 3D Floor Plans</option>
-          <option value="Construction Consulting">
-            Construction Consulting
-          </option>
-        </select>
+          <div class="contact-options">
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=aitagsinnovation@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-option"
+            >
+              ✉️ Email Us
+            </a>
+            <a
+              href="https://wa.me/917603898500"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-option"
+            >
+              💬 WhatsApp Us
+            </a>
+          </div>
+        </div>
 
-        <label for="projectDetails">Project Details</label>
-        <textarea
-          id="projectDetails"
-          name="projectDetails"
-          placeholder="Tell us about your project"
-          required
-        ></textarea>
+        <form id="civilEnquiryForm" class="enquiry-form">
+          <label for="customerName">Your Name</label>
+          <input
+            type="text"
+            id="customerName"
+            name="customerName"
+            placeholder="Enter your name"
+            required
+          />
 
-        <button type="submit">Submit Enquiry</button>
-      </form>
-    </section>
+          <label for="customerPhone">Phone Number</label>
+          <input
+            type="tel"
+            id="customerPhone"
+            name="customerPhone"
+            placeholder="Enter your phone number"
+            required
+          />
+
+          <label for="civilService">Select Service</label>
+          <select id="civilService" name="civilService" required>
+            <option value="">Choose a service</option>
+            <option value="Civil Construction">Civil Construction</option>
+            <option value="Interior Designing">Interior Designing</option>
+            <option value="2D & 3D Floor Plans">2D & 3D Floor Plans</option>
+            <option value="Construction Consulting">
+              Construction Consulting
+            </option>
+          </select>
+
+          <label for="projectDetails">Project Details</label>
+          <textarea
+            id="projectDetails"
+            name="projectDetails"
+            placeholder="Tell us about your project"
+            required
+          ></textarea>
+
+          <button type="submit">SEND PROJECT ENQUIRY ↗</button>
+        </form>
+      </section>
+    </main>
 
     <footer class="civil-footer">
       <div class="civil-footer-content">
@@ -173,7 +332,6 @@
       </div>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="script.js"></script>
+    <script type="module" src="script.js"></script>
   </body>
 </html>

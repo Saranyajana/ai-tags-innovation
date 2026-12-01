@@ -3,211 +3,342 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#030914" />
     <title>Software & Digital | AI TAGS INNOVATION</title>
     <link rel="stylesheet" href="style.css" />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/jsm/"
+        }
+      }
+    </script>
   </head>
-  <body>
+
+  <body class="software-page">
+    <div id="scrollProgress"></div>
+
+    <button id="backToTop" aria-label="Back to top">↑</button>
     <header class="header">
-      <div class="logo">AI TAGS <span>INNOVATION</span></div>
+      <a href="index.html" class="logo">AI TAGS <span>INNOVATION</span></a>
       <nav class="navbar">
         <a href="index.html">Home</a>
         <a href="#software-services">Services</a>
+        <a href="#technology">Technologies</a>
         <a href="#contact">Contact</a>
       </nav>
+      <a href="#contact" class="software-nav-cta">Start a Project ↗</a>
     </header>
 
-    <section class="software-hero">
-      <div class="software-hero-glow"></div>
+    <main>
+      <!-- HERO -->
+      <section class="software-hero">
+        <div class="software-hero-grid"></div>
+        <div class="software-hero-glow"></div>
+        <div class="software-light-beam beam-one"></div>
+        <div class="software-light-beam beam-two"></div>
 
-      <div class="software-light-beam beam-one"></div>
-      <div class="software-light-beam beam-two"></div>
+        <div class="software-hero-content">
+          <span class="software-tag">
+            AI TAGS INNOVATION / TECHNOLOGY DIVISION
+          </span>
 
-      <div class="software-hero-content">
-        <span class="software-tag">
-          AI TAGS INNOVATION · TECHNOLOGY DIVISION
-        </span>
+          <h1>
+            THINK<br />
+            BUILD<br />
+            <span>INNOVATE.</span>
+          </h1>
 
-        <h1>
-          BUILDING<br />
-          <span>THE DIGITAL FUTURE</span>
-        </h1>
+          <p class="software-subtitle">
+            TECHNOLOGY · CREATIVITY · DIGITAL GROWTH
+          </p>
 
-        <p class="software-subtitle">
-          INNOVATION · TECHNOLOGY · DIGITAL GROWTH
-        </p>
+          <div class="software-hero-actions">
+            <a href="#software-services" class="software-explore-btn">
+              EXPLORE SERVICES ↗
+            </a>
+            <a href="#contact" class="software-secondary-btn">
+              LET'S WORK TOGETHER
+            </a>
+          </div>
 
-        <p class="software-description">
-          We create intelligent software solutions and powerful digital
-          experiences that help businesses grow.
-        </p>
-
-        <a href="#software-services" class="software-explore-btn">
-          EXPLORE OUR SERVICES ↗
-        </a>
-      </div>
-
-      <div class="software-hero-visual">
-        <div class="software-orbit orbit-one"></div>
-        <div class="software-orbit orbit-two"></div>
-        <canvas id="softwareLaptopCanvas"></canvas>
-        <div class="tech-float tech-float-one">
-          <span>01</span>
-          <strong>AI POWERED</strong>
-        </div>
-
-        <div class="tech-float tech-float-two">
-          <span>02</span>
-          <strong>WEB TECHNOLOGY</strong>
-        </div>
-        <div class="software-floating-label">
-          <span>⚡</span>
-          <div>
-            <strong>SMART TECHNOLOGY</strong>
-            <small>Powering Digital Growth</small>
+          <div class="software-hero-meta">
+            <span>01 — SOFTWARE</span>
+            <span>02 — DIGITAL MARKETING</span>
+            <span>03 — AI & TECHNOLOGY</span>
           </div>
         </div>
-      </div>
-    </section>
-    <section id="software-services" class="services-section">
-      <div class="section-heading">
-        <p class="section-label">WHAT WE DO</p>
-        <h2>Our Software & Digital Services</h2>
-        <p>Smart technology solutions to grow your business.</p>
-      </div>
 
-      <div class="services-grid">
-        <div class="service-card">
-          <div class="service-icon">💻</div>
-          <h3>Software Development</h3>
-          <p>Professional websites and custom software solutions.</p>
-          <a href="#contact">Send Enquiry →</a>
+        <div class="software-hero-visual software-3d-container">
+          <div class="software-orbit orbit-one"></div>
+          <div class="software-orbit orbit-two"></div>
+
+          <canvas id="softwareLaptopCanvas"></canvas>
+
+          <div class="tech-float tech-float-one">
+            <span>01</span>
+            <strong>AI POWERED</strong>
+          </div>
+
+          <div class="tech-float tech-float-two">
+            <span>02</span>
+            <strong>WEB TECHNOLOGY</strong>
+          </div>
+
+          <div class="software-floating-label">
+            <span>⚡</span>
+            <div>
+              <strong>SMART TECHNOLOGY</strong>
+              <small>Powering Digital Growth</small>
+            </div>
+          </div>
+
+          <div class="software-visual-caption">TECHNOLOGY / 3D EXPERIENCE</div>
         </div>
 
-        <div class="service-card">
-          <div class="service-icon">📱</div>
-          <h3>Digital Marketing</h3>
-          <p>Creative digital strategies to increase your online presence.</p>
-          <a href="#contact">Send Enquiry →</a>
+        <div class="software-scroll-indicator">
+          <span></span> SCROLL TO EXPLORE
+        </div>
+      </section>
+
+      <!-- INTRO -->
+      <section class="software-intro">
+        <div>
+          <span class="software-section-tag">01 / WHO WE ARE</span>
+          <h2>
+            Ideas become digital.<br /><span>Innovation becomes reality.</span>
+          </h2>
         </div>
 
-        <div class="service-card">
-          <div class="service-icon">📢</div>
-          <h3>Meta Ads</h3>
-          <p>Facebook and Instagram advertising campaigns for your business.</p>
-          <a href="#contact">Send Enquiry →</a>
+        <div class="software-intro-right">
+          <p>
+            We bring software engineering and creative digital strategies
+            together to build meaningful experiences for businesses and their
+            customers.
+          </p>
+          <a href="#contact">BUILD WITH US ↗</a>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="software-services" class="software-services-section">
+        <div class="software-section-heading">
+          <span class="software-section-tag">02 / WHAT WE DO</span>
+          <h2>Our Software & <span>Digital Services</span></h2>
+          <p>
+            Technology and marketing solutions designed for business growth.
+          </p>
         </div>
 
-        <div class="service-card">
-          <div class="service-icon">🚀</div>
-          <h3>Google Ads</h3>
-          <p>Google advertising solutions to reach potential customers.</p>
-          <a href="#contact">Send Enquiry →</a>
+        <div class="software-services-grid">
+          <article class="software-service-card">
+            <span class="software-card-number">01</span>
+            <div class="software-service-icon">💻</div>
+            <h3>Software Development</h3>
+            <p>
+              Modern websites, business applications and custom software
+              solutions.
+            </p>
+            <a href="#contact">DISCUSS PROJECT ↗</a>
+          </article>
+
+          <article class="software-service-card">
+            <span class="software-card-number">02</span>
+            <div class="software-service-icon">📱</div>
+            <h3>Digital Marketing</h3>
+            <p>
+              Creative strategies to improve your brand visibility and online
+              presence.
+            </p>
+            <a href="#contact">DISCUSS PROJECT ↗</a>
+          </article>
+
+          <article class="software-service-card">
+            <span class="software-card-number">03</span>
+            <div class="software-service-icon">📢</div>
+            <h3>Meta Ads</h3>
+            <p>
+              Facebook and Instagram advertising campaigns to reach your target
+              audience.
+            </p>
+            <a href="#contact">DISCUSS PROJECT ↗</a>
+          </article>
+
+          <article class="software-service-card">
+            <span class="software-card-number">04</span>
+            <div class="software-service-icon">🚀</div>
+            <h3>Google Ads</h3>
+            <p>
+              Search and advertising campaigns to connect your business with
+              potential customers.
+            </p>
+            <a href="#contact">DISCUSS PROJECT ↗</a>
+          </article>
         </div>
-      </div>
-    </section>
-    <!-- TECHNOLOGY STACK -->
+      </section>
 
-    <section class="technology-section tech-universe">
-      <div class="technology-heading">
-        <span>OUR TECHNOLOGIES</span>
-        <h2>Powered By <strong>Innovation</strong></h2>
-        <p>Modern tools and technologies for smarter digital solutions.</p>
-      </div>
-
-      <div class="technology-grid">
-        <div class="technology-card">
-          <span>☕</span>
-          <h3>Java</h3>
+      <!-- TECHNOLOGY -->
+      <section id="technology" class="software-technology-section">
+        <div class="software-section-heading">
+          <span class="software-section-tag">03 / OUR TECHNOLOGIES</span>
+          <h2>Powered By <span>Innovation.</span></h2>
+          <p>Modern technologies for reliable digital solutions.</p>
         </div>
 
-        <div class="technology-card">
-          <span class="tech-icon">⚙️</span>
-          <h3>Spring Boot</h3>
+        <div class="software-technology-grid">
+          <div class="software-technology-card">
+            <span>☕</span>
+            <h3>Java</h3>
+            <small>BACKEND DEVELOPMENT</small>
+          </div>
+
+          <div class="software-technology-card">
+            <span>⚙️</span>
+            <h3>Spring Boot</h3>
+            <small>BACKEND FRAMEWORK</small>
+          </div>
+
+          <div class="software-technology-card">
+            <span>⚛️</span>
+            <h3>React.js</h3>
+            <small>FRONTEND DEVELOPMENT</small>
+          </div>
+
+          <div class="software-technology-card">
+            <span>🐍</span>
+            <h3>Python</h3>
+            <small>AI & PROGRAMMING</small>
+          </div>
+
+          <div class="software-technology-card">
+            <span>🗄️</span>
+            <h3>MySQL</h3>
+            <small>DATABASE MANAGEMENT</small>
+          </div>
+
+          <div class="software-technology-card">
+            <span>🌐</span>
+            <h3>Web Development</h3>
+            <small>DIGITAL EXPERIENCES</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORK PROCESS -->
+      <section class="software-process-section">
+        <div class="software-section-heading">
+          <span class="software-section-tag">04 / OUR PROCESS</span>
+          <h2>From concept <span>to creation.</span></h2>
+          <p>
+            A clear process to transform your business requirements into
+            solutions.
+          </p>
         </div>
 
-        <div class="technology-card">
-          <span class="tech-icon">⚛️</span>
-          <h3>React.js</h3>
+        <div class="software-process-grid">
+          <div class="software-process-card">
+            <span>01</span>
+            <h3>Understand</h3>
+            <p>We understand your goals, audience and requirements.</p>
+          </div>
+
+          <div class="software-process-card">
+            <span>02</span>
+            <h3>Plan</h3>
+            <p>We prepare a strategy and solution for your project.</p>
+          </div>
+
+          <div class="software-process-card">
+            <span>03</span>
+            <h3>Develop</h3>
+            <p>We build and refine the solution with attention to detail.</p>
+          </div>
+
+          <div class="software-process-card">
+            <span>04</span>
+            <h3>Launch</h3>
+            <p>We help bring your digital solution to your audience.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="contact-section software-contact-section">
+        <div class="software-contact-heading">
+          <span class="software-section-tag">05 / LET'S CREATE</span>
+          <h2>Let's build<br /><span>what's next.</span></h2>
+          <p>
+            Have an idea or business goal? Tell us what you need. Let's create
+            something meaningful together.
+          </p>
+
+          <p class="software-contact-location">DHARMAPURI · SALEM · HOSUR</p>
+
+          <div class="contact-options">
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=aitagsinnovation@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-option"
+            >
+              ✉️ Email Us
+            </a>
+
+            <a
+              href="https://wa.me/917603898500"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-option"
+            >
+              💬 WhatsApp Us
+            </a>
+          </div>
         </div>
 
-        <div class="technology-card">
-          <span class="tech-icon">🐍</span>
-          <h3>Python</h3>
-        </div>
+        <form id="softwareEnquiryForm" class="enquiry-form">
+          <label for="softwareCustomerName">Your Name</label>
+          <input
+            type="text"
+            id="softwareCustomerName"
+            name="customerName"
+            placeholder="Enter your name"
+            required
+          />
 
-        <div class="technology-card">
-          <span class="tech-icon">🗄️</span>
-          <h3>MySQL</h3>
-        </div>
+          <label for="softwareCustomerPhone">Phone Number</label>
+          <input
+            type="tel"
+            id="softwareCustomerPhone"
+            name="customerPhone"
+            placeholder="Enter your phone number"
+            required
+          />
 
-        <div class="technology-card">
-          <span class="tech-icon">🌐</span>
-          <h3>Web Development</h3>
-        </div>
-      </div>
-    </section>
-    <section id="contact" class="contact-section">
-      <h2>Send Your Enquiry</h2>
-      <p>Contact Our Software Team – Dharmapuri | Salem | Hosur</p>
-      <div class="contact-options">
-        <a
-          href="https://mail.google.com/mail/?view=cm&fs=1&to=aitagsinnovation@gmail.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="contact-option"
-        >
-          ✉️ Email Us
-        </a>
-        <a
-          href="https://wa.me/917603898500"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="contact-option whatsapp-disabled"
-        >
-          💬 WhatsApp Us
-        </a>
-      </div>
+          <label for="softwareService">Select Service</label>
+          <select id="softwareService" name="softwareService" required>
+            <option value="">Choose a service</option>
+            <option value="Software Development">Software Development</option>
+            <option value="Digital Marketing">Digital Marketing</option>
+            <option value="Meta Ads">Meta Ads</option>
+            <option value="Google Ads">Google Ads</option>
+          </select>
 
-      <form id="softwareEnquiryForm" class="enquiry-form">
-        <label for="softwareCustomerName">Your Name</label>
-        <input
-          type="text"
-          id="softwareCustomerName"
-          name="customerName"
-          placeholder="Enter your name"
-          required
-        />
+          <label for="softwareProjectDetails">Project Details</label>
+          <textarea
+            id="softwareProjectDetails"
+            name="projectDetails"
+            placeholder="Tell us about your requirements"
+            required
+          ></textarea>
 
-        <label for="softwareCustomerPhone">Phone Number</label>
-        <input
-          type="tel"
-          id="softwareCustomerPhone"
-          name="customerPhone"
-          placeholder="Enter your phone number"
-          required
-        />
+          <button type="submit">SEND PROJECT ENQUIRY ↗</button>
+        </form>
+      </section>
+    </main>
 
-        <label for="softwareService">Select Service</label>
-        <select id="softwareService" name="softwareService" required>
-          <option value="">Choose a service</option>
-          <option value="Software Development">Software Development</option>
-          <option value="Digital Marketing">Digital Marketing</option>
-          <option value="Meta Ads">Meta Ads</option>
-          <option value="Google Ads">Google Ads</option>
-        </select>
-
-        <label for="softwareProjectDetails">Project Details</label>
-        <textarea
-          id="softwareProjectDetails"
-          name="projectDetails"
-          placeholder="Tell us about your requirements"
-          required
-        ></textarea>
-
-        <button type="submit">Submit Enquiry</button>
-      </form>
-    </section>
-
+    <!-- FOOTER -->
     <footer class="software-footer">
       <div class="software-footer-container">
         <div class="software-footer-brand">
@@ -219,6 +350,7 @@
           <h3>Quick Links</h3>
           <a href="index.html">Home</a>
           <a href="#software-services">Services</a>
+          <a href="#technology">Technologies</a>
           <a href="#contact">Contact</a>
         </div>
 
@@ -240,9 +372,10 @@
 
       <div class="software-footer-bottom">
         <p>© 2026 AI TAGS INNOVATION. All Rights Reserved.</p>
+        <a href="index.html">← Back to Home</a>
       </div>
     </footer>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="script.js"></script>
+
+    <script type="module" src="script.js"></script>
   </body>
 </html>

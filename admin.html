@@ -1802,6 +1802,1930 @@
         font-size: 14px;
         font-weight: 600;
       }
+
+      /* ===== ADMIN SIDEBAR MENU ===== */
+
+      .dashboard {
+        position: relative;
+      }
+
+      .dashboard-sidebar {
+        transition:
+          transform 0.35s ease,
+          opacity 0.35s ease;
+        z-index: 1000;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border: 1px solid rgba(0, 234, 255, 0.4);
+        border-radius: 12px;
+        background: #10243a;
+        color: #00eaff;
+        font-size: 24px;
+        cursor: pointer;
+        transition: 0.3s ease;
+      }
+
+      .menu-toggle:hover {
+        background: #00eaff;
+        color: #071525;
+        transform: scale(1.05);
+      }
+
+      @media (min-width: 769px) {
+        .dashboard-sidebar.sidebar-closed {
+          transform: translateX(-110%);
+          opacity: 0;
+          pointer-events: none;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .dashboard-sidebar {
+          position: fixed;
+          top: 0;
+          left: 0;
+          bottom: 0;
+          width: min(280px, 85vw);
+          overflow-y: auto;
+          transform: translateX(-110%);
+          opacity: 0;
+          pointer-events: none;
+        }
+
+        .dashboard-sidebar.sidebar-open {
+          transform: translateX(0);
+          opacity: 1;
+          pointer-events: auto;
+        }
+      }
+
+      /* ===== PORTFOLIO MANAGEMENT DESIGN ===== */
+
+      .portfolio-management {
+        display: none;
+        padding: 25px;
+        margin-top: 25px;
+        border-radius: 18px;
+        background: rgba(12, 28, 48, 0.95);
+        border: 1px solid rgba(0, 234, 255, 0.2);
+        color: #ffffff;
+      }
+
+      .portfolio-management.active {
+        display: block;
+        animation: portfolioFadeIn 0.4s ease;
+      }
+
+      @keyframes portfolioFadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .portfolio-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+      }
+
+      .portfolio-heading h2 {
+        color: #00eaff;
+        font-size: 26px;
+        margin-bottom: 8px;
+      }
+
+      .portfolio-heading p {
+        color: #a9bacb;
+      }
+
+      .portfolio-upload-card {
+        padding: 25px;
+        margin-bottom: 30px;
+        background: #142b43;
+        border: 1px solid rgba(0, 234, 255, 0.2);
+        border-radius: 16px;
+      }
+
+      .portfolio-upload-card h3,
+      .portfolio-projects-area h3 {
+        color: #00eaff;
+        margin-bottom: 20px;
+      }
+
+      #portfolioForm {
+        display: grid;
+        gap: 12px;
+      }
+
+      #portfolioForm label {
+        color: #d8e8f5;
+        font-weight: 600;
+      }
+
+      #portfolioForm input,
+      #portfolioForm select,
+      #portfolioForm textarea {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #31516b;
+        border-radius: 9px;
+        background: #0b1b2c;
+        color: #ffffff;
+        outline: none;
+      }
+
+      #portfolioForm input:focus,
+      #portfolioForm select:focus,
+      #portfolioForm textarea:focus {
+        border-color: #00eaff;
+        box-shadow: 0 0 10px rgba(0, 234, 255, 0.15);
+      }
+
+      #portfolioForm textarea {
+        min-height: 110px;
+        resize: vertical;
+      }
+
+      #portfolioForm .portfolio-publish-option {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      #portfolioForm .portfolio-publish-option input {
+        width: auto;
+      }
+
+      #portfolioSubmitBtn {
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(90deg, #00bcd4, #007bff);
+        color: white;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      #portfolioSubmitBtn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(0, 234, 255, 0.3);
+      }
+
+      #portfolioMessage {
+        color: #00eaff;
+        font-weight: 600;
+      }
+
+      #adminPortfolioList {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 20px;
+      }
+
+      .admin-portfolio-card {
+        padding: 15px;
+        border-radius: 14px;
+        background: #142b43;
+        border: 1px solid rgba(0, 234, 255, 0.2);
+        overflow: hidden;
+      }
+
+      .admin-portfolio-card img,
+      .admin-portfolio-card video {
+        width: 100%;
+        height: 170px;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+
+      .admin-portfolio-card h4 {
+        color: #00eaff;
+        margin: 12px 0 6px;
+      }
+
+      .admin-portfolio-card p {
+        color: #bdcbd8;
+        font-size: 14px;
+      }
+
+      @media (max-width: 600px) {
+        .portfolio-management {
+          padding: 14px;
+        }
+
+        .portfolio-upload-card {
+          padding: 16px;
+        }
+      }
+      @media (max-width: 768px) {
+        .dashboard-sidebar {
+          height: 100vh;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+        }
+      }
+
+      /* ===== PREMIUM ADMIN SIDEBAR ===== */
+
+      .dashboard-sidebar {
+        background: linear-gradient(
+          180deg,
+          #071525 0%,
+          #0b2035 55%,
+          #06111f 100%
+        );
+        border-right: 1px solid rgba(0, 234, 255, 0.2);
+        padding: 32px 20px;
+        box-shadow: 10px 0 35px rgba(0, 0, 0, 0.25);
+      }
+
+      .dashboard-sidebar h2 {
+        font-size: 30px;
+        font-weight: 900;
+        letter-spacing: 4px;
+        color: #00eaff;
+        text-shadow: 0 0 18px rgba(0, 234, 255, 0.5);
+        margin-bottom: 5px;
+      }
+
+      .dashboard-sidebar > p {
+        color: #829bb3;
+        font-size: 10px;
+        letter-spacing: 4px;
+        margin-bottom: 45px;
+      }
+
+      .dashboard-sidebar nav {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .dashboard-sidebar nav a {
+        display: flex;
+        align-items: center;
+        padding: 15px 16px;
+        border: 1px solid transparent;
+        border-radius: 12px;
+        color: #b8c9d9;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .dashboard-sidebar nav a:hover {
+        color: #00eaff;
+        background: rgba(0, 234, 255, 0.09);
+        border-color: rgba(0, 234, 255, 0.25);
+        transform: translateX(5px);
+        box-shadow: 0 0 18px rgba(0, 234, 255, 0.08);
+      }
+
+      .sidebar-footer {
+        margin-top: 55px;
+        padding: 18px 12px;
+        border-top: 1px solid rgba(0, 234, 255, 0.18);
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .sidebar-footer span {
+        color: #00eaff;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+      }
+
+      .sidebar-footer small {
+        color: #829bb3;
+        font-size: 10px;
+      }
+
+      /* Mobile sidebar */
+      @media (max-width: 768px) {
+        .dashboard-sidebar {
+          box-shadow: 15px 0 40px rgba(0, 0, 0, 0.5);
+        }
+      }
+
+      /* ===== PREMIUM DASHBOARD HEADER ===== */
+
+      .dashboard-welcome {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 25px 30px;
+        margin-bottom: 28px;
+        background: linear-gradient(
+          120deg,
+          rgba(15, 39, 62, 0.95),
+          rgba(8, 25, 43, 0.95)
+        );
+        border: 1px solid rgba(0, 234, 255, 0.2);
+        border-radius: 18px;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+      }
+
+      .dashboard-welcome::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 60%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #00eaff, transparent);
+        animation: headerLight 5s linear infinite;
+      }
+
+      @keyframes headerLight {
+        to {
+          left: 150%;
+        }
+      }
+
+      .dashboard-welcome h2 {
+        color: #ffffff;
+        font-size: 23px;
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+
+      .dashboard-welcome p {
+        color: #9db2c7;
+        font-size: 13px;
+      }
+
+      .dashboard-clock {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 7px;
+        color: #00eaff;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .dashboard-welcome .menu-toggle {
+        flex-shrink: 0;
+      }
+
+      @media (max-width: 600px) {
+        .dashboard-welcome {
+          flex-wrap: wrap;
+          padding: 20px;
+        }
+
+        .dashboard-welcome h2 {
+          font-size: 18px;
+        }
+
+        .dashboard-clock {
+          align-items: flex-start;
+          width: 100%;
+          padding-left: 5px;
+        }
+      }
+
+      /* ===== PREMIUM OVERVIEW STATISTICS ===== */
+
+      #quickStatistics {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+        margin: 25px 0 35px;
+      }
+
+      #quickStatistics > div {
+        position: relative;
+        min-height: 145px;
+        padding: 23px;
+        overflow: hidden;
+        background: linear-gradient(145deg, #132d47, #0a1c30);
+        border: 1px solid rgba(0, 234, 255, 0.18);
+        border-radius: 17px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        transition: 0.35s ease;
+      }
+
+      #quickStatistics > div:hover {
+        transform: translateY(-7px);
+        border-color: #00eaff;
+        box-shadow: 0 12px 30px rgba(0, 234, 255, 0.13);
+      }
+
+      #quickStatistics > div::after {
+        content: "";
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        right: -35px;
+        bottom: -40px;
+        border-radius: 50%;
+        background: rgba(0, 234, 255, 0.08);
+        filter: blur(5px);
+      }
+
+      #quickStatistics h3 {
+        color: #9db2c7;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 18px;
+      }
+
+      #quickStatistics h2,
+      #quickStatistics .stat-number {
+        color: #00eaff;
+        font-size: 32px;
+        font-weight: 800;
+        text-shadow: 0 0 15px rgba(0, 234, 255, 0.2);
+      }
+
+      @media (max-width: 1000px) {
+        #quickStatistics {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 500px) {
+        #quickStatistics {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ===== STATISTICS CARD SPACING FIX ===== */
+
+      #quickStatistics {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(220px, 1fr)) !important;
+        gap: 25px !important;
+        margin: 30px 0 40px !important;
+        width: 100%;
+      }
+
+      #quickStatistics > div {
+        width: 100%;
+        min-width: 0;
+        min-height: 155px;
+        padding: 25px !important;
+        margin: 0 !important;
+        box-sizing: border-box;
+      }
+
+      @media (min-width: 1200px) {
+        #quickStatistics {
+          grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        }
+      }
+
+      @media (max-width: 600px) {
+        #quickStatistics {
+          grid-template-columns: 1fr !important;
+          gap: 16px !important;
+        }
+      }
+
+      /* ===== QUICK STATISTICS FINAL FIX ===== */
+
+      #quickStatistics {
+        display: block !important;
+        width: 100%;
+        margin: 25px 0 40px;
+      }
+
+      #quickStatistics > h2 {
+        display: block !important;
+        color: #00eaff;
+        font-size: 23px;
+        margin-bottom: 22px;
+      }
+
+      .quick-stats-cards {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 22px !important;
+        width: 100%;
+      }
+
+      .quick-stat-card {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        align-items: flex-start !important;
+        min-height: 145px;
+        padding: 23px !important;
+        margin: 0 !important;
+        box-sizing: border-box;
+        background: linear-gradient(145deg, #163650, #0a1c30);
+        border: 1px solid rgba(0, 234, 255, 0.25);
+        border-radius: 16px;
+        overflow: visible !important;
+        transition: 0.3s ease;
+      }
+
+      .quick-stat-card h3 {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        color: #b8cbdc !important;
+        font-size: 13px !important;
+        margin: 0 0 18px !important;
+      }
+
+      .quick-stat-card p {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        color: #00eaff !important;
+        font-size: 30px !important;
+        font-weight: 800 !important;
+        margin: 0 !important;
+      }
+
+      .quick-stat-card:hover {
+        transform: translateY(-5px);
+        border-color: #00eaff;
+        box-shadow: 0 10px 25px rgba(0, 234, 255, 0.12);
+      }
+
+      @media (max-width: 1100px) {
+        .quick-stats-cards {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        }
+      }
+
+      @media (max-width: 550px) {
+        .quick-stats-cards {
+          grid-template-columns: 1fr !important;
+        }
+      }
+
+      /* ===== TRAFFIC GROWTH COLORS ===== */
+
+      #visitorGrowth {
+        display: inline-block !important;
+        font-size: 30px !important;
+        font-weight: 800 !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+      }
+
+      /* Positive growth */
+      #visitorGrowth.positive,
+      #visitorGrowth.growth-up {
+        color: #00e676 !important;
+      }
+
+      /* Negative growth */
+      #visitorGrowth.negative,
+      #visitorGrowth.growth-down {
+        color: #ff5252 !important;
+      }
+
+      /* No growth */
+      #visitorGrowth.neutral {
+        color: #ffc107 !important;
+      }
+
+      #visitorGrowth {
+        display: inline-block !important;
+        font-size: 30px !important;
+        font-weight: 800 !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+      }
+
+      /* Traffic growth color override */
+      #quickStatistics .quick-stat-card #visitorGrowth {
+        color: #00ff99 !important;
+        -webkit-text-fill-color: #00ff99 !important;
+      }
+
+      #quickStatistics .quick-stat-card #visitorGrowth.growth-down {
+        color: #ff5c5c !important;
+        -webkit-text-fill-color: #ff5c5c !important;
+      }
+
+      /* ===== NOTIFICATION DROPDOWN FIX ===== */
+
+      .notification-wrapper {
+        position: relative !important;
+        display: inline-flex;
+        align-items: center;
+        z-index: 5000;
+      }
+
+      #notificationBtn {
+        position: relative;
+        width: 46px;
+        height: 46px;
+        border: 1px solid rgba(0, 234, 255, 0.35);
+        border-radius: 12px;
+        background: #102b43;
+        color: #ffffff;
+        font-size: 21px;
+        cursor: pointer;
+      }
+
+      #notificationCount {
+        position: absolute;
+        top: -7px;
+        right: -7px;
+        min-width: 19px;
+        height: 19px;
+        padding: 2px 5px;
+        border-radius: 20px;
+        background: #ff405c;
+        color: white;
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .notification-popup {
+        position: absolute !important;
+        top: calc(100% + 12px) !important;
+        right: 0 !important;
+        left: auto !important;
+        width: min(360px, calc(100vw - 30px)) !important;
+        max-height: 420px;
+        overflow-y: auto;
+        padding: 20px;
+        background: #10263d !important;
+        border: 1px solid rgba(0, 234, 255, 0.35);
+        border-radius: 16px;
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.55);
+        z-index: 99999 !important;
+      }
+
+      .notification-popup.hidden {
+        display: none !important;
+      }
+
+      .notification-popup h3 {
+        color: #00eaff;
+        margin-bottom: 16px;
+        font-size: 19px;
+      }
+
+      .notification-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 15px;
+      }
+
+      .notification-actions button {
+        padding: 8px 12px;
+        border: 1px solid rgba(0, 234, 255, 0.3);
+        border-radius: 8px;
+        background: #183c58;
+        color: white;
+        cursor: pointer;
+      }
+
+      #notificationList {
+        color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      @media (max-width: 600px) {
+        .notification-popup {
+          position: fixed !important;
+          top: 85px !important;
+          right: 12px !important;
+          left: auto !important;
+          width: calc(100vw - 24px) !important;
+        }
+      }
+
+      /* Notification popup parent overflow fix */
+
+      .dashboard-main {
+        overflow: visible !important;
+      }
+
+      .dashboard-welcome {
+        overflow: visible !important;
+        position: relative !important;
+        z-index: 100 !important;
+      }
+
+      .notification-wrapper {
+        position: relative !important;
+        z-index: 99999 !important;
+      }
+
+      .notification-popup {
+        position: absolute !important;
+        top: calc(100% + 12px) !important;
+        right: 0 !important;
+        left: auto !important;
+        z-index: 999999 !important;
+      }
+
+      /* ===== PREMIUM ENQUIRY CARDS ===== */
+
+      #enquiryList {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+        width: 100%;
+        margin-top: 22px;
+      }
+
+      .enquiry {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-width: 0;
+        padding: 25px;
+        background: linear-gradient(145deg, #142f49, #091c30);
+        border: 1px solid rgba(0, 234, 255, 0.18);
+        border-radius: 17px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+        transition: all 0.3s ease;
+      }
+
+      .enquiry:hover {
+        transform: translateY(-5px);
+        border-color: rgba(0, 234, 255, 0.65);
+        box-shadow: 0 12px 30px rgba(0, 234, 255, 0.1);
+      }
+
+      .enquiry h3 {
+        color: #00eaff;
+        font-size: 19px;
+        font-weight: 800;
+        margin: 0 0 8px;
+        overflow-wrap: anywhere;
+      }
+
+      .enquiry p {
+        color: #c0d0df;
+        font-size: 13px;
+        line-height: 1.7;
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .enquiry label {
+        color: #9db6ca;
+        font-size: 12px;
+        font-weight: 700;
+        margin-top: 8px;
+      }
+
+      .enquiry input[type="date"],
+      .enquiry select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 14px;
+        color: #eafaff;
+        background: #071a2c;
+        border: 1px solid rgba(0, 234, 255, 0.25);
+        border-radius: 9px;
+        outline: none;
+        font-size: 13px;
+      }
+
+      .enquiry input[type="date"]:focus,
+      .enquiry select:focus {
+        border-color: #00eaff;
+        box-shadow: 0 0 12px rgba(0, 234, 255, 0.12);
+      }
+
+      /* Status colours */
+
+      .enquiry .status-pending {
+        color: #ffca66;
+        border-color: rgba(255, 202, 102, 0.5);
+      }
+
+      .enquiry .status-contacted {
+        color: #65c8ff;
+        border-color: rgba(101, 200, 255, 0.5);
+      }
+
+      .enquiry .status-in-progress {
+        color: #c4a1ff;
+        border-color: rgba(196, 161, 255, 0.5);
+      }
+
+      .enquiry .status-completed {
+        color: #62efa7;
+        border-color: rgba(98, 239, 167, 0.5);
+      }
+
+      /* Delete button */
+
+      .enquiry button {
+        align-self: flex-end;
+        padding: 10px 20px;
+        margin-top: 8px;
+        color: #ffb1b1;
+        background: rgba(255, 75, 75, 0.1);
+        border: 1px solid rgba(255, 75, 75, 0.4);
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .enquiry button:hover {
+        color: #fff;
+        background: #d93636;
+        border-color: #ff5555;
+        box-shadow: 0 0 15px rgba(255, 60, 60, 0.2);
+      }
+
+      /* Responsive */
+
+      @media (max-width: 900px) {
+        #enquiryList {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 550px) {
+        .enquiry {
+          padding: 19px;
+        }
+
+        .enquiry h3 {
+          font-size: 17px;
+        }
+      }
+
+      /* ===== CUSTOMER ENQUIRY TOOLBAR ===== */
+
+      .dashboard-main > h2 {
+        color: #00eaff;
+        font-size: 25px;
+        font-weight: 800;
+        margin: 35px 0 20px;
+      }
+
+      .dashboard-main > button {
+        padding: 12px 20px;
+        margin: 0 10px 18px 0;
+        border: 1px solid rgba(0, 234, 255, 0.35);
+        border-radius: 10px;
+        color: #00eaff;
+        background: linear-gradient(135deg, #12344e, #0a1c30);
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s ease;
+      }
+
+      .dashboard-main > button:hover {
+        background: #00aebe;
+        color: #061525;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 18px rgba(0, 234, 255, 0.2);
+      }
+
+      /* Filter buttons */
+
+      .enquiry-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 15px 0 20px;
+      }
+
+      .enquiry-filters button {
+        min-width: 100px;
+        padding: 11px 22px;
+        border: 1px solid rgba(0, 234, 255, 0.25);
+        border-radius: 30px;
+        background: #102a40;
+        color: #b8cbdc;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s ease;
+      }
+
+      .enquiry-filters button:hover {
+        background: #00d9ed;
+        color: #061525;
+        border-color: #00eaff;
+        transform: translateY(-2px);
+      }
+
+      /* Search input */
+
+      #searchEnquiry {
+        display: block;
+        width: 100%;
+        max-width: 500px;
+        box-sizing: border-box;
+        padding: 15px 18px;
+        margin: 15px 0 25px;
+        color: #fff;
+        background: #0b2035;
+        border: 1px solid rgba(0, 234, 255, 0.25);
+        border-radius: 12px;
+        outline: none;
+        font-size: 14px;
+        transition: 0.3s ease;
+      }
+
+      #searchEnquiry::placeholder {
+        color: #829bb3;
+      }
+
+      #searchEnquiry:focus {
+        border-color: #00eaff;
+        box-shadow: 0 0 15px rgba(0, 234, 255, 0.12);
+      }
+
+      /* Enquiry summary cards */
+
+      .enquiry-summary {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        margin: 20px 0 30px;
+      }
+
+      .summary-card {
+        padding: 22px;
+        background: linear-gradient(145deg, #163650, #0a1c30);
+        border: 1px solid rgba(0, 234, 255, 0.22);
+        border-radius: 15px;
+        transition: 0.3s ease;
+      }
+
+      .summary-card:hover {
+        transform: translateY(-4px);
+        border-color: #00eaff;
+        box-shadow: 0 10px 25px rgba(0, 234, 255, 0.1);
+      }
+
+      .summary-card h3 {
+        color: #a9bfd2;
+        font-size: 13px;
+        margin-bottom: 14px;
+      }
+
+      .summary-card p {
+        color: #00eaff;
+        font-size: 24px;
+        font-weight: 800;
+        margin: 0;
+      }
+
+      /* Mobile layout */
+
+      @media (max-width: 650px) {
+        .enquiry-summary {
+          grid-template-columns: 1fr;
+        }
+
+        .dashboard-main > button {
+          margin-right: 5px;
+        }
+
+        #searchEnquiry {
+          max-width: 100%;
+        }
+      }
+
+      /* Move dashboard action buttons to the top-right */
+
+      .dashboard-main > button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        float: right;
+        margin: 0 0 15px 10px;
+      }
+
+      /* Keep enquiry heading below the buttons */
+      .dashboard-main > h2 {
+        clear: both;
+        padding-top: 15px;
+      }
+
+      @media (max-width: 600px) {
+        .dashboard-main > button {
+          float: none;
+          margin: 5px 5px 12px 0;
+        }
+      }
+
+      .enquiry-action-buttons {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        width: 100%;
+        margin: 0 0 20px;
+      }
+
+      .enquiry-action-buttons button {
+        margin: 0 !important;
+      }
+
+      @media (max-width: 600px) {
+        .enquiry-action-buttons {
+          justify-content: flex-start;
+        }
+      }
+
+      /* ==================================================
+   AI TAG INNOVATION - COMPLETE PREMIUM ADMIN DESIGN
+   ================================================== */
+
+      :root {
+        --admin-bg: #071525;
+        --admin-panel: #102940;
+        --admin-panel-light: #163650;
+        --admin-cyan: #00eaff;
+        --admin-text: #eaf5ff;
+        --admin-muted: #9db2c7;
+        --admin-border: rgba(0, 234, 255, 0.22);
+      }
+
+      /* MAIN DASHBOARD */
+
+      .dashboard-main {
+        background: linear-gradient(145deg, #071525, #0a1c30);
+        color: var(--admin-text);
+        min-width: 0;
+      }
+
+      .dashboard-main section {
+        margin-bottom: 35px;
+      }
+
+      .dashboard-main section > h2,
+      .dashboard-main > h2 {
+        color: var(--admin-cyan);
+        font-size: 23px;
+        font-weight: 800;
+        margin-bottom: 22px;
+      }
+
+      /* SIDEBAR */
+
+      .dashboard-sidebar {
+        background: linear-gradient(180deg, #071525, #0b2035, #06111f);
+        border-right: 1px solid var(--admin-border);
+      }
+
+      .dashboard-sidebar nav a {
+        border-radius: 12px;
+        transition: 0.3s ease;
+      }
+
+      .dashboard-sidebar nav a:hover {
+        background: rgba(0, 234, 255, 0.1);
+        color: var(--admin-cyan);
+        transform: translateX(5px);
+      }
+
+      /* HEADER */
+
+      .dashboard-welcome {
+        background: linear-gradient(120deg, #102c46, #081a2d);
+        border: 1px solid var(--admin-border);
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .dashboard-welcome h2 {
+        color: #fff;
+      }
+
+      .dashboard-clock {
+        color: var(--admin-cyan);
+      }
+
+      /* COMMON CARDS */
+
+      .quick-stat-card,
+      .summary-card,
+      .analytics-card,
+      .reminder-card,
+      .live-activity-item,
+      .enquiry {
+        background: linear-gradient(145deg, #163650, #0a1c30);
+        border: 1px solid var(--admin-border);
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+        transition: 0.3s ease;
+      }
+
+      .quick-stat-card:hover,
+      .summary-card:hover,
+      .analytics-card:hover,
+      .reminder-card:hover,
+      .live-activity-item:hover,
+      .enquiry:hover {
+        transform: translateY(-4px);
+        border-color: var(--admin-cyan);
+        box-shadow: 0 12px 28px rgba(0, 234, 255, 0.1);
+      }
+
+      /* QUICK STATISTICS */
+
+      #quickStatistics {
+        width: 100%;
+        margin: 25px 0 40px;
+      }
+
+      .quick-stats-cards {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .quick-stat-card {
+        min-height: 130px;
+        padding: 22px;
+      }
+
+      .quick-stat-card h3 {
+        color: #b8cbdc;
+        font-size: 13px;
+      }
+
+      .quick-stat-card p {
+        color: var(--admin-cyan);
+        font-size: 29px;
+        font-weight: 800;
+      }
+
+      /* CUSTOMER ENQUIRIES */
+
+      #enquiryList {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+        margin-top: 22px;
+      }
+
+      .enquiry {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-width: 0;
+        padding: 24px;
+      }
+
+      .enquiry h3 {
+        color: var(--admin-cyan);
+        font-size: 19px;
+      }
+
+      .enquiry p {
+        color: #c0d0df;
+        font-size: 13px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+      }
+
+      .enquiry label {
+        color: var(--admin-muted);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .enquiry input,
+      .enquiry select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px;
+        color: white;
+        background: #071a2c;
+        border: 1px solid var(--admin-border);
+        border-radius: 9px;
+      }
+
+      .enquiry .status-pending {
+        color: #ffca66;
+      }
+
+      .enquiry .status-contacted {
+        color: #65c8ff;
+      }
+
+      .enquiry .status-in-progress {
+        color: #c4a1ff;
+      }
+
+      .enquiry .status-completed {
+        color: #62efa7;
+      }
+
+      /* ACTION BUTTONS */
+
+      .enquiry-action-buttons {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 0 0 22px;
+      }
+
+      .enquiry-action-buttons button,
+      .dashboard-main button {
+        transition: 0.3s ease;
+      }
+
+      .enquiry-action-buttons button {
+        padding: 11px 19px;
+        color: var(--admin-cyan);
+        background: #102c43;
+        border: 1px solid var(--admin-border);
+        border-radius: 10px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .enquiry-action-buttons button:hover {
+        background: var(--admin-cyan);
+        color: #061525;
+        transform: translateY(-2px);
+      }
+
+      /* FILTERS */
+
+      .enquiry-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 18px 0;
+      }
+
+      .enquiry-filters button {
+        padding: 10px 22px;
+        color: #c0d0df;
+        background: #102a40;
+        border: 1px solid var(--admin-border);
+        border-radius: 30px;
+        cursor: pointer;
+      }
+
+      .enquiry-filters button:hover {
+        color: #061525;
+        background: var(--admin-cyan);
+      }
+
+      /* SEARCH */
+
+      #searchEnquiry {
+        width: 100%;
+        max-width: 500px;
+        box-sizing: border-box;
+        padding: 14px 17px;
+        color: white;
+        background: #0b2035;
+        border: 1px solid var(--admin-border);
+        border-radius: 11px;
+        outline: none;
+      }
+
+      #searchEnquiry:focus {
+        border-color: var(--admin-cyan);
+        box-shadow: 0 0 12px rgba(0, 234, 255, 0.12);
+      }
+
+      /* ENQUIRY SUMMARY */
+
+      .enquiry-summary {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        margin: 22px 0 30px;
+      }
+
+      .summary-card {
+        padding: 22px;
+      }
+
+      .summary-card h3,
+      .analytics-card h3,
+      .reminder-card h3 {
+        color: #b8cbdc;
+        font-size: 13px;
+      }
+
+      .summary-card p,
+      .analytics-card p,
+      .reminder-card p {
+        color: var(--admin-cyan);
+        font-size: 25px;
+        font-weight: 800;
+      }
+
+      /* FOLLOW-UP REMINDER CENTER */
+
+      #followUpDashboard {
+        padding: 25px;
+        background: linear-gradient(145deg, #102940, #091c30);
+        border: 1px solid var(--admin-border);
+        border-radius: 18px;
+      }
+
+      .reminder-cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin: 20px 0;
+      }
+
+      .reminder-card {
+        padding: 22px;
+      }
+
+      #followUpList {
+        display: grid;
+        gap: 14px;
+      }
+
+      #followUpList > div {
+        padding: 17px;
+        background: #0b2035;
+        border: 1px solid var(--admin-border);
+        border-radius: 12px;
+      }
+
+      /* LIVE VISITOR ACTIVITY */
+
+      #liveActivityMonitor {
+        padding: 25px;
+        background: linear-gradient(145deg, #102940, #091c30);
+        border: 1px solid var(--admin-border);
+        border-radius: 18px;
+      }
+
+      .activity-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 22px;
+      }
+
+      .activity-heading h2 {
+        color: var(--admin-cyan);
+      }
+
+      .activity-heading p {
+        color: var(--admin-muted);
+        font-size: 13px;
+      }
+
+      .live-indicator {
+        color: #63efa7;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      #liveActivityList {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .live-activity-item {
+        padding: 20px;
+        min-width: 0;
+      }
+
+      .live-activity-item p {
+        color: #c0d0df;
+        font-size: 13px;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+      }
+
+      .live-activity-item span {
+        color: #62efa7;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      /* BUSINESS ANALYTICS */
+
+      #analyticsDashboard {
+        padding: 25px;
+        background: linear-gradient(145deg, #102940, #091c30);
+        border: 1px solid var(--admin-border);
+        border-radius: 18px;
+      }
+
+      .analytics-cards {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .analytics-card {
+        padding: 21px;
+      }
+
+      .completion-progress,
+      .chart-container {
+        margin-top: 25px;
+        padding: 23px;
+        background: #0b2035;
+        border: 1px solid var(--admin-border);
+        border-radius: 15px;
+      }
+
+      .completion-progress h3,
+      .chart-container h2 {
+        color: var(--admin-cyan);
+        font-size: 16px;
+        margin-bottom: 18px;
+      }
+
+      .progress-track {
+        width: 100%;
+        height: 12px;
+        overflow: hidden;
+        background: #20394e;
+        border-radius: 20px;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #00aebe, #00eaff);
+        border-radius: 20px;
+        transition: width 0.5s ease;
+      }
+
+      #completionProgressText {
+        color: #c0d0df;
+        margin-top: 12px;
+      }
+
+      .chart-container canvas {
+        max-width: 100%;
+      }
+
+      /* NOTIFICATIONS */
+
+      .notification-wrapper {
+        position: relative;
+        z-index: 100;
+      }
+
+      #notificationBtn {
+        position: relative;
+        color: var(--admin-cyan);
+        background: #102c43;
+        border: 1px solid var(--admin-border);
+        border-radius: 12px;
+        padding: 11px 15px;
+        cursor: pointer;
+      }
+
+      #notificationCount {
+        color: white;
+        background: #e04455;
+        border-radius: 50%;
+        padding: 3px 7px;
+        font-size: 10px;
+      }
+
+      .notification-popup {
+        position: absolute;
+        top: calc(100% + 12px);
+        right: 0;
+        z-index: 9999;
+        width: min(350px, calc(100vw - 35px));
+        max-height: 420px;
+        overflow-y: auto;
+        padding: 20px;
+        color: white;
+        background: #102940;
+        border: 1px solid var(--admin-border);
+        border-radius: 15px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+      }
+
+      .notification-popup h3 {
+        color: var(--admin-cyan);
+      }
+
+      .notification-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin: 14px 0;
+      }
+
+      .notification-actions button {
+        padding: 8px 11px;
+        color: #b8cbdc;
+        background: #0b2035;
+        border: 1px solid var(--admin-border);
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      #notificationList p {
+        color: #c0d0df;
+        font-size: 13px;
+      }
+
+      /* PORTFOLIO MANAGEMENT */
+
+      #portfolioManagement {
+        padding: 25px;
+        background: linear-gradient(145deg, #102940, #091c30);
+        border: 1px solid var(--admin-border);
+        border-radius: 18px;
+      }
+
+      #portfolioManagement input,
+      #portfolioManagement select,
+      #portfolioManagement textarea {
+        box-sizing: border-box;
+        max-width: 100%;
+        padding: 12px;
+        color: white;
+        background: #071a2c;
+        border: 1px solid var(--admin-border);
+        border-radius: 9px;
+      }
+
+      #portfolioManagement input:focus,
+      #portfolioManagement select:focus,
+      #portfolioManagement textarea:focus {
+        outline: none;
+        border-color: var(--admin-cyan);
+      }
+
+      #portfolioManagement button {
+        padding: 11px 17px;
+        color: var(--admin-cyan);
+        background: #102c43;
+        border: 1px solid var(--admin-border);
+        border-radius: 9px;
+        cursor: pointer;
+      }
+
+      #portfolioManagement button:hover {
+        color: #061525;
+        background: var(--admin-cyan);
+      }
+
+      /* GENERAL FORM CONTROLS */
+
+      .dashboard-main input,
+      .dashboard-main select,
+      .dashboard-main textarea {
+        font-family: inherit;
+      }
+
+      .dashboard-main input:focus,
+      .dashboard-main select:focus,
+      .dashboard-main textarea:focus {
+        outline-color: var(--admin-cyan);
+      }
+
+      /* RESPONSIVE DESIGN */
+
+      @media (max-width: 1100px) {
+        .quick-stats-cards,
+        .analytics-cards {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 800px) {
+        #enquiryList,
+        #liveActivityList {
+          grid-template-columns: 1fr;
+        }
+
+        .enquiry-summary {
+          grid-template-columns: 1fr;
+        }
+
+        .reminder-cards {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 550px) {
+        .quick-stats-cards,
+        .analytics-cards,
+        .reminder-cards {
+          grid-template-columns: 1fr;
+        }
+
+        .dashboard-welcome {
+          padding: 18px;
+        }
+
+        #followUpDashboard,
+        #liveActivityMonitor,
+        #analyticsDashboard,
+        #portfolioManagement {
+          padding: 16px;
+        }
+
+        .enquiry {
+          padding: 18px;
+        }
+
+        .enquiry-action-buttons {
+          justify-content: flex-start;
+        }
+
+        .notification-popup {
+          right: -8px;
+        }
+      }
+
+      /* ===== PREMIUM ADMIN LOGIN PAGE ===== */
+
+      .container {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 25px;
+        box-sizing: border-box;
+        background:
+          radial-gradient(
+            circle at 20% 20%,
+            rgba(0, 234, 255, 0.1),
+            transparent 35%
+          ),
+          radial-gradient(
+            circle at 80% 80%,
+            rgba(0, 100, 255, 0.1),
+            transparent 35%
+          ),
+          linear-gradient(135deg, #06111f, #0b2035, #071525);
+      }
+
+      .container > h1 {
+        color: #00eaff;
+        font-size: clamp(27px, 5vw, 42px);
+        font-weight: 900;
+        letter-spacing: 3px;
+        text-align: center;
+        text-shadow: 0 0 25px rgba(0, 234, 255, 0.35);
+        margin-bottom: 10px;
+      }
+
+      .container > p {
+        color: #9dbbd0;
+        font-size: 14px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        margin-bottom: 35px;
+      }
+
+      .login-box {
+        width: 100%;
+        max-width: 410px;
+        box-sizing: border-box;
+        padding: 38px 32px;
+        background: linear-gradient(145deg, #142f49, #091c30);
+        border: 1px solid rgba(0, 234, 255, 0.3);
+        border-radius: 22px;
+        box-shadow:
+          0 20px 60px rgba(0, 0, 0, 0.4),
+          0 0 30px rgba(0, 234, 255, 0.07);
+        animation: loginAppear 0.7s ease;
+      }
+
+      .login-box h2 {
+        color: #00eaff;
+        text-align: center;
+        font-size: 24px;
+        font-weight: 800;
+        margin-bottom: 28px;
+      }
+
+      #loginForm {
+        display: flex;
+        flex-direction: column;
+        gap: 17px;
+      }
+
+      #loginForm input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 15px 16px;
+        color: #fff;
+        background: #071a2c;
+        border: 1px solid rgba(0, 234, 255, 0.22);
+        border-radius: 11px;
+        font-size: 14px;
+        outline: none;
+        transition: 0.3s ease;
+      }
+
+      #loginForm input::placeholder {
+        color: #829bb3;
+      }
+
+      #loginForm input:focus {
+        border-color: #00eaff;
+        box-shadow: 0 0 15px rgba(0, 234, 255, 0.13);
+      }
+
+      #loginForm button {
+        padding: 15px;
+        margin-top: 8px;
+        color: #061525;
+        background: linear-gradient(90deg, #00bcd4, #00eaff);
+        border: none;
+        border-radius: 11px;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: 0.3s ease;
+      }
+
+      #loginForm button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 22px rgba(0, 234, 255, 0.25);
+      }
+
+      @keyframes loginAppear {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 500px) {
+        .login-box {
+          padding: 28px 20px;
+        }
+
+        .container > h1 {
+          letter-spacing: 2px;
+        }
+      }
+
+      /* ===== PORTFOLIO FORMS DESIGN ===== */
+
+      #portfolioForm,
+      #editProjectForm {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        width: 100%;
+      }
+
+      /* Important: Hidden form must stay hidden */
+      #portfolioForm.hidden,
+      #editProjectForm.hidden {
+        display: none !important;
+      }
+
+      #editProjectForm {
+        margin-top: 20px;
+        padding: 22px;
+        border: 1px solid rgba(0, 234, 255, 0.25);
+        border-radius: 14px;
+        background: rgba(11, 27, 44, 0.85);
+      }
+
+      #editProjectForm h3 {
+        color: #00eaff;
+        margin: 0 0 10px;
+      }
+
+      #editProjectForm label {
+        color: #d8e8f5;
+        font-weight: 600;
+      }
+
+      #editProjectForm input,
+      #editProjectForm select,
+      #editProjectForm textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 13px;
+        border: 1px solid #31516b;
+        border-radius: 9px;
+        background: #0b1b2c;
+        color: #fff;
+        outline: none;
+      }
+
+      #editProjectForm input:focus,
+      #editProjectForm select:focus,
+      #editProjectForm textarea:focus {
+        border-color: #00eaff;
+        box-shadow: 0 0 10px rgba(0, 234, 255, 0.15);
+      }
+
+      #editProjectForm textarea {
+        min-height: 110px;
+        resize: vertical;
+      }
+
+      #editProjectForm button {
+        padding: 13px 18px;
+        border: 1px solid #00d9ed;
+        border-radius: 9px;
+        background: linear-gradient(90deg, #00bcd4, #007bff);
+        color: white;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      #editProjectForm button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 18px rgba(0, 234, 255, 0.25);
+      }
+
+      #editProjectMessage {
+        color: #00eaff;
+        font-weight: 600;
+      }
+      #editProjectForm label:has(input[type="checkbox"]) {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 10px;
+        width: 100%;
+      }
+
+      #editProjectForm label input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        margin: 0;
+      }
+      .portfolio-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin: 20px 0;
+      }
+
+      .portfolio-stat-card {
+        padding: 22px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #142b43, #0b1b2c);
+        border: 1px solid rgba(0, 234, 255, 0.25);
+        text-align: center;
+      }
+
+      .portfolio-stat-card h4 {
+        color: #bdcbd8;
+        margin: 0 0 12px;
+      }
+
+      .portfolio-stat-card p {
+        color: #00eaff;
+        font-size: 30px;
+        font-weight: 800;
+        margin: 0;
+      }
+
+      @media (max-width: 600px) {
+        .portfolio-stats {
+          grid-template-columns: 1fr;
+        }
+      }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   </head>
@@ -1832,7 +3756,7 @@
       </div>
 
       <div class="dashboard hidden" id="dashboard">
-        <aside class="dashboard-sidebar">
+        <aside class="dashboard-sidebar" id="dashboardSidebar">
           <h2>AI TAG</h2>
           <p>COMMAND CENTER</p>
 
@@ -1842,6 +3766,7 @@
             <a href="#followUpDashboard">◷ Reminders</a>
             <a href="#analyticsDashboard">▦ Analytics</a>
             <a href="#liveActivityMonitor">📡 Live Tracking</a>
+            <a href="#portfolioManagement">▣ Portfolio Management</a>
           </nav>
 
           <div class="sidebar-footer">
@@ -1852,6 +3777,9 @@
 
         <main class="dashboard-main">
           <div class="dashboard-welcome">
+            <button type="button" id="menuToggle" class="menu-toggle">
+              ☰
+            </button>
             <div>
               <h2>Welcome to AI TAG INNOVATION</h2>
               <p>Manage your business enquiries and track your progress.</p>
@@ -1974,9 +3902,13 @@
 
             <div id="followUpList"></div>
           </section>
-          <button onclick="refreshEnquiries()">Refresh Enquiries</button>
-          <button onclick="exportToExcel()">Export to Excel</button>
-          <button onclick="logoutAdmin()">Logout</button>
+
+          <div class="enquiry-action-buttons">
+            <button onclick="refreshEnquiries()">Refresh Enquiries</button>
+            <button onclick="exportToExcel()">Export to Excel</button>
+            <button onclick="logoutAdmin()">Logout</button>
+          </div>
+
           <div class="enquiry-filters">
             <button onclick="filterEnquiries('All')">All</button>
             <button onclick="filterEnquiries('Civil')">Civil</button>
@@ -2049,6 +3981,159 @@
             </div>
           </section>
           <div id="enquiryList"></div>
+
+          <!-- PORTFOLIO MANAGEMENT -->
+          <section id="portfolioManagement" class="portfolio-management">
+            <div class="portfolio-heading">
+              <div>
+                <h2>Portfolio Management</h2>
+                <p>Upload and manage your company projects</p>
+              </div>
+            </div>
+
+            <div class="portfolio-upload-card">
+              <h3>Upload New Project</h3>
+
+              <form id="portfolioForm">
+                <label>Project Title</label>
+                <input
+                  type="text"
+                  id="projectTitle"
+                  placeholder="Enter project title"
+                  required
+                />
+
+                <label>Project Category</label>
+                <select id="projectCategory" required>
+                  <option value="">Select Category</option>
+                  <option value="Civil">Civil</option>
+                  <option value="Software">Software</option>
+                  <option value="Interior">Interior Designing</option>
+                  <option value="Digital Marketing">Digital Marketing</option>
+                </select>
+
+                <label>Project Description</label>
+                <textarea
+                  id="projectDescription"
+                  placeholder="Describe your project"
+                  required
+                ></textarea>
+
+                <label>Media Type</label>
+                <select id="projectMediaType" required>
+                  <option value="IMAGE">Image</option>
+                  <option value="VIDEO">Video</option>
+                </select>
+
+                <label>Project Image / Video</label>
+                <input
+                  type="file"
+                  id="projectFile"
+                  accept="image/*,video/*"
+                  required
+                />
+
+                <label class="portfolio-publish-option">
+                  <input type="checkbox" id="projectPublished" checked />
+                  Publish on public website
+                </label>
+
+                <button type="submit" id="portfolioSubmitBtn">
+                  Upload Project
+                </button>
+
+                <p id="portfolioMessage"></p>
+              </form>
+
+              <form id="editProjectForm" class="hidden">
+                <h3>Edit Project</h3>
+
+                <input type="hidden" id="editProjectId" />
+
+                <label>Project Title</label>
+                <input type="text" id="editProjectTitle" required />
+
+                <label>Project Category</label>
+                <select id="editProjectCategory" required>
+                  <option value="Civil">Civil</option>
+                  <option value="Software">Software</option>
+                  <option value="Interior">Interior Designing</option>
+                  <option value="Digital Marketing">Digital Marketing</option>
+                </select>
+
+                <label>Project Description</label>
+                <textarea id="editProjectDescription" required></textarea>
+
+                <label>Media Type</label>
+                <select id="editProjectMediaType" required>
+                  <option value="IMAGE">Image</option>
+                  <option value="VIDEO">Video</option>
+                </select>
+
+                <label>Replace Image / Video (Optional)</label>
+                <input
+                  type="file"
+                  id="editProjectFile"
+                  accept="image/*,video/*"
+                />
+
+                <label>
+                  <input type="checkbox" id="editProjectPublished" />
+                  Publish on public website
+                </label>
+
+                <button type="submit" id="editProjectSubmitBtn">
+                  Save Changes
+                </button>
+
+                <button type="button" id="cancelEditProjectBtn">Cancel</button>
+
+                <p id="editProjectMessage"></p>
+              </form>
+            </div>
+
+            <div class="portfolio-projects-area">
+              <h3>Uploaded Projects</h3>
+              <div class="portfolio-stats">
+                <div class="portfolio-stat-card">
+                  <h4>Total Projects</h4>
+                  <p id="totalProjectCount">0</p>
+                </div>
+
+                <div class="portfolio-stat-card">
+                  <h4>Published</h4>
+                  <p id="publishedProjectCount">0</p>
+                </div>
+
+                <div class="portfolio-stat-card">
+                  <h4>Unpublished</h4>
+                  <p id="unpublishedProjectCount">0</p>
+                </div>
+              </div>
+              <div class="portfolio-filters">
+                <input
+                  type="text"
+                  id="portfolioSearch"
+                  placeholder="Search projects..."
+                />
+
+                <select id="portfolioCategoryFilter">
+                  <option value="">All Categories</option>
+                  <option value="Civil">Civil</option>
+                  <option value="Software">Software</option>
+                  <option value="Interior">Interior</option>
+                  <option value="Digital Marketing">Digital Marketing</option>
+                </select>
+
+                <select id="portfolioStatusFilter">
+                  <option value="">All Status</option>
+                  <option value="true">Published</option>
+                  <option value="false">Unpublished</option>
+                </select>
+              </div>
+              <div id="adminPortfolioList"></div>
+            </div>
+          </section>
         </main>
       </div>
     </div>
@@ -2245,11 +4330,17 @@
       loginForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
+        console.log("LOGIN BUTTON CLICKED");
+
         const username = document.getElementById("username").value;
         const password = document.getElementById("password").value;
 
+        console.log("Username entered:", username);
+
         try {
+          console.log("Getting CSRF token...");
           await getCsrfToken();
+          console.log("CSRF token received");
 
           const loginResponse = await fetch(`${API_BASE}/api/auth/login`, {
             method: "POST",
@@ -2260,18 +4351,23 @@
             },
             body: JSON.stringify({ username, password }),
           });
-
+          console.log("Login API status:", loginResponse.status);
           if (!loginResponse.ok) {
             throw new Error("Login failed");
           }
 
-          await loadEnquiries();
-          await loadRecentVisitorNotifications();
-          await loadVisitorAnalytics();
-          await loadDailyVisitorAnalytics();
-          await loadVisitorComparison();
+          // Show dashboard immediately after successful login
           document.getElementById("loginBox").classList.add("hidden");
           document.getElementById("dashboard").classList.remove("hidden");
+
+          // Load dashboard data simultaneously
+          Promise.allSettled([
+            loadEnquiries(),
+            loadRecentVisitorNotifications(),
+            loadVisitorAnalytics(),
+            loadDailyVisitorAnalytics(),
+            loadVisitorComparison(),
+          ]);
 
           if (enquiryRefreshInterval) {
             clearInterval(enquiryRefreshInterval);
@@ -2289,6 +4385,7 @@
                 await loadVisitorComparison();
               } catch (error) {
                 console.error("Live dashboard refresh failed:", error);
+                console.error("Login error:", error);
               }
             }
           }, 10000);
@@ -2355,11 +4452,22 @@
                   : visitor.pagePath || "Unknown";
 
           page.textContent = "Page: " + pageName;
+
           const time = document.createElement("p");
+
           time.textContent =
             "Visited: " +
             (visitor.visitedAt
-              ? new Date(visitor.visitedAt).toLocaleString()
+              ? new Date(visitor.visitedAt).toLocaleString("en-IN", {
+                  timeZone: "Asia/Kolkata",
+                  day: "2-digit",
+                  month: "short",
+                  year: "numeric",
+                  hour: "2-digit",
+                  minute: "2-digit",
+                  second: "2-digit",
+                  hour12: true,
+                })
               : "Time unavailable");
 
           const status = document.createElement("span");
@@ -2394,6 +4502,7 @@
           }
 
           const visitors = await response.json();
+          console.log("Visitor time from backend:", visitors[0]?.visitedAt);
           renderLiveActivity(visitors);
 
           if (isFirstVisitorLoad) {
@@ -2417,7 +4526,9 @@
           const incomingVisitors = visitors.filter(
             (visitor) => !knownVisitorIds.has(String(visitor.id)),
           );
-
+          console.log("Recent visitors:", visitors);
+          console.log("Known visitor IDs:", [...knownVisitorIds]);
+          console.log("Incoming visitors:", incomingVisitors);
           incomingVisitors.forEach((visitor) => {
             knownVisitorIds.add(String(visitor.id));
             newVisitorNotifications.unshift(visitor);
@@ -2467,9 +4578,20 @@
 
           growthElement.innerHTML = `${arrow} ${growth > 0 ? "+" : ""}${growth}%`;
 
-          growthElement.style.color =
-            growth > 0 ? "#00ff99" : growth < 0 ? "#ff5c5c" : "#ffffff";
+          growthElement.style.setProperty(
+            "color",
+            growth > 0 ? "#00ff99" : growth < 0 ? "#ff5c5c" : "#ffffff",
+            "important",
+          );
 
+          growthElement.style.setProperty(
+            "-webkit-text-fill-color",
+            growth > 0 ? "#00ff99" : growth < 0 ? "#ff5c5c" : "#ffffff",
+            "important",
+          );
+
+          growthElement.style.display = "inline-block";
+          growthElement.style.visibility = "visible";
           growthElement.style.color =
             growth > 0 ? "#00ff99" : growth < 0 ? "#ff5c5c" : "#ffffff";
         } catch (error) {
@@ -2953,9 +5075,55 @@
           enquiryList.appendChild(card);
         });
       }
+
+      function showAdminToast(message, type = "success") {
+        const toast = document.createElement("div");
+
+        const colors = {
+          success: "#00c853",
+          error: "#ff4545",
+          info: "#00baff",
+        };
+
+        toast.textContent = message;
+
+        toast.style.cssText = `
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 99999;
+    max-width: 350px;
+    padding: 16px 24px;
+    border-radius: 12px;
+    background: #071426;
+    color: white;
+    border-left: 4px solid ${colors[type] || colors.success};
+    box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateX(30px);
+    transition: all 0.35s ease;
+  `;
+
+        document.body.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.style.opacity = "1";
+          toast.style.transform = "translateX(0)";
+        });
+
+        setTimeout(() => {
+          toast.style.opacity = "0";
+          toast.style.transform = "translateX(30px)";
+
+          setTimeout(() => toast.remove(), 400);
+        }, 5000);
+      }
+
       function exportToExcel() {
         if (allEnquiries.length === 0) {
-          alert("No enquiries available to export!");
+          showAdminToast("No enquiries available to export!", "error");
           return;
         }
 
@@ -3002,8 +5170,80 @@
 
         URL.revokeObjectURL(url);
       }
+      function showDeleteConfirm(message) {
+        return new Promise((resolve) => {
+          const overlay = document.createElement("div");
+
+          overlay.style.cssText = `
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100000;
+      padding: 20px;
+    `;
+
+          const modal = document.createElement("div");
+
+          modal.style.cssText = `
+      width: 100%;
+      max-width: 400px;
+      background: #071426;
+      border: 1px solid rgba(0, 186, 255, 0.3);
+      border-radius: 18px;
+      padding: 28px;
+      color: white;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      font-family: inherit;
+    `;
+
+          modal.innerHTML = `
+      <div style="font-size:38px; margin-bottom:15px;">⚠️</div>
+      <h3 style="margin:0 0 12px; font-size:21px;">
+        Confirm Delete
+      </h3>
+      <p style="color:#aab8ca; font-size:14px; line-height:1.6; margin-bottom:25px;">
+        ${message}
+      </p>
+      <div style="display:flex; gap:12px; justify-content:center;">
+        <button id="cancelDeleteBtn"
+          style="padding:11px 22px; border-radius:9px; border:1px solid #52647a; background:transparent; color:white; cursor:pointer;">
+          Cancel
+        </button>
+        <button id="confirmDeleteBtn"
+          style="padding:11px 22px; border-radius:9px; border:none; background:#e53945; color:white; font-weight:600; cursor:pointer;">
+          Delete
+        </button>
+      </div>
+    `;
+
+          overlay.appendChild(modal);
+          document.body.appendChild(overlay);
+
+          function closeModal(result) {
+            overlay.remove();
+            resolve(result);
+          }
+
+          modal
+            .querySelector("#cancelDeleteBtn")
+            .addEventListener("click", () => closeModal(false));
+
+          modal
+            .querySelector("#confirmDeleteBtn")
+            .addEventListener("click", () => closeModal(true));
+
+          overlay.addEventListener("click", (event) => {
+            if (event.target === overlay) closeModal(false);
+          });
+        });
+      }
       async function deleteEnquiry(id) {
-        const confirmDelete = confirm(
+        const confirmDelete = await showDeleteConfirm(
           "Are you sure you want to delete this enquiry?",
         );
 
@@ -3021,14 +5261,14 @@
           });
 
           if (response.ok) {
-            alert("Enquiry deleted successfully!");
             await loadEnquiries();
+            showAdminToast("Enquiry deleted successfully!", "success");
           } else {
-            alert("Unable to delete enquiry.");
+            showAdminToast("Unable to delete enquiry.", "error");
           }
         } catch (error) {
           console.error(error);
-          alert("Server connection error!");
+          showAdminToast("Server connection error!", "error");
         }
       }
       async function updateEnquiryStatus(id, status) {
@@ -3050,13 +5290,13 @@
 
           if (response.ok) {
             await loadEnquiries();
-            alert("Enquiry status updated successfully!");
+            showAdminToast("Enquiry status updated successfully!", "success");
           } else {
-            alert("Unable to update status!");
+            showAdminToast("Unable to update status!", "error");
           }
         } catch (error) {
           console.error(error);
-          alert("Server connection error!");
+          showAdminToast("Follow-up date saved successfully!", "success");
         }
       }
       async function updateFollowUpDate(id, followUpDate) {
@@ -3075,17 +5315,19 @@
               }),
             },
           );
+
           if (response.ok) {
             await loadEnquiries();
-            alert("Follow-up date saved successfully!");
+            showAdminToast("Follow-up date saved successfully!", "success");
           } else {
-            alert("Unable to save follow-up date!");
+            showAdminToast("Unable to save follow-up date!", "error");
           }
         } catch (error) {
           console.error(error);
-          alert("Server connection error!");
+          showAdminToast("Server connection error!", "error");
         }
       }
+
       function renderFollowUpDashboard() {
         const today = new Date();
         const todayString =
@@ -3392,6 +5634,436 @@
           document.getElementById("notificationList").innerHTML =
             "<p>No new enquiries.</p>";
         });
+
+      const menuToggle = document.getElementById("menuToggle");
+      const dashboardSidebar = document.getElementById("dashboardSidebar");
+
+      if (menuToggle && dashboardSidebar) {
+        menuToggle.addEventListener("click", function () {
+          if (window.innerWidth <= 768) {
+            dashboardSidebar.classList.toggle("sidebar-open");
+          } else {
+            dashboardSidebar.classList.toggle("sidebar-closed");
+          }
+        });
+        // Close sidebar when clicking outside
+        document.addEventListener("click", function (event) {
+          if (window.innerWidth <= 768) {
+            const clickedInsideSidebar = dashboardSidebar.contains(
+              event.target,
+            );
+
+            const clickedMenuButton = menuToggle.contains(event.target);
+
+            if (!clickedInsideSidebar && !clickedMenuButton) {
+              dashboardSidebar.classList.remove("sidebar-open");
+            }
+          }
+        });
+      }
+
+      // ===== PORTFOLIO MENU NAVIGATION =====
+
+      const portfolioSection = document.getElementById("portfolioManagement");
+
+      const portfolioMenuLink = document.querySelector(
+        '.dashboard-sidebar a[href="#portfolioManagement"]',
+      );
+
+      if (portfolioMenuLink && portfolioSection) {
+        portfolioMenuLink.addEventListener("click", function (event) {
+          event.preventDefault();
+
+          portfolioSection.classList.add("active");
+          loadAdminProjects();
+
+          portfolioSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+
+          if (window.innerWidth <= 768) {
+            dashboardSidebar.classList.remove("sidebar-open");
+          }
+        });
+
+        // Hide Portfolio when another sidebar menu is selected
+        document
+          .querySelectorAll(".dashboard-sidebar nav a")
+          .forEach((link) => {
+            if (link !== portfolioMenuLink) {
+              link.addEventListener("click", function () {
+                portfolioSection.classList.remove("active");
+
+                if (window.innerWidth <= 768) {
+                  dashboardSidebar.classList.remove("sidebar-open");
+                }
+              });
+            }
+          });
+
+        // ===== PORTFOLIO UPLOAD AND PROJECT LIST =====
+
+        const portfolioForm = document.getElementById("portfolioForm");
+
+        async function loadAdminProjects() {
+          const list = document.getElementById("adminPortfolioList");
+
+          try {
+            const response = await fetch(`${API_BASE}/api/admin/projects`, {
+              method: "GET",
+              credentials: "include",
+            });
+
+            if (!response.ok) {
+              throw new Error("Unable to load projects");
+            }
+
+            const projects = await response.json();
+            // Update Portfolio Statistics
+            const totalProjects = projects.length;
+
+            const publishedProjects = projects.filter(
+              (project) => project.published === true,
+            ).length;
+
+            const unpublishedProjects = totalProjects - publishedProjects;
+
+            document.getElementById("totalProjectCount").textContent =
+              totalProjects;
+
+            document.getElementById("publishedProjectCount").textContent =
+              publishedProjects;
+
+            document.getElementById("unpublishedProjectCount").textContent =
+              unpublishedProjects;
+            const searchText = document
+              .getElementById("portfolioSearch")
+              .value.toLowerCase();
+
+            const categoryFilter = document.getElementById(
+              "portfolioCategoryFilter",
+            ).value;
+
+            const statusFilter = document.getElementById(
+              "portfolioStatusFilter",
+            ).value;
+
+            const filteredProjects = projects.filter((project) => {
+              const matchesSearch = (project.title || "")
+                .toLowerCase()
+                .includes(searchText);
+
+              const matchesCategory =
+                !categoryFilter || project.category === categoryFilter;
+
+              const matchesStatus =
+                statusFilter === "" ||
+                String(project.published) === statusFilter;
+
+              return matchesSearch && matchesCategory && matchesStatus;
+            });
+            list.replaceChildren();
+            console.log("Admin Projects:", projects);
+
+            if (projects.length === 0) {
+              list.textContent = "No projects uploaded yet.";
+              return;
+            }
+
+            filteredProjects.forEach((project) => {
+              const card = document.createElement("div");
+              card.className = "admin-portfolio-card";
+
+              let media;
+
+              if (project.mediaType === "VIDEO") {
+                media = document.createElement("video");
+                media.controls = true;
+              } else {
+                media = document.createElement("img");
+                media.alt = project.title || "Portfolio project";
+              }
+
+              media.src = project.imageUrl;
+
+              const title = document.createElement("h4");
+              title.textContent = project.title;
+
+              const category = document.createElement("p");
+              category.textContent = "Category: " + project.category;
+
+              const description = document.createElement("p");
+              description.textContent = project.description || "";
+
+              const status = document.createElement("p");
+              status.textContent = project.published
+                ? "Published"
+                : "Unpublished";
+              const editButton = document.createElement("button");
+              editButton.textContent = "Edit Project";
+              editButton.className = "edit-project-btn";
+
+              editButton.addEventListener("click", () => {
+                editAdminProject(project);
+              });
+              const deleteButton = document.createElement("button");
+              deleteButton.textContent = "Delete Project";
+              deleteButton.className = "delete-project-btn";
+
+              deleteButton.addEventListener("click", () => {
+                deleteAdminProject(project.id, project.title);
+              });
+              card.append(
+                media,
+                title,
+                category,
+                description,
+                status,
+                editButton,
+                deleteButton,
+              );
+              list.appendChild(card);
+            });
+          } catch (error) {
+            console.error("Portfolio loading error:", error);
+            list.textContent =
+              "Unable to load projects. Please check your login.";
+          }
+        }
+
+        function editAdminProject(project) {
+          document.getElementById("editProjectId").value = project.id;
+          document.getElementById("editProjectTitle").value =
+            project.title || "";
+          document.getElementById("editProjectCategory").value =
+            project.category || "";
+          document.getElementById("editProjectDescription").value =
+            project.description || "";
+          document.getElementById("editProjectMediaType").value =
+            project.mediaType || "IMAGE";
+          document.getElementById("editProjectPublished").checked =
+            project.published;
+
+          document.getElementById("editProjectFile").value = "";
+
+          document.getElementById("portfolioForm").classList.add("hidden");
+          document.getElementById("editProjectForm").classList.remove("hidden");
+
+          document.getElementById("editProjectForm").scrollIntoView({
+            behavior: "smooth",
+            block: "center",
+          });
+        }
+
+        const editProjectForm = document.getElementById("editProjectForm");
+
+        editProjectForm.addEventListener("submit", async function (event) {
+          event.preventDefault();
+
+          const message = document.getElementById("editProjectMessage");
+          const submitButton = document.getElementById("editProjectSubmitBtn");
+
+          const id = document.getElementById("editProjectId").value;
+          const title = document
+            .getElementById("editProjectTitle")
+            .value.trim();
+          const category = document.getElementById("editProjectCategory").value;
+          const description = document
+            .getElementById("editProjectDescription")
+            .value.trim();
+          const mediaType = document.getElementById(
+            "editProjectMediaType",
+          ).value;
+          const published = document.getElementById(
+            "editProjectPublished",
+          ).checked;
+          const file = document.getElementById("editProjectFile").files[0];
+
+          if (
+            file &&
+            ((mediaType === "IMAGE" && !file.type.startsWith("image/")) ||
+              (mediaType === "VIDEO" && !file.type.startsWith("video/")))
+          ) {
+            message.textContent =
+              "Selected file does not match the media type.";
+            return;
+          }
+
+          const formData = new FormData();
+          formData.append("title", title);
+          formData.append("category", category);
+          formData.append("description", description);
+          formData.append("mediaType", mediaType);
+          formData.append("published", published);
+
+          if (file) {
+            formData.append("file", file);
+          }
+
+          try {
+            submitButton.disabled = true;
+            submitButton.textContent = "Saving...";
+
+            await getCsrfToken();
+
+            const response = await fetch(
+              `${API_BASE}/api/admin/projects/${id}`,
+              {
+                method: "PUT",
+                credentials: "include",
+                headers: {
+                  "X-CSRF-TOKEN": csrfToken,
+                },
+                body: formData,
+              },
+            );
+
+            if (!response.ok) {
+              throw new Error(await response.text());
+            }
+
+            message.textContent = "Project updated successfully!";
+
+            editProjectForm.reset();
+            editProjectForm.classList.add("hidden");
+            document.getElementById("portfolioForm").classList.remove("hidden");
+
+            await loadAdminProjects();
+          } catch (error) {
+            console.error("Project update error:", error);
+            message.textContent = "Update failed: " + error.message;
+          } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Save Changes";
+          }
+        });
+
+        document
+          .getElementById("cancelEditProjectBtn")
+          .addEventListener("click", function () {
+            editProjectForm.reset();
+            editProjectForm.classList.add("hidden");
+            document.getElementById("portfolioForm").classList.remove("hidden");
+          });
+        [
+          "portfolioSearch",
+          "portfolioCategoryFilter",
+          "portfolioStatusFilter",
+        ].forEach((id) => {
+          document.getElementById(id).addEventListener("input", () => {
+            loadAdminProjects();
+          });
+
+          document.getElementById(id).addEventListener("change", () => {
+            loadAdminProjects();
+          });
+        });
+        async function deleteAdminProject(id, title) {
+          const confirmed = await showDeleteConfirm(
+            `Are you sure you want to delete "${title}"?`,
+          );
+
+          if (!confirmed) return;
+
+          try {
+            await getCsrfToken();
+
+            const response = await fetch(
+              `${API_BASE}/api/admin/projects/${id}`,
+              {
+                method: "DELETE",
+                credentials: "include",
+                headers: {
+                  "X-CSRF-TOKEN": csrfToken,
+                },
+              },
+            );
+
+            if (!response.ok) {
+              throw new Error("Unable to delete project");
+            }
+
+            showAdminToast("Project deleted successfully!", "success");
+
+            await loadAdminProjects();
+          } catch (error) {
+            console.error("Project delete error:", error);
+            showAdminToast("Delete failed: " + error.message, "error");
+          }
+        }
+        // Upload project
+        portfolioForm.addEventListener("submit", async function (event) {
+          event.preventDefault();
+
+          const message = document.getElementById("portfolioMessage");
+          const submitButton = document.getElementById("portfolioSubmitBtn");
+
+          const title = document.getElementById("projectTitle").value.trim();
+          const category = document.getElementById("projectCategory").value;
+          const description = document
+            .getElementById("projectDescription")
+            .value.trim();
+          const mediaType = document.getElementById("projectMediaType").value;
+          const file = document.getElementById("projectFile").files[0];
+          const published = document.getElementById("projectPublished").checked;
+
+          if (!file) {
+            message.textContent = "Please select an image or video.";
+            return;
+          }
+
+          if (
+            (mediaType === "IMAGE" && !file.type.startsWith("image/")) ||
+            (mediaType === "VIDEO" && !file.type.startsWith("video/"))
+          ) {
+            message.textContent =
+              "Selected file does not match the media type.";
+            return;
+          }
+
+          const formData = new FormData();
+          formData.append("title", title);
+          formData.append("category", category);
+          formData.append("description", description);
+          formData.append("mediaType", mediaType);
+          formData.append("file", file);
+          formData.append("published", published);
+
+          try {
+            submitButton.disabled = true;
+            submitButton.textContent = "Uploading...";
+            message.textContent = "Uploading your project. Please wait...";
+
+            await getCsrfToken();
+
+            const response = await fetch(`${API_BASE}/api/admin/projects`, {
+              method: "POST",
+              credentials: "include",
+              headers: {
+                "X-CSRF-TOKEN": csrfToken,
+              },
+              body: formData,
+            });
+
+            if (!response.ok) {
+              const errorText = await response.text();
+              throw new Error(errorText || "Project upload failed");
+            }
+
+            portfolioForm.reset();
+            message.textContent = "Project uploaded successfully!";
+
+            await loadAdminProjects();
+          } catch (error) {
+            console.error("Portfolio upload error:", error);
+            message.textContent = "Upload failed: " + error.message;
+          } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Upload Project";
+          }
+        });
+      }
     </script>
     <audio id="notificationSound" preload="auto">
       <source

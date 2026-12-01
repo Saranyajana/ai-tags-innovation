@@ -4,40 +4,134 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>AI TAGS INNOVATION | Building Tomorrow</title>
+    <!-- Primary SEO -->
+    <title>AI TAGS INNOVATION | Civil, Software & Digital Solutions</title>
 
     <meta
       name="description"
-      content="AI TAGS INNOVATION provides civil construction, interior design, software development and digital marketing services."
+      content="AI TAGS INNOVATION delivers civil construction, interior design, software development and digital marketing solutions in Dharmapuri, Salem and Hosur."
     />
 
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="AI TAGS INNOVATION" />
+    <meta name="theme-color" content="#07111d" />
+    <meta name="language" content="English" />
+
+    <!-- Canonical URL -->
+    <link
+      rel="canonical"
+      href="https://ai-tags-innovation.janasaranya45.workers.dev/"
+    />
+
+    <!-- Open Graph: Facebook / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI TAGS INNOVATION" />
+    <meta
+      property="og:title"
+      content="AI TAGS INNOVATION | Civil, Software & Digital Solutions"
+    />
+    <meta
+      property="og:description"
+      content="Building innovative solutions in civil construction, interiors, software development and digital marketing."
+    />
+    <meta
+      property="og:url"
+      content="https://ai-tags-innovation.janasaranya45.workers.dev/"
+    />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="AI TAGS INNOVATION | Building the Future"
+    />
+    <meta
+      name="twitter:description"
+      content="Explore our civil, interior, software and digital marketing solutions."
+    />
+
+    <!-- Performance -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+
+    <!-- Main CSS -->
     <link rel="stylesheet" href="style.css" />
+
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/jsm/"
+        }
+      }
+    </script>
   </head>
+
   <body class="home-page">
-    <!-- Header -->
+    <div id="scrollProgress"></div>
+
+    <button id="backToTop" aria-label="Back to top">↑</button>
+    <!-- CINEMATIC LOGO INTRO -->
+    <div id="logoIntro">
+      <canvas id="logoParticles"></canvas>
+
+      <div class="intro-logo">
+        <h1>AI TAGS</h1>
+        <p>INNOVATION</p>
+        <span>BUILDING TOMORROW</span>
+      </div>
+    </div>
+
+    <!-- MAIN HEADER -->
+    <!-- MAIN HEADER -->
     <header class="header">
       <div class="logo">AI TAGS <span>INNOVATION</span></div>
 
-      <nav class="navbar">
-        <a href="index.html">Home</a>
-        <a href="#about">About Us</a>
-        <a href="#contact">Contact</a>
+      <nav class="navbar" id="mainNavbar" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-section="home">Home</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#services" class="nav-link" data-section="services"
+          >Services</a
+        >
+        <a href="portfolio.html" class="nav-link">Portfolio</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
       </nav>
 
-      <a
-        href="https://wa.me/917603898500"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn"
-      >
-        Let's Talk
-      </a>
+      <div class="nav-actions">
+        <a
+          href="https://wa.me/917603898500"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="whatsapp-nav"
+          aria-label="Chat on WhatsApp"
+        >
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.33 4.96L2 22l5.27-1.38a9.9 9.9 0 0 0 4.77 1.22h.01c5.46 0 9.91-4.45 9.91-9.91A9.87 9.87 0 0 0 12.04 2Zm0 18.16h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.13.82.84-3.05-.2-.31a8.2 8.2 0 1 1 6.98 3.86Zm4.5-6.14c-.25-.12-1.48-.73-1.71-.81-.23-.08-.4-.12-.57.12-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.73-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.37-.78-1.87-.2-.49-.41-.42-.57-.43h-.49c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.02 2.61c.12.17 1.77 2.7 4.29 3.79.6.26 1.07.42 1.43.54.6.19 1.15.16 1.58.1.48-.07 1.48-.61 1.69-1.2.21-.59.21-1.1.15-1.2-.06-.1-.23-.16-.48-.28Z"
+            />
+          </svg>
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mainNavbar"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </header>
 
-    <!-- Home Hero Section -->
-
+    <!-- HERO SECTION -->
     <section class="hero">
       <div class="hero-universe">
+        <canvas id="heroBuildingCanvas"></canvas>
         <div class="universe-glow"></div>
         <div class="universe-grid"></div>
 
@@ -51,49 +145,11 @@
             <p class="tagline">INNOVATION · TECHNOLOGY · CREATIVITY</p>
 
             <h1>
-              BUILDING<br />
-              <span>THE FUTURE</span>
+              INNOVATION IN <br />
+              <span>EVERY DIMENSION</span>
             </h1>
 
-            <p class="hero-description">
-              Transforming imagination into intelligent technology, modern
-              architecture and extraordinary digital experiences.
-            </p>
-
-            <a href="#about" class="primary-btn">DISCOVER OUR WORLD ↗</a>
-          </div>
-
-          <div class="hero-visual">
-            <div class="earth-orbit orbit-one"></div>
-            <div class="earth-orbit orbit-two"></div>
-
-            <div class="earth-container">
-              <canvas id="earthCanvas"></canvas>
-              <div class="earth-fallback">
-                <div class="earth-core">AI</div>
-              </div>
-            </div>
-
-            <div class="floating-label label-civil">
-              <span>🏗️</span>
-              <div>
-                <strong>CIVIL INNOVATION</strong>
-                <small>Building Tomorrow</small>
-              </div>
-            </div>
-
-            <div class="floating-label label-software">
-              <span>⌘</span>
-              <div>
-                <strong>SOFTWARE TECHNOLOGY</strong>
-                <small>Creating Possibilities</small>
-              </div>
-            </div>
-
-            <div class="floating-label label-ai">
-              <span>✦</span>
-              ARTIFICIAL INTELLIGENCE
-            </div>
+            <a href="#about" class="primary-btn"> DISCOVER OUR WORLD ↗ </a>
           </div>
         </div>
 
@@ -102,7 +158,31 @@
           <span>SCROLL TO EXPLORE ↓</span>
         </div>
       </div>
+    </section>
 
+    <!-- CINEMATIC 3D SCROLL EXPERIENCE -->
+    <section class="scroll-experience">
+      <div class="scroll-3d-visual earth-experience">
+        <canvas id="experienceCanvas"></canvas>
+
+        <div class="earth-brand">
+          <span>WELCOME TO</span>
+          <h2>AI TAGS</h2>
+          <p>INNOVATION</p>
+        </div>
+
+        <div class="scene-label">
+          <span>OUR WORLD · OUR VISION</span>
+          <h2 id="sceneTitle">A WORLD OF POSSIBILITIES</h2>
+          <p id="sceneDescription">
+            Where architecture meets intelligent technology.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CIVIL AND SOFTWARE SELECTION -->
+    <section class="universe-selection">
       <h2 class="choose-title">EXPLORE OUR UNIVERSE</h2>
 
       <div class="selection-container">
@@ -126,83 +206,104 @@
       </div>
     </section>
 
-    <!-- About Section -->
+    <!-- PREMIUM ABOUT SECTION -->
     <section id="about" class="about-section">
       <div class="about-container">
         <div class="about-content">
-          <span class="section-tag">WHO WE ARE</span>
+          <span class="section-tag">✦ WHO WE ARE</span>
 
-          <h2>About <span>AI TAGS INNOVATION</span></h2>
+          <h2>
+            Innovation That <br />
+            <span>Builds The Future.</span>
+          </h2>
 
           <p>
-            AI TAGS INNOVATION brings together technology, creativity and
-            professional expertise to deliver innovative solutions for
-            businesses and individuals.
+            AI TAGS INNOVATION brings technology, creativity and professional
+            expertise together to create smarter digital experiences and
+            exceptional spaces.
           </p>
 
           <p>
-            We focus on building better spaces and smarter digital experiences
-            through quality, innovation and commitment.
+            From modern construction to advanced software solutions, we turn
+            ambitious ideas into meaningful results through quality and
+            innovation.
           </p>
+
+          <a href="#contact" class="about-cta">
+            Let's Work Together <span>↗</span>
+          </a>
         </div>
 
         <div class="about-cards">
           <div class="about-card">
-            <span>🎯</span>
+            <div class="about-icon">◎</div>
+            <span class="about-number">01</span>
             <h3>Our Mission</h3>
             <p>
-              To provide reliable and creative solutions that help businesses
-              and individuals grow.
+              Deliver reliable, creative and future-ready solutions that help
+              businesses and individuals grow.
             </p>
           </div>
 
           <div class="about-card">
-            <span>🚀</span>
+            <div class="about-icon">✧</div>
+            <span class="about-number">02</span>
             <h3>Our Vision</h3>
             <p>
-              To become a trusted name in technology, construction and digital
-              innovation.
+              Become a trusted destination for technology, construction and
+              digital innovation.
+            </p>
+          </div>
+
+          <div class="about-card about-card-wide">
+            <div class="about-icon">⌘</div>
+            <span class="about-number">03</span>
+            <h3>Our Approach</h3>
+            <p>
+              Understand. Design. Develop. Deliver. Every project begins with
+              your vision and ends with a solution built around your goals.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- PREMIUM CONTACT SECTION -->
     <section id="contact" class="contact-section">
       <div class="contact-heading">
-        <span>GET IN TOUCH</span>
-        <h2>Let's Build Something Great</h2>
-        <p>Connect with AI TAGS INNOVATION for your next project.</p>
+        <span class="section-tag">✦ GET IN TOUCH</span>
+        <h2>Let's Create <span>Something Extraordinary.</span></h2>
+        <p>Have a project in mind? Let's turn your idea into reality.</p>
       </div>
 
       <div class="contact-container">
         <div class="contact-info">
-          <h3>Let's Talk About Your Project</h3>
+          <span class="contact-small-tag">LET'S CONNECT</span>
+          <h3>Your Next Big Idea<br />Starts Here.</h3>
 
           <p>
-            Have an idea or project in mind? Send us your enquiry. Our team will
-            get in touch with you.
+            Connect with AI TAGS INNOVATION for civil construction, software
+            development, interiors and digital marketing.
           </p>
 
           <div class="contact-detail">
-            <span>📍</span>
+            <span class="contact-detail-icon">⌖</span>
             <div>
               <h4>Our Locations</h4>
-              <p>Dharmapuri | Salem | Hosur</p>
+              <p>Dharmapuri · Salem · Hosur</p>
             </div>
           </div>
 
           <div class="contact-detail">
-            <span>💼</span>
+            <span class="contact-detail-icon">✦</span>
             <div>
-              <h4>Our Services</h4>
-              <p>Civil Construction | Software | Digital Marketing</p>
+              <h4>Our Expertise</h4>
+              <p>Civil · Software · Interiors · Digital Marketing</p>
             </div>
           </div>
 
           <div class="contact-detail">
-            <span>✉️</span>
+            <span class="contact-detail-icon">✉</span>
             <div>
               <h4>Email Us</h4>
               <a
@@ -216,56 +317,93 @@
           </div>
 
           <div class="contact-detail">
-            <span>💬</span>
+            <span class="contact-detail-icon">↗</span>
             <div>
               <h4>WhatsApp</h4>
               <a
                 href="https://wa.me/917603898500"
                 target="_blank"
-                class="whatsapp-coming"
+                rel="noopener noreferrer"
               >
-                💬 Chat with Us
+                Chat With Our Team
               </a>
             </div>
           </div>
         </div>
+
+        <div class="contact-visual">
+          <div class="contact-orbit orbit-one"></div>
+          <div class="contact-orbit orbit-two"></div>
+
+          <div class="contact-center">
+            <span>AI</span>
+            <strong>TAGS</strong>
+            <small>INNOVATION</small>
+          </div>
+
+          <div class="contact-floating contact-float-one">CIVIL</div>
+          <div class="contact-floating contact-float-two">SOFTWARE</div>
+          <div class="contact-floating contact-float-three">DIGITAL</div>
+        </div>
       </div>
     </section>
 
-    <!-- Footer -->
+    <!-- PREMIUM FOOTER -->
     <footer class="main-footer">
+      <div class="footer-top-line"></div>
+
       <div class="footer-container">
         <div class="footer-brand">
           <h2>AI TAGS <span>INNOVATION</span></h2>
-          <p>Building Tomorrow with Technology and Creativity.</p>
+
+          <p>
+            Building Tomorrow with Technology and Creativity. Innovative
+            solutions for a smarter future.
+          </p>
+
+          <a
+            href="https://wa.me/917603898500"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-contact-btn"
+          >
+            Start a Project ↗
+          </a>
         </div>
 
         <div class="footer-links">
-          <h3>Quick Links</h3>
+          <h3>Explore</h3>
           <a href="index.html">Home</a>
           <a href="#about">About Us</a>
+          <a href="portfolio.html">Our Portfolio</a>
           <a href="#contact">Contact</a>
         </div>
 
         <div class="footer-links">
           <h3>Our Services</h3>
-          <a href="civil.html">Civil</a>
-          <a href="software.html">Software</a>
+          <a href="civil.html">Civil Construction</a>
+          <a href="software.html">Software Development</a>
+          <a href="civil.html">Interior Designing</a>
+          <a href="software.html">Digital Marketing</a>
         </div>
 
         <div class="footer-location">
-          <h3>Our Locations</h3>
-          <p>Dharmapuri</p>
-          <p>Salem</p>
-          <p>Hosur</p>
+          <h3>Find Us</h3>
+          <p>⌖ Dharmapuri</p>
+          <p>⌖ Salem</p>
+          <p>⌖ Hosur</p>
+
+          <a href="mailto:aitagsinnovation@gmail.com"> ✉ Contact via Email </a>
         </div>
       </div>
 
       <div class="footer-bottom">
         <p>© 2026 AI TAGS INNOVATION. All Rights Reserved.</p>
+        <a href="#home">Back to Top ↑</a>
       </div>
     </footer>
 
+    <!-- VISITOR CONSENT -->
     <div
       id="visitorConsentBanner"
       style="
@@ -293,10 +431,9 @@
       <button id="acceptVisitorTracking">Accept</button>
       <button id="rejectVisitorTracking">Reject</button>
     </div>
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
-      defer
-    ></script>
-    <script src="script.js" defer></script>
+
+    <!-- THREE.JS -->
+
+    <script type="module" src="script.js"></script>
   </body>
 </html>
