@@ -1,41 +1,54 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Project Details | AI TAGS INNOVATION</title>
-   
-<meta name="theme-color" content="#030914" />
+ 
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<!-- SEO -->
-<meta
-  name="description"
-  content="Discover project details, designs and completed work by AI TAGS INNOVATION across civil construction, interior design, software development and digital solutions."
-/>
+  <title>Project Details | AI TAGS INNOVATION</title>
 
-<meta name="robots" content="index, follow" />
+  <meta
+    name="description"
+    content="Explore project details and creative digital solutions by AI TAGS INNOVATION, including web development, AI automation, digital marketing and UI/UX design."
+  />
 
-<link
-  rel="canonical"
-  href="https://ai-tags-innovation.janasaranya45.workers.dev/project-details.html"
-/>
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="AI TAGS INNOVATION" />
+  <meta name="theme-color" content="#030914" />
 
-<meta property="og:type" content="article" />
-<meta property="og:site_name" content="AI TAGS INNOVATION" />
-<meta
-  property="og:title"
-  content="Project Details | AI TAGS INNOVATION"
-/>
-<meta
-  property="og:description"
-  content="Explore our project work, designs and innovative solutions."
-/>
-<meta
-  property="og:url"
-  content="https://ai-tags-innovation.janasaranya45.workers.dev/project-details.html"
-/>
+  <link
+    rel="canonical"
+    href="https://ai-tags-innovation.janasaranya45.workers.dev/project-details.html"
+  />
 
-    <link rel="stylesheet" href="style.css" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="AI TAGS INNOVATION" />
+  <meta
+    property="og:title"
+    content="Project Details | AI TAGS INNOVATION"
+  />
+  <meta
+    property="og:description"
+    content="Discover our web development, AI automation, digital marketing and UI/UX design projects."
+  />
+  <meta
+    property="og:url"
+    content="https://ai-tags-innovation.janasaranya45.workers.dev/project-details.html"
+  />
+  <meta property="og:locale" content="en_IN" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta
+    name="twitter:title"
+    content="Project Details | AI TAGS INNOVATION"
+  />
+  <meta
+    name="twitter:description"
+    content="Explore our latest digital projects and innovative solutions."
+  />
+
+  <link rel="stylesheet" href="style.css" />
+
 
     <style>
       .project-details {
@@ -593,73 +606,104 @@ function hideProjectLoader() {
   }
 }
 
-      async function loadProjectDetails() {
-      if (!projectId) {
-  showProjectError();
-  hideProjectLoader();
-  return;
-}
+     
+async function loadProjectDetails() {
+  if (!projectId) {
+    showProjectError();
+    hideProjectLoader();
+    return;
+  }
 
-        try {
-          const response = await fetch(
-            `${API_BASE}/api/projects/${encodeURIComponent(projectId)}`,
-          );
+  try {
+    const response = await fetch(
+      `${API_BASE}/api/projects/${encodeURIComponent(projectId)}`
+    );
 
-          if (!response.ok) {
-            throw new Error("Project not found");
-          }
+    if (!response.ok) {
+      throw new Error("Project not found");
+    }
 
-          const project = await response.json();
+    const project = await response.json();
 
-          titleElement.textContent = project.title || "Untitled Project";
-          descriptionElement.textContent = project.description || "";
-          overviewElement.textContent =
-            project.description ||
-            "Explore this project by AI TAGS INNOVATION.";
-          categoryElement.textContent = project.category || "";
+    titleElement.textContent = project.title || "Untitled Project";
+    descriptionElement.textContent = project.description || "";
+    overviewElement.textContent =
+      project.description ||
+      "Explore this project by AI TAGS INNOVATION.";
+    categoryElement.textContent = project.category || "";
 
-          const whatsappBtn = document.getElementById("projectWhatsAppBtn");
+    // DYNAMIC SEO
+    const projectTitle = project.title || "Project Details";
+    const projectDescription =
+      project.description ||
+      "Explore digital projects by AI TAGS INNOVATION.";
 
-if (whatsappBtn) {
-  const message = `Hi AI TAGS INNOVATION, I am interested in a project similar to "${project.title}". Please share more details.`;
+    const pageTitle = `${projectTitle} | AI TAGS INNOVATION`;
 
-  whatsappBtn.href =
-    `https://wa.me/917603898500?text=${encodeURIComponent(message)}`;
-}
+    document.title = pageTitle;
 
-          // Display project image or video
-          mediaContainer.replaceChildren();
-
-          if ((project.mediaType || "IMAGE").toUpperCase() === "VIDEO") {
-            const video = document.createElement("video");
-            video.src = project.imageUrl;
-            video.controls = true;
-            video.muted = true;
-            video.playsInline = true;
-            video.loop = true;
-            mediaContainer.appendChild(video);
-          } else {
-            const img = document.createElement("img");
-            img.src = project.imageUrl;
-            img.alt = project.title || "Project preview";
-            img.loading = "lazy";
-            mediaContainer.appendChild(img);
-          }
-
-          // Features are not currently stored in the backend
-          if (featuresSection) {
-            featuresSection.style.display = "none";
-          }
-
-          // Load related published projects
-         loadRelatedProjects(project.id);
-hideProjectLoader();
-        } catch (error) {
-          console.error("Project details error:", error);
-          showProjectError();
-          hideProjectLoader();
-        }
+    function updateMeta(selector, attribute, value) {
+      const element = document.querySelector(selector);
+      if (element) {
+        element.setAttribute(attribute, value);
       }
+    }
+
+    updateMeta('meta[name="description"]', "content", projectDescription);
+    updateMeta('meta[property="og:title"]', "content", pageTitle);
+    updateMeta('meta[property="og:description"]', "content", projectDescription);
+    updateMeta('meta[name="twitter:title"]', "content", pageTitle);
+    updateMeta('meta[name="twitter:description"]', "content", projectDescription);
+
+    const canonicalUrl = window.location.origin +
+      window.location.pathname +
+      window.location.search;
+
+    updateMeta('meta[property="og:url"]', "content", canonicalUrl);
+
+    // WhatsApp enquiry
+    const whatsappBtn = document.getElementById("projectWhatsAppBtn");
+
+    if (whatsappBtn) {
+      const message = `Hi AI TAGS INNOVATION, I am interested in a project similar to "${projectTitle}". Please share more details.`;
+
+      whatsappBtn.href =
+        `https://wa.me/917603898500?text=${encodeURIComponent(message)}`;
+    }
+
+    // Display project image or video
+    mediaContainer.replaceChildren();
+
+    if ((project.mediaType || "IMAGE").toUpperCase() === "VIDEO") {
+      const video = document.createElement("video");
+      video.src = project.imageUrl;
+      video.controls = true;
+      video.muted = true;
+      video.playsInline = true;
+      video.loop = true;
+      mediaContainer.appendChild(video);
+    } else {
+      const img = document.createElement("img");
+      img.src = project.imageUrl;
+      img.alt = projectTitle;
+      img.loading = "lazy";
+      mediaContainer.appendChild(img);
+    }
+
+    // Features are not currently stored in the backend
+    if (featuresSection) {
+      featuresSection.style.display = "none";
+    }
+
+    loadRelatedProjects(project.id);
+    hideProjectLoader();
+
+  } catch (error) {
+    console.error("Project details error:", error);
+    showProjectError();
+    hideProjectLoader();
+  }
+}
 
       async function loadRelatedProjects(currentProjectId) {
         const relatedContainer = document.getElementById("relatedProjects");
