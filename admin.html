@@ -3757,7 +3757,7 @@
 
       <div class="dashboard hidden" id="dashboard">
         <aside class="dashboard-sidebar" id="dashboardSidebar">
-          <h2>AI TAG</h2>
+          <h2>AI TAGS</h2>
           <p>COMMAND CENTER</p>
 
           <nav>
@@ -3770,7 +3770,7 @@
           </nav>
 
           <div class="sidebar-footer">
-            <span>AI TAG INNOVATION</span>
+            <span>AI TAGS INNOVATION</span>
             <small>Business Management System</small>
           </div>
         </aside>
@@ -3781,7 +3781,7 @@
               ☰
             </button>
             <div>
-              <h2>Welcome to AI TAG INNOVATION</h2>
+              <h2>Welcome to AI TAGS INNOVATION</h2>
               <p>Manage your business enquiries and track your progress.</p>
             </div>
             <div class="dashboard-clock">
@@ -3911,8 +3911,18 @@
 
           <div class="enquiry-filters">
             <button onclick="filterEnquiries('All')">All</button>
-            <button onclick="filterEnquiries('Civil')">Civil</button>
-            <button onclick="filterEnquiries('Software')">Software</button>
+            <button onclick="filterEnquiries('Web Development')">
+              Web Development
+            </button>
+            <button onclick="filterEnquiries('Digital Marketing')">
+              Digital Marketing
+            </button>
+            <button onclick="filterEnquiries('AI & Automation')">
+              AI & Automation
+            </button>
+            <button onclick="filterEnquiries('UI/UX Design')">
+              UI/UX Design
+            </button>
           </div>
           <input
             type="text"
@@ -3927,13 +3937,23 @@
             </div>
 
             <div class="summary-card">
-              <h3>Civil Enquiries</h3>
-              <p id="civilCount">Civil Enquiries: 0</p>
+              <h3>Web Development</h3>
+              <p id="webDevelopmentCount">0</p>
             </div>
 
             <div class="summary-card">
-              <h3>Software Enquiries</h3>
-              <p id="softwareCount">Software Enquiries: 0</p>
+              <h3>Digital Marketing</h3>
+              <p id="digitalMarketingCount">0</p>
+            </div>
+
+            <div class="summary-card">
+              <h3>AI & Automation</h3>
+              <p id="aiAutomationCount">0</p>
+            </div>
+
+            <div class="summary-card">
+              <h3>UI/UX Design</h3>
+              <p id="uiuxDesignCount">0</p>
             </div>
           </div>
           <section id="analyticsDashboard">
@@ -4006,10 +4026,10 @@
                 <label>Project Category</label>
                 <select id="projectCategory" required>
                   <option value="">Select Category</option>
-                  <option value="Civil">Civil</option>
-                  <option value="Software">Software</option>
-                  <option value="Interior">Interior Designing</option>
+                  <option value="Web Development">Web Development</option>
                   <option value="Digital Marketing">Digital Marketing</option>
+                  <option value="AI & Automation">AI & Automation</option>
+                  <option value="UI/UX Design">UI/UX Design</option>
                 </select>
 
                 <label>Project Description</label>
@@ -4055,10 +4075,10 @@
 
                 <label>Project Category</label>
                 <select id="editProjectCategory" required>
-                  <option value="Civil">Civil</option>
-                  <option value="Software">Software</option>
-                  <option value="Interior">Interior Designing</option>
+                  <option value="Web Development">Web Development</option>
                   <option value="Digital Marketing">Digital Marketing</option>
+                  <option value="AI & Automation">AI & Automation</option>
+                  <option value="UI/UX Design">UI/UX Design</option>
                 </select>
 
                 <label>Project Description</label>
@@ -4119,10 +4139,10 @@
 
                 <select id="portfolioCategoryFilter">
                   <option value="">All Categories</option>
-                  <option value="Civil">Civil</option>
-                  <option value="Software">Software</option>
-                  <option value="Interior">Interior</option>
+                  <option value="Web Development">Web Development</option>
                   <option value="Digital Marketing">Digital Marketing</option>
+                  <option value="AI & Automation">AI & Automation</option>
+                  <option value="UI/UX Design">UI/UX Design</option>
                 </select>
 
                 <select id="portfolioStatusFilter">
@@ -4216,24 +4236,11 @@
         const cards = document.querySelectorAll(".enquiry");
         let firstMatch = null;
 
-        cards.forEach(function (card) {
+        cards.forEach((card) => {
           const serviceText = card.textContent.toLowerCase();
 
-          const civilServices = [
-            "civil construction",
-            "interior designing",
-            "2d & 3d floor plans",
-            "construction consulting",
-          ];
-
-          const isCivil = civilServices.some((service) =>
-            serviceText.includes(service),
-          );
-
           const isVisible =
-            category === "All" ||
-            (category === "Civil" && isCivil) ||
-            (category === "Software" && !isCivil);
+            category === "All" || serviceText.includes(category.toLowerCase());
 
           card.style.display = isVisible ? "" : "none";
 
@@ -4249,7 +4256,6 @@
           });
         }
       }
-
       async function refreshEnquiries() {
         try {
           await loadEnquiries();
@@ -4297,12 +4303,43 @@
           document.getElementById("loginForm").reset();
           document.getElementById("enquiryList").innerHTML = "";
 
-          document.getElementById("enquiryCount").textContent =
-            "Total Enquiries: 0";
-          document.getElementById("civilCount").textContent =
-            "Civil Enquiries: 0";
-          document.getElementById("softwareCount").textContent =
-            "Software Enquiries: 0";
+          // Reset enquiry summary counts
+          [
+            ["enquiryCount", "Total Enquiries: 0"],
+            ["webDevelopmentCount", "0"],
+            ["digitalMarketingCount", "0"],
+            ["aiAutomationCount", "0"],
+            ["uiuxDesignCount", "0"],
+          ].forEach(([id, value]) => {
+            const element = document.getElementById(id);
+            if (element) element.textContent = value;
+          });
+
+          setCount("enquiryCount", enquiries.length);
+
+          setCount(
+            "webDevelopmentCount",
+            enquiries.filter((item) => item.serviceType === "Web Development")
+              .length,
+          );
+
+          setCount(
+            "digitalMarketingCount",
+            enquiries.filter((item) => item.serviceType === "Digital Marketing")
+              .length,
+          );
+
+          setCount(
+            "aiAutomationCount",
+            enquiries.filter((item) => item.serviceType === "AI & Automation")
+              .length,
+          );
+
+          setCount(
+            "uiuxDesignCount",
+            enquiries.filter((item) => item.serviceType === "UI/UX Design")
+              .length,
+          );
 
           document.getElementById("message").textContent =
             "You have logged out.";
@@ -4964,21 +5001,25 @@
 
         document.getElementById("enquiryCount").textContent = enquiries.length;
 
-        const civilServices = [
-          "Civil Construction",
-          "Interior Designing",
-          "2D & 3D Floor Plans",
-          "Construction Consulting",
-        ];
+        document.getElementById("webDevelopmentCount").textContent =
+          enquiries.filter(
+            (item) => item.serviceType === "Web Development",
+          ).length;
 
-        const civilTotal = enquiries.filter((item) =>
-          civilServices.includes(item.serviceType),
-        ).length;
+        document.getElementById("digitalMarketingCount").textContent =
+          enquiries.filter(
+            (item) => item.serviceType === "Digital Marketing",
+          ).length;
 
-        document.getElementById("civilCount").textContent = civilTotal;
+        document.getElementById("aiAutomationCount").textContent =
+          enquiries.filter(
+            (item) => item.serviceType === "AI & Automation",
+          ).length;
 
-        document.getElementById("softwareCount").textContent =
-          enquiries.length - civilTotal;
+        document.getElementById("uiuxDesignCount").textContent =
+          enquiries.filter(
+            (item) => item.serviceType === "UI/UX Design",
+          ).length;
 
         const enquiryList = document.getElementById("enquiryList");
         enquiryList.innerHTML = "";

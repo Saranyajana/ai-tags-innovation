@@ -742,6 +742,41 @@
         pointer-events: none;
         z-index: -1;
       }
+      .nav-whatsapp {
+        width: 44px;
+        height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 50%;
+
+        box-shadow:
+          0 4px 20px rgba(0, 0, 0, 0.15),
+          inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+        transition: all 0.3s ease;
+        flex-shrink: 0;
+      }
+
+      .nav-whatsapp img {
+        width: 25px;
+        height: 25px;
+        display: block;
+        object-fit: contain;
+      }
+
+      .nav-whatsapp:hover {
+        background: rgba(37, 211, 102, 0.12);
+        border-color: rgba(37, 211, 102, 0.45);
+        box-shadow: 0 0 18px rgba(37, 211, 102, 0.18);
+        transform: translateY(-2px);
+      }
     </style>
   </head>
 
@@ -754,11 +789,25 @@
 
       <nav class="portfolio-nav">
         <a href="index.html">Home</a>
-        <a href="civil.html">Civil</a>
-        <a href="software.html">Software</a>
+        <a href="web-development.html">Web Development</a>
+        <a href="digital-marketing.html">Digital Marketing</a>
+        <a href="ai-automation.html">AI & Automation</a>
+        <a href="ui-ux-design.html">UI/UX Design</a>
         <a href="portfolio.html" class="active">Portfolio</a>
         <a href="index.html#contact">Contact</a>
-        <a href="https://wa.me/917603898500" class="nav-talk">Let's Talk ↗</a>
+        <a
+          href="https://wa.me/917603898500"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="whatsapp-nav"
+          aria-label="Chat on WhatsApp"
+        >
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.33 4.96L2 22l5.27-1.38a9.9 9.9 0 0 0 4.77 1.22h.01c5.46 0 9.91-4.45 9.91-9.91A9.87 9.87 0 0 0 12.04 2Zm0 18.16h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.13.82.84-3.05-.2-.31a8.2 8.2 0 1 1 6.98 3.86Zm4.5-6.14c-.25-.12-1.48-.73-1.71-.81-.23-.08-.4-.12-.57.12-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.73-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.37-.78-1.87-.2-.49-.41-.42-.57-.43h-.49c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.02 2.61c.12.17 1.77 2.7 4.29 3.79.6.26 1.07.42 1.43.54.6.19 1.15.16 1.58.1.48-.07 1.48-.61 1.69-1.2.21-.59.21-1.1.15-1.2-.06-.1-.23-.16-.48-.28Z"
+            />
+          </svg>
+        </a>
       </nav>
     </header>
 
@@ -773,8 +822,8 @@
         </h1>
 
         <p>
-          Explore our work across construction, interior design, software
-          development and digital innovation.
+          Explore our work across web development, digital marketing, AI
+          automation and modern UI/UX design.
         </p>
 
         <a href="#projects" class="portfolio-hero-btn"> EXPLORE PROJECTS ↗ </a>
@@ -794,107 +843,40 @@
       <!-- FILTER BUTTONS -->
       <div class="portfolio-filters">
         <button class="active" data-filter="all">All Projects</button>
-        <button data-filter="civil">Civil</button>
-        <button data-filter="interior">Interior</button>
-        <button data-filter="software">Software</button>
+        <button data-filter="web">Web Development</button>
         <button data-filter="marketing">Digital Marketing</button>
+        <button data-filter="ai">AI & Automation</button>
+        <button data-filter="uiux">UI/UX Design</button>
       </div>
-
-      <!-- PROJECT CARDS -->
       <div class="project-grid">
-        <div class="project-card" data-category="civil">
-          <div class="project-image">
-            <img
-              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000"
-              alt="Modern building architecture and construction design"
-              loading="lazy"
-            />
-          </div>
-          <div class="project-info">
-            <small>CIVIL CONSTRUCTION</small>
-            <h3>Modern Architecture</h3>
-            <p>
-              Modern architectural concepts with professional planning and
-              elegant structural design.
-            </p>
-            <a
-              href="project-details.html?project=architecture"
-              class="view-project"
-              >VIEW PROJECT ↗</a
-            >
-          </div>
-        </div>
-
-        <div class="project-card" data-category="interior">
-          <div class="project-image">
-            <img
-              src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000"
-              alt="	Luxury modern interior design concept"
-              loading="lazy"
-            />
-          </div>
-          <div class="project-info">
-            <small>INTERIOR DESIGN</small>
-            <h3>Luxury Interior Design</h3>
-            <p>
-              Beautiful interior concepts combining comfort, creativity and
-              modern aesthetics.
-            </p>
-            <a href="project-details.html?project=interior" class="view-project"
-              >VIEW PROJECT ↗</a
-            >
-          </div>
-        </div>
-
-        <div class="project-card" data-category="software">
+        <!-- WEB DEVELOPMENT -->
+        <div class="project-card" data-category="web">
           <div class="project-image">
             <img
               src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1000"
-              alt="Website and software development workspace"
+              alt="Web development workspace"
               loading="lazy"
             />
           </div>
           <div class="project-info">
-            <small>SOFTWARE DEVELOPMENT</small>
-            <h3>Digital Experiences</h3>
+            <small>WEB DEVELOPMENT</small>
+            <h3>Modern Web Experiences</h3>
             <p>
-              Modern websites and digital solutions designed to help businesses
-              grow.
+              Responsive, modern websites designed to improve business presence
+              and deliver better user experiences.
             </p>
-            <a href="project-details.html?project=software" class="view-project"
-              >VIEW PROJECT ↗</a
+            <a href="web-development.html" class="view-project"
+              >VIEW SERVICE ↗</a
             >
           </div>
         </div>
 
-        <div class="project-card" data-category="civil">
-          <div class="project-image">
-            <img
-              src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1000"
-              alt="Contemporary residential interior and architectural design"
-              loading="lazy"
-            />
-          </div>
-          <div class="project-info">
-            <small>ARCHITECTURE</small>
-            <h3>Contemporary Spaces</h3>
-            <p>
-              Thoughtfully planned spaces with a focus on functionality and
-              modern design.
-            </p>
-            <a
-              href="project-details.html?project=contemporary"
-              class="view-project"
-              >VIEW PROJECT ↗</a
-            >
-          </div>
-        </div>
-
+        <!-- DIGITAL MARKETING -->
         <div class="project-card" data-category="marketing">
           <div class="project-image">
             <img
               src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1000"
-              alt="Digital marketing analytics and business growth"
+              alt="Digital marketing analytics"
               loading="lazy"
             />
           </div>
@@ -902,14 +884,51 @@
             <small>DIGITAL MARKETING</small>
             <h3>Digital Growth Campaigns</h3>
             <p>
-              Creative digital marketing strategies to improve brand visibility
-              and business reach.
+              Creative marketing strategies, Meta Ads and Google Ads to increase
+              brand visibility and reach.
             </p>
-            <a
-              href="project-details.html?project=marketing"
-              class="view-project"
-              >VIEW PROJECT ↗</a
+            <a href="digital-marketing.html" class="view-project"
+              >VIEW SERVICE ↗</a
             >
+          </div>
+        </div>
+
+        <!-- AI & AUTOMATION -->
+        <div class="project-card" data-category="ai">
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1000"
+              alt="Artificial intelligence technology"
+              loading="lazy"
+            />
+          </div>
+          <div class="project-info">
+            <small>AI & AUTOMATION</small>
+            <h3>Intelligent Automation</h3>
+            <p>
+              AI-powered solutions, WhatsApp automation and smart business
+              workflows.
+            </p>
+            <a href="ai-automation.html" class="view-project">VIEW SERVICE ↗</a>
+          </div>
+        </div>
+
+        <!-- UI/UX DESIGN -->
+        <div class="project-card" data-category="uiux">
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=1000"
+              loading="lazy"
+            />
+          </div>
+          <div class="project-info">
+            <small>UI/UX DESIGN</small>
+            <h3>Creative Interface Design</h3>
+            <p>
+              User-friendly interfaces and modern visual experiences crafted
+              around usability and creativity.
+            </p>
+            <a href="ui-ux-design.html" class="view-project">VIEW SERVICE ↗</a>
           </div>
         </div>
       </div>
@@ -920,25 +939,24 @@
         <div class="footer-brand">
           <h2>AI TAGS <span>INNOVATION</span></h2>
           <p>
-            Building digital experiences and creating innovative spaces through
-            technology, creativity and design.
+            Building innovative digital experiences through technology,
+            creativity and intelligent solutions.
           </p>
         </div>
 
         <div class="footer-links">
           <h3>Quick Links</h3>
           <a href="index.html">Home</a>
-          <a href="civil.html">Civil</a>
-          <a href="software.html">Software</a>
           <a href="portfolio.html">Portfolio</a>
+          <a href="index.html#contact">Contact</a>
         </div>
 
         <div class="footer-services">
           <h3>Our Services</h3>
-          <a href="civil.html">Civil Construction</a>
-          <a href="civil.html">Interior Design</a>
-          <a href="software.html">Software Development</a>
-          <a href="software.html">Digital Marketing</a>
+          <a href="web-development.html">Web Development</a>
+          <a href="digital-marketing.html">Digital Marketing</a>
+          <a href="ai-automation.html">AI & Automation</a>
+          <a href="ui-ux-design.html">UI/UX Design</a>
         </div>
 
         <div class="footer-contact">
@@ -960,8 +978,38 @@
         ".portfolio-filters button",
       );
 
-      const projectContainer =
-        document.querySelector(".project-card")?.parentElement;
+      const projectContainer = document.querySelector(".project-grid");
+
+      // Only current 4 services
+      function getPortfolioCategory(category) {
+        const value = (category || "").toLowerCase().trim();
+
+        if (value.includes("web")) return "web";
+
+        if (
+          value.includes("digital") ||
+          value.includes("marketing") ||
+          value.includes("meta ads") ||
+          value.includes("google ads")
+        ) {
+          return "marketing";
+        }
+
+        if (value.includes("ai") || value.includes("automation")) {
+          return "ai";
+        }
+
+        if (
+          value.includes("ui/ux") ||
+          value.includes("ui-ux") ||
+          value.includes("uiux") ||
+          value.includes("ui ux")
+        ) {
+          return "uiux";
+        }
+
+        return "exclude";
+      }
 
       async function loadPortfolioProjects() {
         if (!projectContainer) return;
@@ -979,19 +1027,27 @@
 
           const projects = await response.json();
 
+          const activeProjects = projects.filter(
+            (project) => getPortfolioCategory(project.category) !== "exclude",
+          );
+
           projectContainer.innerHTML = "";
 
-          if (!projects.length) {
-            projectContainer.innerHTML = "<p>No projects published yet.</p>";
+          if (!activeProjects.length) {
+            projectContainer.innerHTML =
+              "<p>No projects published yet for our current services.</p>";
             return;
           }
 
-          projects.forEach((project) => {
+          activeProjects.forEach((project) => {
+            const category = getPortfolioCategory(project.category);
+
             const card = document.createElement("div");
             card.className = "project-card";
-
-            const category = (project.category || "").toLowerCase();
             card.dataset.category = category;
+
+            const imageContainer = document.createElement("div");
+            imageContainer.className = "project-image";
 
             if ((project.mediaType || "IMAGE").toUpperCase() === "VIDEO") {
               const video = document.createElement("video");
@@ -1000,48 +1056,67 @@
               video.muted = true;
               video.loop = true;
               video.playsInline = true;
-              card.appendChild(video);
+              imageContainer.appendChild(video);
             } else {
               const image = document.createElement("img");
-              image.src = project.imageUrl;
+              image.src = project.imageUrl || "";
               image.alt = project.title || "Portfolio Project";
               image.loading = "lazy";
-              card.appendChild(image);
+              imageContainer.appendChild(image);
             }
+
+            const info = document.createElement("div");
+            info.className = "project-info";
+
+            const categoryLabel = document.createElement("small");
+            categoryLabel.textContent = project.category || "";
 
             const title = document.createElement("h3");
             title.textContent = project.title || "Untitled Project";
 
             const description = document.createElement("p");
             description.textContent = project.description || "";
+
             const detailsButton = document.createElement("button");
-            detailsButton.textContent = "View Details";
+            detailsButton.type = "button";
+            detailsButton.textContent = "VIEW DETAILS ↗";
             detailsButton.className = "view-details-btn";
 
             detailsButton.addEventListener("click", (event) => {
               event.stopPropagation();
 
+              if (project.id == null) {
+                console.error("Project ID missing:", project);
+                return;
+              }
+
               window.location.href = `project-details.html?id=${encodeURIComponent(project.id)}`;
             });
 
-            card.append(title, description, detailsButton);
-            card.style.cursor = "pointer";
+            info.append(categoryLabel, title, description, detailsButton);
+
+            card.append(imageContainer, info);
 
             card.addEventListener("click", () => {
               openProjectPreview(project);
             });
+
             projectContainer.appendChild(card);
           });
 
           applyPortfolioFilter("all");
         } catch (error) {
           console.error("Portfolio loading error:", error);
+
           projectContainer.innerHTML =
             "<p>Unable to load projects. Please try again later.</p>";
         }
       }
+
       function openProjectPreview(project) {
         const modal = document.getElementById("projectPreviewModal");
+
+        if (!modal) return;
 
         document.getElementById("previewTitle").textContent =
           project.title || "Untitled Project";
@@ -1064,7 +1139,7 @@
           mediaContainer.appendChild(video);
         } else {
           const image = document.createElement("img");
-          image.src = project.imageUrl;
+          image.src = project.imageUrl || "";
           image.alt = project.title || "Project preview";
           mediaContainer.appendChild(image);
         }
@@ -1073,15 +1148,16 @@
       }
 
       function applyPortfolioFilter(selectedFilter) {
-        document.querySelectorAll(".project-card").forEach((card) => {
-          const category = (card.dataset.category || "").toLowerCase();
+        document
+          .querySelectorAll(".project-grid .project-card")
+          .forEach((card) => {
+            const category = card.dataset.category || "";
 
-          card.style.display =
-            selectedFilter === "all" ||
-            category.includes(selectedFilter.toLowerCase())
-              ? "block"
-              : "none";
-        });
+            card.style.display =
+              selectedFilter === "all" || category === selectedFilter
+                ? "block"
+                : "none";
+          });
       }
 
       filterButtons.forEach((button) => {
@@ -1089,6 +1165,7 @@
           const selectedFilter = button.dataset.filter;
 
           filterButtons.forEach((btn) => btn.classList.remove("active"));
+
           button.classList.add("active");
 
           applyPortfolioFilter(selectedFilter);
@@ -1097,6 +1174,7 @@
 
       loadPortfolioProjects();
     </script>
+
     <div id="projectPreviewModal" class="project-preview-modal">
       <div class="project-preview-content">
         <button
