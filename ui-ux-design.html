@@ -1,0 +1,1634 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>UI/UX Design | AI TAGS INNOVATION</title>
+    <meta
+      name="description"
+      content="Premium UI/UX design for websites, mobile applications and dashboards by AI TAGS INNOVATION."
+    />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
+      }
+      body.ux-page {
+        margin: 0;
+        background: #030914;
+        color: #fff;
+        font-family: Arial, sans-serif;
+        overflow-x: hidden;
+      }
+      .ux-page a {
+        text-decoration: none;
+      }
+      .ux-page section {
+        position: relative;
+      }
+      :root {
+        --cyan: #00d9ff;
+        --blue: #087bdb;
+        --muted: #a9bbce;
+        --panel: #0a1b2d;
+      }
+
+      #scrollProgress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #087bdb, #00eaff);
+        z-index: 9999;
+      }
+
+      /* NAVIGATION */
+      .ux-page .header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        width: 100%;
+        background: rgba(5, 16, 30, 0.48);
+        backdrop-filter: blur(25px) saturate(160%);
+        -webkit-backdrop-filter: blur(25px) saturate(160%);
+        border-bottom: 1px solid rgba(0, 217, 255, 0.18);
+        box-shadow: 0 8px 35px rgba(0, 0, 0, 0.18);
+      }
+      .ux-page .web-nav {
+        width: min(1250px, 92%);
+        min-height: 60px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 25px;
+        padding: 8px;
+      }
+      .ux-page .web-brand {
+        color: #fff;
+        font-size: 21px;
+        font-weight: 900;
+        letter-spacing: 1px;
+      }
+      .ux-page .web-brand span {
+        color: var(--cyan);
+      }
+      .ux-page .web-nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .ux-page .web-nav-links a {
+        color: #a9bdcf;
+        font-size: 11px;
+        letter-spacing: 1px;
+        transition: 0.3s;
+      }
+
+      .ux-page .web-nav-links a:hover {
+        color: #00d9ff;
+      }
+
+      .ux-page .web-nav .logo img {
+        max-height: 42px;
+      }
+      .ux-page .web-nav-links a:hover {
+        color: var(--cyan);
+      }
+      .ux-page .web-nav-links .web-nav-cta {
+        padding: 12px 23px;
+        border: 1px solid var(--cyan);
+        border-radius: 30px;
+        color: var(--cyan);
+      }
+      .ux-page .web-nav-links .web-nav-cta:hover {
+        background: var(--cyan);
+        color: #03101d;
+        box-shadow: 0 0 25px #00d9ff55;
+      }
+
+      /* HERO */
+      .ux-hero {
+        min-height: 720px;
+        padding: 90px 6%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 45px;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse at 80% 45%, #103e64 0%, transparent 43%),
+          radial-gradient(ellipse at 10% 15%, #102c4b 0%, transparent 38%),
+          #030914;
+      }
+      .ux-hero:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        opacity: 0.15;
+        pointer-events: none;
+        background-image:
+          linear-gradient(#00d9ff18 1px, transparent 1px),
+          linear-gradient(90deg, #00d9ff18 1px, transparent 1px);
+        background-size: 55px 55px;
+        mask-image: linear-gradient(to bottom, #000, transparent);
+      }
+      .ux-hero:after {
+        content: "";
+        position: absolute;
+        width: 350px;
+        height: 350px;
+        left: -180px;
+        bottom: -200px;
+        border-radius: 50%;
+        background: #087bdb30;
+        filter: blur(90px);
+      }
+      .ux-hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 650px;
+      }
+      .ux-eyebrow,
+      .ux-section-tag {
+        color: var(--cyan);
+        font-size: 11px;
+        font-weight: bold;
+        letter-spacing: 4px;
+      }
+      .ux-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .ux-eyebrow:before {
+        content: "";
+        width: 30px;
+        height: 2px;
+        background: var(--cyan);
+      }
+      .ux-hero h1 {
+        margin: 28px 0 18px;
+        font-size: clamp(55px, 7vw, 94px);
+        line-height: 0.94;
+        letter-spacing: -4px;
+        font-weight: 900;
+      }
+      .ux-hero h1 span {
+        display: block;
+        color: var(--cyan);
+        text-shadow: 0 0 40px #00d9ff35;
+      }
+      .ux-hero-subtitle {
+        color: #b9d9e9;
+        font-size: 11px;
+        font-weight: bold;
+        letter-spacing: 4px;
+        margin: 25px 0;
+      }
+      .ux-hero-description {
+        max-width: 550px;
+        color: #b5c5d8;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .ux-hero-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 32px;
+      }
+      .ux-btn-primary,
+      .ux-btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 15px 25px;
+        border-radius: 35px;
+        font-size: 12px;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+      .ux-btn-primary {
+        color: #03101d;
+        background: linear-gradient(100deg, #087bdb, #00d9ff);
+        box-shadow: 0 8px 30px #00cfff25;
+      }
+      .ux-btn-primary:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 35px #00cfff55;
+      }
+      .ux-btn-secondary {
+        color: #d9f8ff;
+        border: 1px solid #28617d;
+      }
+      .ux-btn-secondary:hover {
+        border-color: var(--cyan);
+        color: var(--cyan);
+        transform: translateY(-3px);
+      }
+      .ux-hero-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 32px;
+        margin-top: 45px;
+      }
+      .ux-stat strong {
+        display: block;
+        color: var(--cyan);
+        font-size: 12px;
+        letter-spacing: 1px;
+      }
+      .ux-stat span {
+        display: block;
+        color: #8299b2;
+        font-size: 9px;
+        letter-spacing: 1px;
+        margin-top: 7px;
+      }
+
+      /* HERO VISUAL */
+      .ux-visual {
+        position: relative;
+        z-index: 2;
+        min-height: 480px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .ux-orbit {
+        position: absolute;
+        width: 430px;
+        height: 430px;
+        border: 1px solid #00d9ff25;
+        border-radius: 50%;
+        animation: orbit 35s linear infinite;
+      }
+      .ux-orbit:before,
+      .ux-orbit:after {
+        content: "";
+        position: absolute;
+        border: 1px solid #00d9ff18;
+        border-radius: 50%;
+      }
+      .ux-orbit:before {
+        inset: 35px;
+      }
+      .ux-orbit:after {
+        inset: 75px;
+      }
+      @keyframes orbit {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .ux-design-window {
+        position: relative;
+        z-index: 2;
+        width: min(100%, 450px);
+        padding: 17px;
+        border: 1px solid #00d9ff50;
+        border-radius: 20px;
+        background: linear-gradient(145deg, #112e49, #071321);
+        box-shadow:
+          0 25px 90px #0009,
+          0 0 35px #00d9ff12;
+        animation: float 5s ease-in-out infinite;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+      .ux-window-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 5px 3px 16px;
+        border-bottom: 1px solid #23435e;
+      }
+      .ux-window-dots {
+        display: flex;
+        gap: 6px;
+      }
+      .ux-window-dots i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--cyan);
+      }
+      .ux-window-top small {
+        color: #a9bfd3;
+        font-size: 9px;
+        letter-spacing: 1px;
+      }
+      .ux-design-canvas {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 12px;
+        padding-top: 16px;
+      }
+      .ux-canvas-sidebar {
+        padding: 12px 8px;
+        border-radius: 9px;
+        background: #08192a;
+      }
+      .ux-canvas-sidebar span {
+        display: block;
+        height: 7px;
+        margin-bottom: 14px;
+        border-radius: 5px;
+        background: #24455f;
+      }
+      .ux-canvas-sidebar span:first-child {
+        background: var(--cyan);
+      }
+      .ux-canvas-main {
+        min-width: 0;
+      }
+      .ux-canvas-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+      .ux-canvas-header strong {
+        color: #eafaff;
+        font-size: 12px;
+      }
+      .ux-canvas-header small {
+        color: var(--cyan);
+        font-size: 9px;
+      }
+      .ux-preview-banner {
+        padding: 22px 16px;
+        border-radius: 10px;
+        background: linear-gradient(120deg, #0d4770, #176b8b);
+      }
+      .ux-preview-banner small {
+        color: #aeeeff;
+        font-size: 8px;
+        letter-spacing: 2px;
+      }
+      .ux-preview-banner strong {
+        display: block;
+        margin-top: 9px;
+        color: #fff;
+        font-size: 21px;
+        line-height: 1.2;
+      }
+      .ux-preview-banner button {
+        margin-top: 13px;
+        padding: 8px 14px;
+        border: 0;
+        border-radius: 20px;
+        background: var(--cyan);
+        color: #052033;
+        font-size: 8px;
+        font-weight: bold;
+      }
+      .ux-preview-cards {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+        margin-top: 10px;
+      }
+      .ux-preview-card {
+        min-height: 80px;
+        padding: 11px;
+        border: 1px solid #24445e;
+        border-radius: 8px;
+        background: #0a1b2d;
+      }
+      .ux-preview-card span {
+        display: block;
+        width: 26px;
+        height: 26px;
+        margin-bottom: 8px;
+        border-radius: 7px;
+        background: #0b4965;
+      }
+      .ux-preview-card i {
+        display: block;
+        height: 5px;
+        width: 75%;
+        border-radius: 5px;
+        background: #52718a;
+      }
+      .ux-float-label {
+        position: absolute;
+        z-index: 3;
+        right: -5px;
+        bottom: 22px;
+        padding: 15px 20px;
+        border: 1px solid #235d79;
+        border-radius: 12px;
+        background: #0c2034;
+        box-shadow: 0 12px 35px #0008;
+      }
+      .ux-float-label strong {
+        display: block;
+        color: var(--cyan);
+        font-size: 11px;
+      }
+      .ux-float-label small {
+        color: #a6bbcf;
+        font-size: 9px;
+      }
+
+      /* COMMON */
+      .ux-section {
+        padding: 100px 6%;
+        background: #050d19;
+      }
+      .ux-section-heading {
+        max-width: 800px;
+        margin: 0 auto 55px;
+        text-align: center;
+      }
+      .ux-section-heading h2 {
+        margin: 18px 0;
+        color: #fff;
+        font-size: clamp(30px, 4.5vw, 48px);
+        line-height: 1.15;
+      }
+      .ux-section-heading h2 span {
+        color: var(--cyan);
+      }
+      .ux-section-heading p {
+        color: #a9bbce;
+        line-height: 1.9;
+        font-size: 14px;
+      }
+
+      /* INTRO */
+      .ux-intro {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        align-items: center;
+        gap: 70px;
+        max-width: 1150px;
+        margin: auto;
+      }
+      .ux-intro-title {
+        font-size: clamp(35px, 5vw, 58px);
+        line-height: 1.1;
+        font-weight: 900;
+      }
+      .ux-intro-title span {
+        display: block;
+        color: var(--cyan);
+      }
+      .ux-intro-content p {
+        color: #aebfd2;
+        font-size: 14px;
+        line-height: 2;
+      }
+      .ux-intro-highlight {
+        margin-top: 25px;
+        padding: 20px;
+        border-left: 3px solid var(--cyan);
+        background: linear-gradient(90deg, #0d2940, transparent);
+        color: #d5edfa;
+        line-height: 1.8;
+      }
+
+      /* SERVICE CARDS */
+      .ux-services {
+        background:
+          radial-gradient(circle at 50% 0%, #102943, transparent 50%), #030914;
+      }
+      .ux-services-grid {
+        max-width: 1150px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .ux-service-card {
+        position: relative;
+        min-height: 260px;
+        padding: 30px;
+        overflow: hidden;
+        border: 1px solid #1c405d;
+        border-radius: 17px;
+        background: linear-gradient(145deg, #10253c, #071321);
+        transition: 0.35s;
+      }
+      .ux-service-card:before {
+        content: "";
+        position: absolute;
+        top: -80px;
+        right: -80px;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: #00d9ff10;
+        filter: blur(15px);
+        transition: 0.4s;
+      }
+      .ux-service-card:hover {
+        transform: translateY(-8px);
+        border-color: var(--cyan);
+        box-shadow: 0 18px 45px #00cfff17;
+      }
+      .ux-service-card:hover:before {
+        background: #00d9ff25;
+      }
+      .ux-service-number {
+        position: absolute;
+        top: 20px;
+        right: 22px;
+        color: #42617a;
+        font-size: 13px;
+      }
+      .ux-service-icon {
+        width: 55px;
+        height: 55px;
+        display: grid;
+        place-items: center;
+        border: 1px solid #28617c;
+        border-radius: 14px;
+        background: #0b3047;
+        font-size: 24px;
+        box-shadow: 0 0 20px #00d9ff0d;
+      }
+      .ux-service-card h3 {
+        margin: 25px 0 12px;
+        color: #e9faff;
+        font-size: 18px;
+      }
+      .ux-service-card p {
+        margin: 0;
+        color: #a6b9cc;
+        font-size: 12px;
+        line-height: 1.9;
+      }
+
+      /* TOOLKIT */
+      .ux-toolkit {
+        background: #07111f;
+      }
+      .ux-toolkit-grid {
+        max-width: 1100px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .ux-tool-card {
+        padding: 26px;
+        border: 1px solid #1b3e59;
+        border-radius: 15px;
+        background: linear-gradient(145deg, #0e2338, #091726);
+        transition: 0.3s;
+      }
+      .ux-tool-card:hover {
+        border-color: var(--cyan);
+        transform: translateY(-5px);
+        box-shadow: 0 12px 35px #00d9ff12;
+      }
+      .ux-tool-card span {
+        color: var(--cyan);
+        font-size: 25px;
+      }
+      .ux-tool-card h3 {
+        color: #fff;
+        font-size: 16px;
+        margin: 17px 0 8px;
+      }
+      .ux-tool-card p {
+        color: #92a9be;
+        font-size: 10px;
+        letter-spacing: 1px;
+      }
+
+      /* PROCESS */
+      .ux-process {
+        background:
+          radial-gradient(circle at 50% 50%, #102a45, transparent 60%), #030914;
+      }
+      .ux-process-grid {
+        max-width: 1100px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .ux-process-card {
+        padding: 28px 22px;
+        border: 1px solid #21445e;
+        border-radius: 15px;
+        background: rgba(10, 27, 45, 0.85);
+        transition: 0.3s;
+      }
+      .ux-process-card:hover {
+        border-color: var(--cyan);
+        transform: translateY(-6px);
+      }
+      .ux-process-card strong {
+        color: var(--cyan);
+        font-size: 30px;
+      }
+      .ux-process-card h3 {
+        color: #e7f6ff;
+        font-size: 16px;
+        margin: 20px 0 10px;
+      }
+      .ux-process-card p {
+        color: #a1b4c8;
+        font-size: 12px;
+        line-height: 1.8;
+      }
+
+      /* CONTACT */
+      .ux-contact {
+        padding: 100px 6%;
+        background: #07111e;
+      }
+      .ux-contact-container {
+        max-width: 1150px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: start;
+      }
+      .ux-contact-content h2 {
+        font-size: clamp(35px, 5vw, 60px);
+        line-height: 1.1;
+        margin: 20px 0;
+      }
+      .ux-contact-content h2 span {
+        display: block;
+        color: var(--cyan);
+      }
+      .ux-contact-content > p {
+        color: #a9bbce;
+        line-height: 1.9;
+        font-size: 14px;
+      }
+      .ux-contact-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-top: 25px;
+      }
+      .ux-contact-icon {
+        width: 45px;
+        height: 45px;
+        display: grid;
+        place-items: center;
+        border: 1px solid #235775;
+        border-radius: 12px;
+        background: #0c263c;
+        font-size: 19px;
+      }
+      .ux-contact-item strong {
+        display: block;
+        color: #eafaff;
+        font-size: 12px;
+      }
+      .ux-contact-item small {
+        display: block;
+        margin-top: 6px;
+        color: #9bb0c5;
+        font-size: 12px;
+      }
+
+      /* FORM */
+      .ux-form-box {
+        padding: 35px;
+        border: 1px solid #1c4966;
+        border-radius: 20px;
+        background: linear-gradient(145deg, #102943, #081522);
+        box-shadow: 0 20px 55px #0005;
+      }
+      .ux-form-box h3 {
+        margin: 0 0 10px;
+        color: #fff;
+        font-size: 23px;
+      }
+      .ux-form-box > p {
+        margin-bottom: 28px;
+        color: #a7bbce;
+        font-size: 12px;
+        line-height: 1.8;
+      }
+      .ux-form-group {
+        margin-bottom: 18px;
+      }
+      .ux-form-group label {
+        display: block;
+        margin-bottom: 9px;
+        color: #d9edfa;
+        font-size: 12px;
+        font-weight: bold;
+      }
+      .ux-form-group input,
+      .ux-form-group select,
+      .ux-form-group textarea {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #294c67;
+        border-radius: 9px;
+        outline: none;
+        background: #071625;
+        color: #fff;
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+      }
+      .ux-form-group input:focus,
+      .ux-form-group select:focus,
+      .ux-form-group textarea:focus {
+        border-color: var(--cyan);
+        box-shadow: 0 0 12px #00d9ff20;
+      }
+      .ux-form-group textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+      .ux-form-group select option {
+        background: #071625;
+      }
+      .ux-submit-btn {
+        width: 100%;
+        padding: 16px;
+        border: 0;
+        border-radius: 35px;
+        background: linear-gradient(100deg, #087bdb, #00d9ff);
+        color: #03101d;
+        font-size: 13px;
+        font-weight: 900;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .ux-submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px #00d9ff30;
+      }
+      .ux-submit-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      #uxEnquiryMessage {
+        display: none;
+        margin-top: 18px;
+        padding: 14px;
+        border-radius: 9px;
+        font-size: 13px;
+        line-height: 1.7;
+        text-align: center;
+      }
+      #uxEnquiryMessage.success {
+        display: block;
+        color: #8dffc0;
+        background: #0c3827;
+        border: 1px solid #168653;
+      }
+      #uxEnquiryMessage.error {
+        display: block;
+        color: #ffaaaa;
+        background: #3c1717;
+        border: 1px solid #a83d3d;
+      }
+
+      /* CTA */
+      .ux-final-cta {
+        padding: 90px 6%;
+        text-align: center;
+        background:
+          radial-gradient(ellipse at 50% 50%, #123b5c, transparent 65%), #030914;
+      }
+      .ux-final-cta h2 {
+        font-size: clamp(30px, 5vw, 48px);
+        line-height: 1.2;
+      }
+      .ux-final-cta h2 span {
+        color: var(--cyan);
+      }
+      .ux-final-cta p {
+        color: #aebfd2;
+        line-height: 1.8;
+        margin-bottom: 30px;
+      }
+
+      /* FOOTER */
+      .ux-footer {
+        padding: 65px 6% 25px;
+        background: linear-gradient(145deg, #071523, #020711);
+        border-top: 1px solid #18344c;
+      }
+      .ux-footer-grid {
+        max-width: 1150px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
+        gap: 35px;
+      }
+      .ux-footer h3 {
+        color: #fff;
+        font-size: 14px;
+        margin-bottom: 20px;
+      }
+      .ux-footer h3 span {
+        color: var(--cyan);
+      }
+      .ux-footer p,
+      .ux-footer a {
+        color: #91a8be;
+        font-size: 11px;
+        line-height: 2;
+      }
+      .ux-footer a {
+        display: block;
+        transition: 0.3s;
+      }
+      .ux-footer a:hover {
+        color: var(--cyan);
+        padding-left: 4px;
+      }
+      .ux-footer-bottom {
+        max-width: 1150px;
+        margin: 45px auto 0;
+        padding-top: 20px;
+        border-top: 1px solid #193148;
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        color: #71869a;
+        font-size: 10px;
+      }
+
+      /* BACK TO TOP */
+      .ux-back-top {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        z-index: 999;
+        width: 43px;
+        height: 43px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--cyan);
+        border-radius: 50%;
+        background: #092137;
+        color: var(--cyan);
+        font-size: 20px;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.3s;
+      }
+      .ux-back-top.visible {
+        opacity: 1;
+        visibility: visible;
+      }
+      .ux-back-top:hover {
+        background: var(--cyan);
+        color: #03101d;
+      }
+
+      /* REVEAL */
+      .ux-reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .ux-reveal.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 1000px) {
+        .ux-hero {
+          gap: 20px;
+        }
+        .ux-orbit {
+          width: 350px;
+          height: 350px;
+        }
+        .ux-services-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .ux-footer-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 768px) {
+        .ux-page .web-nav {
+          flex-direction: column;
+          justify-content: center;
+          padding: 16px 0;
+          gap: 15px;
+        }
+        .ux-page .web-nav-links {
+          width: 100%;
+          justify-content: center;
+          flex-wrap: wrap;
+          gap: 17px;
+        }
+        .ux-page .web-nav-links a {
+          font-size: 10px;
+        }
+        .ux-hero {
+          grid-template-columns: 1fr;
+          text-align: center;
+          padding: 75px 6% 50px;
+        }
+        .ux-hero-content {
+          margin: auto;
+        }
+        .ux-eyebrow {
+          justify-content: center;
+        }
+        .ux-hero-description {
+          margin: auto;
+        }
+        .ux-hero-buttons,
+        .ux-hero-stats {
+          justify-content: center;
+        }
+        .ux-visual {
+          min-height: 400px;
+        }
+        .ux-intro,
+        .ux-contact-container {
+          grid-template-columns: 1fr;
+          gap: 35px;
+        }
+        .ux-toolkit-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .ux-process-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .ux-contact-content {
+          text-align: center;
+        }
+        .ux-contact-item {
+          justify-content: center;
+          text-align: left;
+        }
+      }
+      @media (max-width: 480px) {
+        .ux-page .web-brand {
+          font-size: 18px;
+        }
+        .ux-page .web-nav-links {
+          gap: 12px;
+        }
+        .ux-page .web-nav-links .web-nav-cta {
+          padding: 9px 13px;
+        }
+        .ux-hero h1 {
+          font-size: 49px;
+          letter-spacing: -2px;
+        }
+        .ux-hero-description {
+          font-size: 13px;
+        }
+        .ux-hero-stats {
+          gap: 18px;
+        }
+        .ux-visual {
+          min-height: 330px;
+        }
+        .ux-orbit {
+          width: 285px;
+          height: 285px;
+        }
+        .ux-design-window {
+          padding: 12px;
+        }
+        .ux-float-label {
+          right: -3px;
+          bottom: 0;
+          padding: 11px;
+        }
+        .ux-section {
+          padding: 75px 5%;
+        }
+        .ux-services-grid,
+        .ux-toolkit-grid,
+        .ux-process-grid {
+          grid-template-columns: 1fr;
+        }
+        .ux-service-card {
+          min-height: auto;
+        }
+        .ux-form-box {
+          padding: 25px 18px;
+        }
+        .ux-footer-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .ux-footer-bottom {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ux-page *,
+        .ux-page *:before,
+        .ux-page *:after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+        .ux-reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      /* ENQUIRY FORM ALIGNMENT FIX */
+
+      .ux-form-box {
+        text-align: left !important;
+      }
+
+      .ux-form-box h3,
+      .ux-form-box > p,
+      .ux-form-group,
+      .ux-form-group label {
+        text-align: left !important;
+      }
+
+      .ux-form-group input,
+      .ux-form-group select,
+      .ux-form-group textarea {
+        display: block;
+        text-align: left !important;
+        margin: 0;
+      }
+
+      .ux-form-group textarea {
+        min-height: 130px;
+      }
+      .ux-card-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 22px;
+        padding-top: 13px;
+        border-top: 1px solid #23445d;
+        color: #00d9ff;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.7px;
+        transition: 0.3s;
+      }
+
+      .ux-card-link span {
+        transition: 0.3s;
+      }
+
+      .ux-card-link:hover {
+        color: #fff;
+      }
+
+      .ux-card-link:hover span {
+        transform: translate(4px, -3px);
+      }
+    </style>
+  </head>
+
+  <body class="ux-page">
+    <div id="scrollProgress"></div>
+
+    <header class="header">
+      <nav class="web-nav">
+        <a href="index.html" class="web-brand"
+          >AI TAGS <span>INNOVATION</span></a
+        >
+        <div class="web-nav-links">
+          <a href="index.html">HOME</a>
+          <a href="#services">SERVICES</a>
+          <a href="#technology">TECHNOLOGY</a>
+          <a href="#process">PROCESS</a>
+          <a href="#contact" class="web-nav-cta">LET'S TALK ↗</a>
+        </div>
+      </nav>
+    </header>
+
+    <section class="ux-hero">
+      <div class="ux-hero-content">
+        <span class="ux-eyebrow"
+          >AI TAGS INNOVATION / CREATIVE EXPERIENCES</span
+        >
+        <h1>UI / UX <span>DESIGN</span></h1>
+        <div class="ux-hero-subtitle">IMAGINE · DESIGN · EXPERIENCE</div>
+        <p class="ux-hero-description">
+          We create beautiful, intuitive and user-friendly digital experiences.
+          From websites to mobile applications and dashboards, we combine
+          creativity with usability to make every interaction meaningful.
+        </p>
+        <div class="ux-hero-buttons">
+          <a href="#contact" class="ux-btn-primary"
+            >Start Your Design Project ↗</a
+          >
+          <a href="#services" class="ux-btn-secondary">Explore Services ↓</a>
+        </div>
+        <div class="ux-hero-stats">
+          <div class="ux-stat">
+            <strong>01 / CREATIVITY</strong><span>UNIQUE VISUAL DESIGN</span>
+          </div>
+          <div class="ux-stat">
+            <strong>02 / USABILITY</strong><span>USER-FIRST EXPERIENCE</span>
+          </div>
+          <div class="ux-stat">
+            <strong>03 / INTERACTION</strong><span>MEANINGFUL JOURNEYS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ux-visual">
+        <div class="ux-orbit"></div>
+        <div class="ux-design-window">
+          <div class="ux-window-top">
+            <div class="ux-window-dots"><i></i><i></i><i></i></div>
+            <small>DESIGN STUDIO / LIVE PREVIEW</small>
+          </div>
+          <div class="ux-design-canvas">
+            <div class="ux-canvas-sidebar">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="ux-canvas-main">
+              <div class="ux-canvas-header">
+                <strong>Creative Studio</strong><small>● PREVIEW</small>
+              </div>
+              <div class="ux-preview-banner">
+                <small>DESIGN YOUR FUTURE</small>
+                <strong>Ideas into<br />Experiences.</strong>
+                <button type="button">EXPLORE NOW</button>
+              </div>
+              <div class="ux-preview-cards">
+                <div class="ux-preview-card"><span></span><i></i></div>
+                <div class="ux-preview-card"><span></span><i></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ux-float-label">
+          <strong>DESIGN WITH PURPOSE</strong
+          ><small>Beautiful experiences. Simple interactions.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="ux-section">
+      <div class="ux-intro ux-reveal">
+        <div>
+          <span class="ux-section-tag">DESIGN THAT MAKES A DIFFERENCE</span>
+          <h2 class="ux-intro-title">
+            BEAUTIFUL DESIGN. <span>BETTER EXPERIENCE.</span>
+          </h2>
+        </div>
+        <div class="ux-intro-content">
+          <p>
+            Great digital products are not just about appearance. They should be
+            easy to understand, simple to navigate and enjoyable to use.
+          </p>
+          <p>
+            At AI TAGS INNOVATION, we combine visual creativity, user-focused
+            thinking and thoughtful interaction design to create digital
+            experiences that connect brands with people.
+          </p>
+          <div class="ux-intro-highlight">
+            We turn ideas into clear, consistent and engaging interfaces that
+            make every digital interaction meaningful.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ux-section ux-services" id="services">
+      <div class="ux-section-heading ux-reveal">
+        <span class="ux-section-tag">WHAT WE DESIGN</span>
+        <h2>OUR UI/UX <span>DESIGN SERVICES</span></h2>
+        <p>
+          Creative interfaces, meaningful experiences and user-friendly digital
+          products designed around your goals.
+        </p>
+      </div>
+      <div class="ux-services-grid">
+        <div class="ux-service-card ux-reveal">
+          <span class="ux-service-number">01</span>
+          <div class="ux-service-icon">🌐</div>
+          <h3>Website UI Design</h3>
+          <p>
+            Modern and responsive website interfaces that showcase your brand
+            and engage visitors across devices.
+          </p>
+          <a href="#contact" class="ux-card-link"
+            >Discuss Your Project <span>↗</span></a
+          >
+        </div>
+        <div class="ux-service-card ux-reveal">
+          <span class="ux-service-number">02</span>
+          <div class="ux-service-icon">📱</div>
+          <h3>Mobile App Design</h3>
+          <p>
+            Intuitive mobile application designs focused on simple navigation,
+            accessibility and user experience.
+          </p>
+          <a href="#contact" class="ux-card-link"
+            >Discuss Your Project <span>↗</span></a
+          >
+        </div>
+        <div class="ux-service-card ux-reveal">
+          <span class="ux-service-number">03</span>
+          <div class="ux-service-icon">📊</div>
+          <h3>Dashboard Design</h3>
+          <p>
+            Clear and organized dashboards that make business information easier
+            to understand and manage.
+          </p>
+          <a href="#contact" class="ux-card-link"
+            >Discuss Your Project <span>↗</span></a
+          >
+        </div>
+        <div class="ux-service-card ux-reveal">
+          <span class="ux-service-number">04</span>
+          <div class="ux-service-icon">🎨</div>
+          <h3>Visual & Brand Design</h3>
+          <p>
+            Consistent colors, typography and visual elements that strengthen
+            your digital identity.
+          </p>
+          <a href="#contact" class="ux-card-link"
+            >Discuss Your Project <span>↗</span></a
+          >
+        </div>
+        <div class="ux-service-card ux-reveal">
+          <span class="ux-service-number">05</span>
+          <div class="ux-service-icon">🧭</div>
+          <h3>UX Research & Planning</h3>
+          <p>
+            Understand user needs and plan clear, useful digital experiences
+            based on user expectations.
+          </p>
+          <a href="#contact" class="ux-card-link"
+            >Discuss Your Project <span>↗</span></a
+          >
+        </div>
+        <div class="ux-service-card ux-reveal">
+          <span class="ux-service-number">06</span>
+          <div class="ux-service-icon">✨</div>
+          <h3>Prototype & Interaction</h3>
+          <p>
+            Interactive design prototypes that help visualize, review and refine
+            ideas before development.
+          </p>
+          <a href="#contact" class="ux-card-link"
+            >Discuss Your Project <span>↗</span></a
+          >
+        </div>
+      </div>
+    </section>
+
+    <section class="ux-section ux-toolkit" id="technology">
+      <div class="ux-section-heading ux-reveal">
+        <span class="ux-section-tag">OUR DESIGN TOOLKIT</span>
+        <h2>TOOLS THAT <span>BRING IDEAS TO LIFE</span></h2>
+        <p>
+          Design tools and creative workflows that help us plan, prototype and
+          deliver polished digital experiences.
+        </p>
+      </div>
+      <div class="ux-toolkit-grid">
+        <div class="ux-tool-card ux-reveal">
+          <span>✏️</span>
+          <h3>UI Design</h3>
+          <p>LAYOUTS · VISUAL INTERFACES</p>
+        </div>
+        <div class="ux-tool-card ux-reveal">
+          <span>🧩</span>
+          <h3>Wireframing</h3>
+          <p>STRUCTURE · USER FLOWS</p>
+        </div>
+        <div class="ux-tool-card ux-reveal">
+          <span>🎨</span>
+          <h3>Design Systems</h3>
+          <p>COLORS · TYPOGRAPHY · COMPONENTS</p>
+        </div>
+        <div class="ux-tool-card ux-reveal">
+          <span>🔄</span>
+          <h3>Prototyping</h3>
+          <p>INTERACTIONS · USER JOURNEYS</p>
+        </div>
+        <div class="ux-tool-card ux-reveal">
+          <span>📐</span>
+          <h3>Responsive Design</h3>
+          <p>DESKTOP · TABLET · MOBILE</p>
+        </div>
+        <div class="ux-tool-card ux-reveal">
+          <span>🔍</span>
+          <h3>UX Evaluation</h3>
+          <p>USABILITY · DESIGN IMPROVEMENT</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ux-section ux-process" id="process">
+      <div class="ux-section-heading ux-reveal">
+        <span class="ux-section-tag">HOW WE WORK</span>
+        <h2>FROM IDEA TO <span>EXPERIENCE</span></h2>
+        <p>
+          A structured design process that turns your ideas into polished and
+          user-friendly digital products.
+        </p>
+      </div>
+      <div class="ux-process-grid">
+        <div class="ux-process-card ux-reveal">
+          <strong>01</strong>
+          <h3>Discover</h3>
+          <p>Understand your business, target users and project goals.</p>
+        </div>
+        <div class="ux-process-card ux-reveal">
+          <strong>02</strong>
+          <h3>Design</h3>
+          <p>
+            Create layouts, visual concepts and consistent interface styles.
+          </p>
+        </div>
+        <div class="ux-process-card ux-reveal">
+          <strong>03</strong>
+          <h3>Prototype</h3>
+          <p>Build interactive concepts and refine the user experience.</p>
+        </div>
+        <div class="ux-process-card ux-reveal">
+          <strong>04</strong>
+          <h3>Deliver</h3>
+          <p>Prepare polished design assets and development-ready layouts.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ux-contact" id="contact">
+      <div class="ux-contact-container">
+        <div class="ux-contact-content ux-reveal">
+          <span class="ux-section-tag">LET'S CREATE SOMETHING BEAUTIFUL</span>
+          <h2>LET'S DESIGN <span>YOUR NEXT IDEA.</span></h2>
+          <p>
+            Planning a website, mobile application or business dashboard? Tell
+            us about your vision. Let's create a digital experience that your
+            users will love.
+          </p>
+          <div class="ux-contact-item">
+            <div class="ux-contact-icon">✉</div>
+            <div>
+              <strong>EMAIL US</strong><small>aitagsinnovation@gmail.com</small>
+            </div>
+          </div>
+          <div class="ux-contact-item">
+            <div class="ux-contact-icon">☎</div>
+            <div><strong>WHATSAPP</strong><small>+91 76038 98500</small></div>
+          </div>
+          <div class="ux-contact-item">
+            <div class="ux-contact-icon">⌖</div>
+            <div>
+              <strong>OUR LOCATIONS</strong
+              ><small>DHARMAPURI · SALEM · HOSUR</small>
+            </div>
+          </div>
+          <div style="margin-top: 30px">
+            <a
+              href="https://wa.me/917603898500"
+              target="_blank"
+              rel="noopener"
+              class="ux-btn-primary"
+              >Chat on WhatsApp ↗</a
+            >
+          </div>
+        </div>
+
+        <div class="ux-form-box ux-reveal">
+          <h3>START YOUR DESIGN PROJECT</h3>
+          <p>
+            Share your requirements. Our team will get in touch with you soon.
+          </p>
+          <form id="uxEnquiryForm">
+            <div class="ux-form-group">
+              <label for="uxCustomerName">Full Name *</label>
+              <input
+                type="text"
+                id="uxCustomerName"
+                name="customerName"
+                placeholder="Enter your full name"
+                maxlength="100"
+                required
+              />
+            </div>
+            <div class="ux-form-group">
+              <label for="uxPhoneNumber">Phone Number *</label>
+              <input
+                type="tel"
+                id="uxPhoneNumber"
+                name="phoneNumber"
+                placeholder="Enter your phone number"
+                pattern="[0-9+\-\s()]{7,20}"
+                required
+              />
+            </div>
+            <div class="ux-form-group">
+              <label for="uxServiceType">Service Required *</label>
+              <select id="uxServiceType" name="serviceType" required>
+                <option value="UI/UX Design" selected>UI/UX Design</option>
+                <option value="Website UI Design">Website UI Design</option>
+                <option value="Mobile App Design">Mobile App Design</option>
+                <option value="Dashboard Design">Dashboard Design</option>
+                <option value="Visual & Brand Design">
+                  Visual & Brand Design
+                </option>
+                <option value="UX Research & Planning">
+                  UX Research & Planning
+                </option>
+                <option value="Prototype & Interaction">
+                  Prototype & Interaction
+                </option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="ux-form-group">
+              <label for="uxProjectDetails">Project Details *</label>
+              <textarea
+                id="uxProjectDetails"
+                name="projectDetails"
+                placeholder="Describe your website, app or dashboard design requirements..."
+                maxlength="3000"
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="ux-submit-btn" id="uxSubmitBtn">
+              Submit Enquiry →
+            </button>
+            <div id="uxEnquiryMessage" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="ux-final-cta">
+      <div class="ux-reveal">
+        <span class="ux-section-tag">DESIGN THE POSSIBILITIES</span>
+        <h2>LET'S CREATE SOMETHING <span>AMAZING.</span></h2>
+        <p>Have an idea? Let's turn it into a beautiful digital experience.</p>
+        <a
+          href="https://wa.me/917603898500"
+          target="_blank"
+          rel="noopener"
+          class="ux-btn-primary"
+          >Contact AI TAGS ↗</a
+        >
+      </div>
+    </section>
+
+    <footer class="ux-footer">
+      <div class="ux-footer-grid">
+        <div>
+          <h3>AI TAGS <span>INNOVATION</span></h3>
+          <p>
+            Building the future through technology, creativity and intelligent
+            digital solutions.
+          </p>
+        </div>
+        <div>
+          <h3>QUICK LINKS</h3>
+          <a href="index.html">Home</a
+          ><a href="index.html#services">Our Services</a
+          ><a href="#technology">Technology</a
+          ><a href="#process">Our Process</a>
+        </div>
+        <div>
+          <h3>OUR SERVICES</h3>
+          <a href="#services">Website UI Design</a
+          ><a href="#services">Mobile App Design</a
+          ><a href="#services">Dashboard Design</a
+          ><a href="#services">UX Research</a>
+        </div>
+        <div>
+          <h3>CONTACT</h3>
+          <a href="mailto:aitagsinnovation@gmail.com">Email Us</a
+          ><a href="https://wa.me/917603898500" target="_blank" rel="noopener"
+            >WhatsApp</a
+          >
+          <p>Dharmapuri · Salem · Hosur</p>
+        </div>
+      </div>
+      <div class="ux-footer-bottom">
+        <span>© 2026 AI TAGS INNOVATION. All Rights Reserved.</span
+        ><span>INNOVATION · TECHNOLOGY · CREATIVITY</span>
+      </div>
+    </footer>
+
+    <a href="#" class="ux-back-top" id="uxBackTop" aria-label="Back to top"
+      >↑</a
+    >
+
+    <script>
+      const uxProgress = document.getElementById("scrollProgress");
+      const uxBackTop = document.getElementById("uxBackTop");
+
+      window.addEventListener("scroll", () => {
+        const scrollable =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const progress =
+          scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+        uxProgress.style.width = progress + "%";
+        uxBackTop.classList.toggle("visible", window.scrollY > 400);
+      });
+
+      uxBackTop.addEventListener("click", (event) => {
+        event.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      const uxRevealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+
+      document
+        .querySelectorAll(".ux-reveal")
+        .forEach((element) => uxRevealObserver.observe(element));
+
+      const uxEnquiryForm = document.getElementById("uxEnquiryForm");
+      const uxSubmitBtn = document.getElementById("uxSubmitBtn");
+      const uxEnquiryMessage = document.getElementById("uxEnquiryMessage");
+
+      uxEnquiryForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        if (!uxEnquiryForm.reportValidity()) return;
+
+        uxEnquiryMessage.className = "";
+        uxEnquiryMessage.style.display = "none";
+        uxSubmitBtn.disabled = true;
+        uxSubmitBtn.textContent = "Submitting...";
+
+        const enquiryData = {
+          customerName: document.getElementById("uxCustomerName").value.trim(),
+          phoneNumber: document.getElementById("uxPhoneNumber").value.trim(),
+          serviceType: document.getElementById("uxServiceType").value,
+          projectDetails: document
+            .getElementById("uxProjectDetails")
+            .value.trim(),
+        };
+
+        try {
+          const response = await fetch(
+            "https://ai-tags-backend.onrender.com/api/enquiries",
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(enquiryData),
+            },
+          );
+
+          if (!response.ok) throw new Error("Enquiry submission failed");
+
+          uxEnquiryMessage.className = "success";
+          uxEnquiryMessage.textContent =
+            "Thank you! Your enquiry has been submitted successfully. Our team will contact you soon.";
+          uxEnquiryForm.reset();
+          document.getElementById("uxServiceType").value = "UI/UX Design";
+        } catch (error) {
+          console.error("Enquiry Error:", error);
+          uxEnquiryMessage.className = "error";
+          uxEnquiryMessage.textContent =
+            "Sorry! Something went wrong. Please try again or contact us through WhatsApp.";
+        } finally {
+          uxEnquiryMessage.style.display = "block";
+          uxEnquiryMessage.scrollIntoView({
+            behavior: "smooth",
+            block: "center",
+          });
+          uxSubmitBtn.disabled = false;
+          uxSubmitBtn.textContent = "Submit Enquiry →";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", function () {
       softwareButton.classList.add("active");
 
       setTimeout(function () {
-        window.location.href = "software.html";
+        window.location.href = softwareButton.getAttribute("href");
       }, 700);
     });
   }
@@ -2389,10 +2389,9 @@ document
         (1 - reveal) * part.height * 0.5 +
         (1 - reveal) * part.lift;
     });
+    const houseOpacity = 0;
 
-    const houseOpacity = 1 - THREE.MathUtils.smoothstep(progress, 0.48, 0.68);
-
-    const laptopOpacity = THREE.MathUtils.smoothstep(progress, 0.58, 0.82);
+    const laptopOpacity = THREE.MathUtils.smoothstep(progress, 0.05, 0.32);
 
     // DYNAMIC VILLA TO SOFTWARE LIGHTING (SMOOTH, NO FLICKER)
     const villaLightFactor =
@@ -2463,20 +2462,13 @@ document
     const title = document.getElementById("sceneTitle");
     const description = document.getElementById("sceneDescription");
 
-    if (progress < 0.45) {
-      if (title) title.textContent = "BUILDING YOUR VISION";
+    if (title) {
+      title.textContent = "ENGINEERING THE DIGITAL FUTURE";
+    }
 
-      if (description) {
-        description.textContent =
-          "Creating modern spaces through thoughtful architecture.";
-      }
-    } else {
-      if (title) title.textContent = "ENGINEERING THE DIGITAL FUTURE";
-
-      if (description) {
-        description.textContent =
-          "Turning innovative ideas into intelligent software.";
-      }
+    if (description) {
+      description.textContent =
+        "Turning innovative ideas into intelligent software.";
     }
 
     renderer.render(scene, camera);
@@ -2526,7 +2518,6 @@ document
     "INNOVATE",
     "DESIGN",
     "TECHNOLOGY",
-    "CIVIL",
     "SOFTWARE",
     "FUTURE",
   ];
