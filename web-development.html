@@ -1052,6 +1052,29 @@
         color: #20ba5a;
         transform: scale(1.1);
       }
+      .web-contact-section .whatsapp-consent {
+        margin-top: 15px;
+        margin-bottom: 18px;
+      }
+
+      .web-contact-section .whatsapp-consent label {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin: 0;
+        color: #b8d0df;
+        font-size: 12px;
+        line-height: 1.6;
+        cursor: pointer;
+      }
+
+      .web-contact-section .whatsapp-consent input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        margin-top: 2px;
+        flex-shrink: 0;
+        accent-color: #00d9ff;
+      }
     </style>
   </head>
 
@@ -1417,7 +1440,17 @@
           required
           maxlength="2000"
         ></textarea>
-
+        <div class="whatsapp-consent">
+          <label for="whatsappConsent">
+            <input
+              type="checkbox"
+              id="whatsappConsent"
+              name="whatsappConsent"
+            />
+            I agree to receive WhatsApp updates about my enquiry from AI TAGS
+            INNOVATION.
+          </label>
+        </div>
         <div id="enquiryMessage" role="status" aria-live="polite"></div>
 
         <button type="submit" id="submitEnquiry">SUBMIT ENQUIRY →</button>
@@ -1484,6 +1517,7 @@
           projectDetails: document
             .getElementById("projectDetails")
             .value.trim(),
+          whatsappConsent: document.getElementById("whatsappConsent").checked,
         };
 
         if (

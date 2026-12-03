@@ -1377,6 +1377,28 @@
         color: #20ba5a;
         transform: scale(1.1);
       }
+      .whatsapp-consent {
+        margin-top: 15px;
+        margin-bottom: 18px;
+      }
+
+      .whatsapp-consent label {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        color: #b8d0df;
+        font-size: 12px;
+        line-height: 1.6;
+        cursor: pointer;
+      }
+
+      .whatsapp-consent input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        margin-top: 2px;
+        flex-shrink: 0;
+        accent-color: #00d9ff;
+      }
     </style>
   </head>
 
@@ -1917,6 +1939,17 @@
                 placeholder="Tell us about your project or automation requirements..."
                 required
               ></textarea>
+              <div class="whatsapp-consent">
+                <label for="aiWhatsappConsent">
+                  <input
+                    type="checkbox"
+                    id="aiWhatsappConsent"
+                    name="whatsappConsent"
+                  />
+                  I agree to receive WhatsApp updates about my enquiry from AI
+                  TAGS INNOVATION.
+                </label>
+              </div>
             </div>
 
             <button
@@ -2113,6 +2146,7 @@
           projectDetails: document
             .getElementById("aiProjectDetails")
             .value.trim(),
+          whatsappConsent: document.getElementById("aiWhatsappConsent").checked,
         };
 
         if (
