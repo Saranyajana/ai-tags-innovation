@@ -10064,3 +10064,59 @@ body::before {
     grid-template-columns: 1fr !important;
   }
 }
+/* MOBILE HERO EARTH FIX */
+
+@media (max-width: 600px) {
+  html,
+  body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .hero-main {
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .hero-visual {
+    width: 100%;
+    min-height: 340px;
+    overflow: hidden;
+    padding: 10px;
+  }
+
+  .earth-container {
+    width: min(260px, 75vw);
+    height: auto;
+    aspect-ratio: 1;
+    margin: auto;
+  }
+
+  .earth-orbit {
+    width: 300px;
+    height: 120px;
+    max-width: 100%;
+  }
+
+  .orbit-two {
+    width: 280px;
+    height: 150px;
+  }
+
+  .floating-label {
+    transform: scale(0.7);
+  }
+
+  .label-civil {
+    right: 0;
+  }
+
+  .label-software {
+    left: 0;
+  }
+
+  .label-ai {
+    right: 0;
+  }
+}
