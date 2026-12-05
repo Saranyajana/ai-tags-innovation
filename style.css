@@ -10081,9 +10081,12 @@ body::before {
 
   .hero-visual {
     width: 100%;
-    min-height: 340px;
-    overflow: hidden;
-    padding: 10px;
+    min-height: 380px;
+    overflow: visible;
+    padding: 20px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
   .earth-container {
