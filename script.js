@@ -2739,13 +2739,12 @@ document
     renderer.setSize(width, height, false);
 
     camera.aspect = width / height;
-
     if (width <= 480) {
       camera.fov = 58;
-      camera.position.set(0, 0, 24);
+      camera.position.set(0, 0, 28);
     } else if (width <= 768) {
       camera.fov = 50;
-      camera.position.set(0, 0, 21);
+      camera.position.set(0, 0, 23);
     } else {
       camera.fov = 42;
       camera.position.set(0, 0, 19);
