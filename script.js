@@ -2639,6 +2639,19 @@ document
 
   earthGroup.add(atmosphere);
 
+  // MOBILE EARTH SIZE
+  function adjustEarthForMobile() {
+    if (window.innerWidth <= 768) {
+      earthGroup.scale.set(0.65, 0.65, 0.65);
+    } else {
+      earthGroup.scale.set(1, 1, 1);
+    }
+  }
+
+  adjustEarthForMobile();
+
+  window.addEventListener("resize", adjustEarthForMobile);
+
   // SUBTLE ORBIT RINGS
   const ring1 = new THREE.Mesh(
     new THREE.TorusGeometry(4.15, 0.012, 8, 160),
