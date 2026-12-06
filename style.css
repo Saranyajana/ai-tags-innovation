@@ -10210,3 +10210,38 @@ body::before {
     right: 0;
   }
 }
+/* MOBILE HAMBURGER BUTTON FIX */
+@media screen and (max-width: 900px) {
+  .header .nav-actions {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .header .nav-actions .nav-toggle {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    padding: 8px;
+    background: rgba(0, 170, 255, 0.15) !important;
+    border: 1px solid #00bfff !important;
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+    z-index: 10001;
+    flex-shrink: 0;
+  }
+
+  .header .nav-actions .nav-toggle span {
+    display: block !important;
+    width: 22px;
+    height: 2px;
+    background: #ffffff !important;
+    border-radius: 5px;
+  }
+}
