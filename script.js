@@ -2341,7 +2341,7 @@ document
   }
 
   // RESPONSIVE
-  // RESPONSIVE
+
   function resizeScene() {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
@@ -2352,9 +2352,10 @@ document
 
     camera.aspect = width / height;
 
-    // Mobile camera adjustment
-    if (width <= 768) {
-      camera.position.set(0, 0, 26);
+    if (width <= 480) {
+      camera.position.set(0, 0, 30);
+    } else if (width <= 768) {
+      camera.position.set(0, 0, 27);
     } else {
       camera.position.set(0, 0, 19);
     }
@@ -2365,6 +2366,7 @@ document
 
   window.addEventListener("resize", resizeScene);
   resizeScene();
+
   // ANIMATION
   let time = 0;
 
