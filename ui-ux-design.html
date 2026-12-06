@@ -1172,6 +1172,121 @@
   flex-shrink: 0;
   accent-color: #00d9ff;
 }
+/* ===== PREMIUM FAQ SECTION ===== */
+
+.faq-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 10% 20%,
+      rgba(0, 217, 255, 0.08),
+      transparent 35%
+    ),
+    linear-gradient(180deg, #030914, #071426, #030914);
+}
+
+.faq-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  position: relative;
+  margin-bottom: 18px;
+  padding: 23px 26px;
+  background: rgba(10, 30, 52, 0.65);
+  border: 1px solid rgba(0, 217, 255, 0.18);
+  border-radius: 14px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: all 0.35s ease;
+}
+
+.faq-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--cyan);
+  box-shadow: 0 10px 30px rgba(0, 217, 255, 0.12);
+}
+
+.faq-item[open] {
+  border-color: var(--cyan);
+  background: rgba(8, 35, 58, 0.85);
+  box-shadow: 0 0 25px rgba(0, 217, 255, 0.1);
+}
+
+.faq-item summary {
+  position: relative;
+  padding-right: 40px;
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.7;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--cyan);
+  font-size: 25px;
+  font-weight: 400;
+  transition: transform 0.3s ease;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.faq-item p {
+  margin: 18px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 217, 255, 0.15);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  animation: faqReveal 0.3s ease;
+}
+
+@keyframes faqReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE FAQ */
+
+@media (max-width: 550px) {
+  .faq-item {
+    padding: 18px 17px;
+    border-radius: 11px;
+  }
+
+  .faq-item summary {
+    font-size: 13px;
+    padding-right: 30px;
+  }
+
+  .faq-item p {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+}
     </style>
     <script type="application/ld+json">
 {
@@ -1207,6 +1322,7 @@
           <a href="#services">SERVICES</a>
           <a href="#technology">TECHNOLOGY</a>
           <a href="#process">PROCESS</a>
+          <a href="#faq">FAQ</a>
          
 <a
   href="https://wa.me/917603898500"
@@ -1478,7 +1594,85 @@
         </div>
       </div>
     </section>
+<!-- FAQ SECTION -->
+<section class="faq-section" id="faq">
 
+  <div class="center-heading reveal">
+    <div class="section-label">FREQUENTLY ASKED QUESTIONS</div>
+
+    <h2 class="section-title">
+      UI/UX DESIGN <span>FAQs</span>
+    </h2>
+
+    <p class="section-description">
+      Find answers to common questions about website design,
+      mobile app interfaces and user experience design.
+    </p>
+  </div>
+
+  <div class="faq-container">
+
+    <details class="faq-item">
+      <summary>What is UI/UX design?</summary>
+      <p>
+        UI design focuses on the visual elements of a digital product,
+        while UX design focuses on making the overall experience
+        simple, useful and user-friendly.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Why is UI/UX design important for a website?</summary>
+      <p>
+        Good UI/UX design improves usability, helps visitors navigate
+        easily, creates a professional impression and supports better
+        user engagement.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Do you provide mobile app UI/UX design?</summary>
+      <p>
+        Yes. We create modern and user-friendly interfaces for mobile
+        applications with a focus on usability and consistent design.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Can you redesign my existing website?</summary>
+      <p>
+        Yes. We can redesign existing websites with improved layouts,
+        modern visual styles, responsive interfaces and better user
+        experiences.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Will my website design be mobile responsive?</summary>
+      <p>
+        Yes. We design responsive interfaces that adapt to desktop,
+        tablet and mobile screen sizes.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Do you provide dashboard UI design?</summary>
+      <p>
+        Yes. We design modern dashboards and admin panels with clear
+        layouts, organized information and easy navigation.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Do you provide UI/UX design services across Tamil Nadu?</summary>
+      <p>
+        Yes. AI TAGS INNOVATION provides UI/UX design services to
+        businesses across Tamil Nadu.
+      </p>
+    </details>
+
+  </div>
+</section>
     <section class="ux-contact" id="contact">
       <div class="ux-contact-container">
         <div class="ux-contact-content ux-reveal">
@@ -1620,10 +1814,11 @@
         </div>
         <div>
           <h3>QUICK LINKS</h3>
-          <a href="index.html">Home</a
-          ><a href="index.html#services">Our Services</a
-          ><a href="#technology">Technology</a
-          ><a href="#process">Our Process</a>
+          <a href="index.html">Home</a>
+          <a href="index.html#services">Our Services</a>
+          <a href="#technology">Technology</a>
+            <a href="#faq">FAQs</a>
+          <a href="#process">Our Process</a>
         </div>
         <div>
           <h3>OUR SERVICES</h3>

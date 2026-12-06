@@ -2352,13 +2352,13 @@ document
 
     camera.aspect = width / height;
 
-    // Mobile: wider horizontal field of view
+    // RESPONSIVE CAMERA SETTINGS
     if (width <= 480) {
-      camera.fov = 65;
-      camera.position.set(0, 0, 19);
+      camera.fov = 48;
+      camera.position.set(0, 0, 12);
     } else if (width <= 768) {
-      camera.fov = 55;
-      camera.position.set(0, 0, 19);
+      camera.fov = 45;
+      camera.position.set(0, 0, 14);
     } else {
       camera.fov = 42;
       camera.position.set(0, 0, 19);
@@ -2367,7 +2367,6 @@ document
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
   }
-
   window.addEventListener("resize", resizeScene);
   resizeScene();
 
@@ -2526,6 +2525,7 @@ document
   const earthGroup = new THREE.Group();
   earthGroup.position.set(4.5, -1.2, 0);
   scene.add(earthGroup);
+  earthGroup.renderOrder = 1;
   // ===== CINEMATIC EARTH CENTER TEXT =====
 
   const earthWordNames = [
@@ -2646,12 +2646,17 @@ document
   earthGroup.add(atmosphere);
 
   function adjustEarthForMobile() {
-    if (window.innerWidth <= 480) {
-      earthGroup.scale.set(0.45, 0.45, 0.45);
-    } else if (window.innerWidth <= 768) {
-      earthGroup.scale.set(0.55, 0.55, 0.55);
+    const width = window.innerWidth;
+
+    if (width <= 480) {
+      earthGroup.position.set(0, 2.8, 0);
+      earthGroup.scale.setScalar(0.45);
+    } else if (width <= 768) {
+      earthGroup.position.set(1.5, -1, 0);
+      earthGroup.scale.setScalar(0.55);
     } else {
-      earthGroup.scale.set(1, 1, 1);
+      earthGroup.position.set(4.5, -1.2, 0);
+      earthGroup.scale.setScalar(1);
     }
   }
 
@@ -2737,14 +2742,14 @@ document
     if (!width || !height) return;
 
     renderer.setSize(width, height, false);
-
     camera.aspect = width / height;
+
     if (width <= 480) {
-      camera.fov = 58;
-      camera.position.set(0, 0, 28);
+      camera.fov = 48;
+      camera.position.set(0, 0, 19);
     } else if (width <= 768) {
-      camera.fov = 50;
-      camera.position.set(0, 0, 23);
+      camera.fov = 46;
+      camera.position.set(0, 0, 21);
     } else {
       camera.fov = 42;
       camera.position.set(0, 0, 19);
@@ -2815,7 +2820,10 @@ document
     );
 
     const earthScale = 1.3 - exitProgress * 0.35;
-    earthGroup.scale.setScalar(earthScale);
+    const responsiveScale =
+      window.innerWidth <= 480 ? 0.45 : window.innerWidth <= 768 ? 0.55 : 1;
+
+    earthGroup.scale.setScalar(responsiveScale * earthScale);
 
     // EARTH FADE OUT
     const fadeOpacity = 1 - exitProgress;
