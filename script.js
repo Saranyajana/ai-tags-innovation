@@ -2645,17 +2645,17 @@ document
 
   earthGroup.add(atmosphere);
 
-  // MOBILE EARTH SIZE
   function adjustEarthForMobile() {
-    if (window.innerWidth <= 768) {
-      earthGroup.scale.set(0.65, 0.65, 0.65);
+    if (window.innerWidth <= 480) {
+      earthGroup.scale.set(0.45, 0.45, 0.45);
+    } else if (window.innerWidth <= 768) {
+      earthGroup.scale.set(0.55, 0.55, 0.55);
     } else {
       earthGroup.scale.set(1, 1, 1);
     }
   }
 
   adjustEarthForMobile();
-
   window.addEventListener("resize", adjustEarthForMobile);
 
   // SUBTLE ORBIT RINGS
@@ -2730,7 +2730,6 @@ document
 
   scene.add(particles);
 
-  // RESPONSIVE
   function resizeEarth() {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
@@ -2740,6 +2739,19 @@ document
     renderer.setSize(width, height, false);
 
     camera.aspect = width / height;
+
+    if (width <= 480) {
+      camera.fov = 58;
+      camera.position.set(0, 0, 24);
+    } else if (width <= 768) {
+      camera.fov = 50;
+      camera.position.set(0, 0, 21);
+    } else {
+      camera.fov = 42;
+      camera.position.set(0, 0, 19);
+    }
+
+    camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
   }
 
