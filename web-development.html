@@ -1104,6 +1104,85 @@
         flex-shrink: 0;
         accent-color: #00d9ff;
       }
+
+      /* FAQ SECTION */
+
+      .web-faq-section {
+        padding: 100px 10%;
+        background: #050e1b;
+        border-top: 1px solid #143249;
+        border-bottom: 1px solid #143249;
+      }
+
+      .web-faq-container {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .web-faq-item {
+        margin-bottom: 15px;
+        padding: 22px 25px;
+        background: linear-gradient(145deg, #0c2038, #07111e);
+        border: 1px solid #17344b;
+        border-radius: 10px;
+        transition: 0.3s;
+      }
+
+      .web-faq-item[open] {
+        border-color: #00cfff;
+        box-shadow: 0 8px 30px #00bfff12;
+      }
+
+      .web-faq-item summary {
+        position: relative;
+        padding-right: 35px;
+        color: #f4f8ff;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        list-style: none;
+      }
+
+      .web-faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .web-faq-item summary::after {
+        content: "+";
+        position: absolute;
+        right: 0;
+        top: -5px;
+        color: #00d9ff;
+        font-size: 25px;
+      }
+
+      .web-faq-item[open] summary::after {
+        content: "−";
+      }
+
+      .web-faq-item p {
+        margin: 18px 0 0;
+        padding-top: 15px;
+        border-top: 1px solid #17344b;
+        color: #9aabbd;
+        font-size: 14px;
+        line-height: 1.9;
+      }
+
+      @media (max-width: 768px) {
+        .web-faq-section {
+          padding: 75px 6%;
+        }
+
+        .web-faq-item {
+          padding: 20px;
+        }
+
+        .web-faq-item summary {
+          font-size: 14px;
+          line-height: 1.6;
+        }
+      }
     </style>
   </head>
 
@@ -1121,6 +1200,7 @@
         <a href="#services">SERVICES</a>
         <a href="#technology">TECHNOLOGY</a>
         <a href="#process">PROCESS</a>
+        <a href="#faq">FAQ</a>
 
         <a
           href="https://wa.me/917603898500"
@@ -1408,6 +1488,83 @@
             presence.
           </p>
         </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="web-faq-section" id="faq">
+      <div class="web-section-heading">
+        <span class="web-section-tag">05 / FREQUENTLY ASKED QUESTIONS</span>
+        <h2>WEB DEVELOPMENT <span>FAQs</span></h2>
+        <p>
+          Find answers to common questions about our website development
+          services.
+        </p>
+      </div>
+
+      <div class="web-faq-container">
+        <details class="web-faq-item">
+          <summary>What types of websites do you develop?</summary>
+          <p>
+            We develop business websites, e-commerce websites, portfolio
+            websites and custom web applications based on your business
+            requirements.
+          </p>
+        </details>
+
+        <details class="web-faq-item">
+          <summary>Are your websites mobile-friendly?</summary>
+          <p>
+            Yes. We create responsive websites that adapt to smartphones,
+            tablets, laptops and desktop screens.
+          </p>
+        </details>
+
+        <details class="web-faq-item">
+          <summary>How much does website development cost?</summary>
+          <p>
+            The cost depends on the website type, design, features and project
+            requirements. Contact us with your requirements to discuss a
+            suitable solution.
+          </p>
+        </details>
+
+        <details class="web-faq-item">
+          <summary>How long does it take to develop a website?</summary>
+          <p>
+            The development time depends on the complexity, number of pages and
+            required features. We discuss the expected timeline before starting
+            the project.
+          </p>
+        </details>
+
+        <details class="web-faq-item">
+          <summary>
+            Do you provide website development services across Tamil Nadu?
+          </summary>
+          <p>
+            Yes. AI TAGS INNOVATION serves businesses across Tamil Nadu,
+            including Dharmapuri, Salem, Hosur and other locations.
+          </p>
+        </details>
+
+        <details class="web-faq-item">
+          <summary>Can you develop e-commerce websites?</summary>
+          <p>
+            Yes. We develop e-commerce websites with product catalogs, shopping
+            cart functionality and other features based on your business needs.
+          </p>
+        </details>
+
+        <details class="web-faq-item">
+          <summary>How can I start a website development project?</summary>
+          <p>
+            You can submit the
+            <a href="#contact">enquiry form</a>
+            on this page or contact us through WhatsApp. Share your project
+            requirements and our team will connect with you.
+          </p>
+        </details>
       </div>
     </section>
 
