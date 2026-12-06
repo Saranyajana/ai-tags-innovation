@@ -1399,6 +1399,121 @@
         flex-shrink: 0;
         accent-color: #00d9ff;
       }
+      /* ===== PREMIUM FAQ SECTION ===== */
+
+      .faq-section {
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            circle at 10% 20%,
+            rgba(0, 217, 255, 0.08),
+            transparent 35%
+          ),
+          linear-gradient(180deg, #030914, #071426, #030914);
+      }
+
+      .faq-container {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .faq-item {
+        position: relative;
+        margin-bottom: 18px;
+        padding: 23px 26px;
+        background: rgba(10, 30, 52, 0.65);
+        border: 1px solid rgba(0, 217, 255, 0.18);
+        border-radius: 14px;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        transition: all 0.35s ease;
+      }
+
+      .faq-item:hover {
+        transform: translateY(-3px);
+        border-color: var(--cyan);
+        box-shadow: 0 10px 30px rgba(0, 217, 255, 0.12);
+      }
+
+      .faq-item[open] {
+        border-color: var(--cyan);
+        background: rgba(8, 35, 58, 0.85);
+        box-shadow: 0 0 25px rgba(0, 217, 255, 0.1);
+      }
+
+      .faq-item summary {
+        position: relative;
+        padding-right: 40px;
+        color: var(--white);
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.7;
+        cursor: pointer;
+        list-style: none;
+      }
+
+      .faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-item summary::after {
+        content: "+";
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--cyan);
+        font-size: 25px;
+        font-weight: 400;
+        transition: transform 0.3s ease;
+      }
+
+      .faq-item[open] summary::after {
+        content: "−";
+        transform: translateY(-50%) rotate(180deg);
+      }
+
+      .faq-item p {
+        margin: 18px 0 0;
+        padding-top: 16px;
+        border-top: 1px solid rgba(0, 217, 255, 0.15);
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.9;
+        animation: faqReveal 0.3s ease;
+      }
+
+      @keyframes faqReveal {
+        from {
+          opacity: 0;
+          transform: translateY(-6px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* MOBILE FAQ */
+
+      @media (max-width: 550px) {
+        .faq-item {
+          padding: 18px 17px;
+          border-radius: 11px;
+        }
+
+        .faq-item summary {
+          font-size: 13px;
+          padding-right: 30px;
+        }
+
+        .faq-item p {
+          font-size: 12px;
+          line-height: 1.8;
+        }
+      }
     </style>
 
     <script type="application/ld+json">
@@ -1444,6 +1559,7 @@
         <a href="#services">Services</a>
         <a href="#technology">Technology</a>
         <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
 
         <a
           href="https://wa.me/917603898500"
@@ -1849,6 +1965,85 @@
         </div>
       </section>
 
+      <!-- FAQ SECTION -->
+      <section class="faq-section" id="faq">
+        <div class="center-heading reveal">
+          <div class="section-label">FREQUENTLY ASKED QUESTIONS</div>
+
+          <h2 class="section-title">AI AUTOMATION <span>FAQs</span></h2>
+
+          <p class="section-description">
+            Find answers to common questions about AI chatbots, WhatsApp
+            automation and intelligent business solutions.
+          </p>
+        </div>
+
+        <div class="faq-container">
+          <details class="faq-item">
+            <summary>What is AI automation?</summary>
+            <p>
+              AI automation uses artificial intelligence to simplify repetitive
+              tasks, improve workflows and support business operations.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>What is WhatsApp automation?</summary>
+            <p>
+              WhatsApp automation helps businesses send automated responses,
+              manage customer enquiries and provide timely updates through
+              WhatsApp.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can AI chatbots answer customer questions 24/7?</summary>
+            <p>
+              Yes. AI chatbots can provide automated responses at any time,
+              helping customers access information even outside business hours.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How can AI automation help my business?</summary>
+            <p>
+              AI automation can reduce repetitive work, improve response times,
+              streamline business processes and help teams manage enquiries more
+              efficiently.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can WhatsApp automation generate customer leads?</summary>
+            <p>
+              Yes. Automated WhatsApp conversations can collect customer
+              enquiries, capture relevant details and help businesses manage
+              potential leads.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              Can AI automation integrate with existing systems?
+            </summary>
+            <p>
+              Yes. Depending on system compatibility, AI automation can connect
+              with websites, APIs, databases and other business applications.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              Do you provide AI automation services across Tamil Nadu?
+            </summary>
+            <p>
+              Yes. AI TAGS INNOVATION provides AI automation and WhatsApp
+              automation solutions to businesses across Tamil Nadu.
+            </p>
+          </details>
+        </div>
+      </section>
+
       <!-- CONTACT -->
       <section class="contact-section" id="contact">
         <div class="contact-grid">
@@ -2024,6 +2219,7 @@
           <a href="#about">About Us</a>
           <a href="#services">Our Services</a>
           <a href="#technology">Technology</a>
+          <a href="#faq">FAQs</a>
           <a href="#contact">Contact</a>
         </div>
 
