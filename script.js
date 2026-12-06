@@ -2352,11 +2352,15 @@ document
 
     camera.aspect = width / height;
 
+    // Mobile: wider horizontal field of view
     if (width <= 480) {
-      camera.position.set(0, 0, 30);
+      camera.fov = 65;
+      camera.position.set(0, 0, 19);
     } else if (width <= 768) {
-      camera.position.set(0, 0, 27);
+      camera.fov = 55;
+      camera.position.set(0, 0, 19);
     } else {
+      camera.fov = 42;
       camera.position.set(0, 0, 19);
     }
 
