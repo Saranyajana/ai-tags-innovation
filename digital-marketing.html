@@ -1147,6 +1147,84 @@
         color: #20ba5a;
         transform: scale(1.1);
       }
+      /* FAQ SECTION */
+
+      .dm-faq-section {
+        padding: 100px 10%;
+        background: #050e1b;
+        border-top: 1px solid #143249;
+        border-bottom: 1px solid #143249;
+      }
+
+      .dm-faq-container {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .dm-faq-item {
+        margin-bottom: 15px;
+        padding: 22px 25px;
+        background: linear-gradient(145deg, #0c2038, #07111e);
+        border: 1px solid #17344b;
+        border-radius: 10px;
+        transition: 0.3s;
+      }
+
+      .dm-faq-item[open] {
+        border-color: #00cfff;
+        box-shadow: 0 8px 30px #00bfff12;
+      }
+
+      .dm-faq-item summary {
+        position: relative;
+        padding-right: 35px;
+        color: #f4f8ff;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        list-style: none;
+      }
+
+      .dm-faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .dm-faq-item summary::after {
+        content: "+";
+        position: absolute;
+        right: 0;
+        top: -5px;
+        color: #00d9ff;
+        font-size: 25px;
+      }
+
+      .dm-faq-item[open] summary::after {
+        content: "−";
+      }
+
+      .dm-faq-item p {
+        margin: 18px 0 0;
+        padding-top: 15px;
+        border-top: 1px solid #17344b;
+        color: #9aabbd;
+        font-size: 14px;
+        line-height: 1.9;
+      }
+
+      @media (max-width: 768px) {
+        .dm-faq-section {
+          padding: 75px 6%;
+        }
+
+        .dm-faq-item {
+          padding: 20px;
+        }
+
+        .dm-faq-item summary {
+          font-size: 14px;
+          line-height: 1.6;
+        }
+      }
     </style>
 
     <script type="application/ld+json">
@@ -1184,6 +1262,7 @@
         <a href="#services">SERVICES</a>
         <a href="#technology">TECHNOLOGY</a>
         <a href="#process">PROCESS</a>
+        <a href="#faq">FAQ</a>
 
         <a
           href="https://wa.me/917603898500"
@@ -1497,6 +1576,84 @@
             We review campaign performance and improve the strategy over time.
           </p>
         </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="dm-faq-section" id="faq">
+      <div class="dm-section-heading">
+        <span class="dm-section-tag">05 / FREQUENTLY ASKED QUESTIONS</span>
+        <h2>DIGITAL MARKETING <span>FAQs</span></h2>
+        <p>
+          Find answers to common questions about our digital marketing services.
+        </p>
+      </div>
+
+      <div class="dm-faq-container">
+        <details class="dm-faq-item">
+          <summary>What digital marketing services do you provide?</summary>
+          <p>
+            We provide Google Ads, Meta Ads, Search Engine Optimization (SEO),
+            lead generation, social media management and campaign analytics.
+          </p>
+        </details>
+
+        <details class="dm-faq-item">
+          <summary>How can Google Ads help my business?</summary>
+          <p>
+            Google Ads can help your business reach people searching for
+            relevant products or services and generate potential customer
+            enquiries.
+          </p>
+        </details>
+
+        <details class="dm-faq-item">
+          <summary>
+            What is the difference between Google Ads and Meta Ads?
+          </summary>
+          <p>
+            Google Ads helps reach people based on their searches, while Meta
+            Ads helps businesses reach targeted audiences across Facebook and
+            Instagram.
+          </p>
+        </details>
+
+        <details class="dm-faq-item">
+          <summary>How long does SEO take to show results?</summary>
+          <p>
+            SEO is a long-term process. Results depend on competition, website
+            condition, keywords and the quality of optimization. Improvements
+            may take several months.
+          </p>
+        </details>
+
+        <details class="dm-faq-item">
+          <summary>Can digital marketing help generate leads?</summary>
+          <p>
+            Yes. Targeted advertising, relevant content and optimized landing
+            pages can help attract potential customers and generate business
+            enquiries.
+          </p>
+        </details>
+
+        <details class="dm-faq-item">
+          <summary>How much do digital marketing services cost?</summary>
+          <p>
+            Pricing depends on the services, campaign requirements, advertising
+            budget and project goals. Contact us to discuss a suitable plan.
+          </p>
+        </details>
+
+        <details class="dm-faq-item">
+          <summary>
+            Do you provide digital marketing services across Tamil Nadu?
+          </summary>
+          <p>
+            Yes. AI TAGS INNOVATION provides digital marketing services to
+            businesses across Tamil Nadu, including Dharmapuri, Salem, Hosur and
+            other locations.
+          </p>
+        </details>
       </div>
     </section>
 
