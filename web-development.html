@@ -9,7 +9,7 @@
 
     <meta
       name="description"
-      content="Looking for a website development company in Tamil Nadu? AI TAGS INNOVATION builds responsive business websites, e-commerce websites and custom web applications."
+      content="AI TAGS INNOVATION provides professional web development in Tamil Nadu, including responsive business websites, e-commerce websites and custom web applications designed to grow your business."
     />
 
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -31,7 +31,7 @@
     />
     <meta
       property="og:description"
-      content="Responsive business websites, e-commerce platforms and custom web application development for modern businesses."
+      content="Build your digital presence with responsive business websites, e-commerce platforms and custom web applications from AI TAGS INNOVATION."
     />
     <meta
       property="og:url"
@@ -47,19 +47,18 @@
     />
     <meta
       name="twitter:description"
-      content="Professional website development, e-commerce websites and custom web applications."
+      content="Professional web development in Tamil Nadu — responsive business websites, e-commerce platforms and custom web applications."
     />
-
-    <!-- STRUCTURED DATA -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Website Development Services",
         "serviceType": "Web Development",
-        "description": "Responsive business websites, e-commerce websites and custom web application development.",
+        "description": "AI TAGS INNOVATION provides responsive business websites, e-commerce websites and custom web application development for businesses.",
         "provider": {
           "@type": "Organization",
+          "@id": "https://aitagsinnovation.netlify.app/#organization",
           "name": "AI TAGS INNOVATION",
           "url": "https://aitagsinnovation.netlify.app/"
         },
@@ -70,7 +69,6 @@
         "url": "https://aitagsinnovation.netlify.app/web-development.html"
       }
     </script>
-
     <!-- CSS -->
     <link rel="stylesheet" href="style.css" />
 
@@ -1195,7 +1193,7 @@
         AI TAGS <span>INNOVATION</span>
       </a>
 
-      <nav class="web-nav-links">
+      <nav class="web-nav-links" aria-label="Main navigation">
         <a href="index.html">HOME</a>
         <a href="#services">SERVICES</a>
         <a href="#technology">TECHNOLOGY</a>
@@ -1571,7 +1569,7 @@
     <!-- CONTACT -->
     <section class="web-contact-section" id="contact">
       <div class="web-contact-heading">
-        <span class="web-section-tag">05 / START A PROJECT</span>
+        <span class="web-section-tag">06 / START A PROJECT</span>
 
         <h2>
           LET'S BUILD<br />
@@ -1720,6 +1718,7 @@
           !enquiryData.projectDetails
         ) {
           enquiryMessage.className = "error";
+          enquiryMessage.style.display = "block";
           enquiryMessage.textContent = "Please fill in all required fields.";
           return;
         }
@@ -1789,7 +1788,8 @@
         }
       });
 
-      backToTop.addEventListener("click", function () {
+      backToTop.addEventListener("click", function (event) {
+        event.preventDefault();
         window.scrollTo({
           top: 0,
           behavior: "smooth",

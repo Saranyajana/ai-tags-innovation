@@ -1482,9 +1482,11 @@ document
       const size = box.getSize(new THREE.Vector3());
       const center = box.getCenter(new THREE.Vector3());
 
+      console.log("Villa size:", size.x, size.y, size.z);
+
       // Automatically resize villa to fit hero showcase
       const maxDimension = Math.max(size.x, size.y, size.z);
-      const modelScale = 5.5 / maxDimension;
+      const modelScale = 4.5 / maxDimension;
 
       houseModel.scale.setScalar(modelScale);
 
@@ -2346,6 +2348,9 @@ document
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
 
+    console.log("Canvas:", width, height);
+    console.log("Camera aspect:", width / height);
+
     if (!width || !height) return;
 
     renderer.setSize(width, height, false);
@@ -2359,6 +2364,9 @@ document
     } else if (width <= 768) {
       camera.fov = 45;
       camera.position.set(0, 0, 14);
+    } else if (width <= 1100) {
+      camera.fov = 42;
+      camera.position.set(0, 0, 21);
     } else {
       camera.fov = 42;
       camera.position.set(0, 0, 19);
@@ -2654,6 +2662,9 @@ document
     } else if (width <= 768) {
       earthGroup.position.set(1.5, -1, 0);
       earthGroup.scale.setScalar(0.55);
+    } else if (width <= 1100) {
+      earthGroup.position.set(2.5, -1.2, 0);
+      earthGroup.scale.setScalar(0.75);
     } else {
       earthGroup.position.set(4.5, -1.2, 0);
       earthGroup.scale.setScalar(1);
@@ -2821,7 +2832,13 @@ document
 
     const earthScale = 1.3 - exitProgress * 0.35;
     const responsiveScale =
-      window.innerWidth <= 480 ? 0.45 : window.innerWidth <= 768 ? 0.55 : 1;
+      window.innerWidth <= 480
+        ? 0.45
+        : window.innerWidth <= 768
+          ? 0.55
+          : window.innerWidth <= 1100
+            ? 0.75
+            : 1;
 
     earthGroup.scale.setScalar(responsiveScale * earthScale);
 
@@ -2868,7 +2885,7 @@ document
   let particles = [];
   let targets = [];
   let animationFrame;
-
+  document.body.style.overflow = "hidden";
   function resize() {
     width = canvas.width = window.innerWidth;
     height = canvas.height = window.innerHeight;
@@ -2951,6 +2968,7 @@ document
 
     setTimeout(() => {
       intro.style.display = "none";
+      document.body.style.overflow = "";
       cancelAnimationFrame(animationFrame);
       window.removeEventListener("resize", resize);
     }, 1600);

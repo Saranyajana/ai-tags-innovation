@@ -56,17 +56,7 @@
     <!-- PERFORMANCE -->
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 
-    <!-- ORGANIZATION STRUCTURED DATA -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "AI TAGS INNOVATION",
-        "url": "https://aitagsinnovation.netlify.app/",
-        "description": "Web development, custom software, AI automation, WhatsApp automation and digital marketing services."
-      }
-    </script>
-
+  
     <!-- MAIN CSS -->
     <link rel="stylesheet" href="style.css" />
 
@@ -79,6 +69,100 @@
         }
       }
     </script>
+
+
+<!-- ORGANIZATION SCHEMA -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+ "@type": "Organization",
+"@id": "https://aitagsinnovation.netlify.app/#organization",
+  "name": "AI TAGS INNOVATION",
+  "url": "https://aitagsinnovation.netlify.app/",
+  "description": "AI TAGS INNOVATION provides website development, custom software development, AI automation, WhatsApp automation, digital marketing, Google Ads, Meta Ads and UI/UX design services.",
+  "email": "aitagsinnovation@gmail.com",
+  "telephone": "+91 76038 98500",
+  "areaServed": [
+    {"@type": "City", "name": "Dharmapuri"},
+    {"@type": "City", "name": "Salem"},
+    {"@type": "City", "name": "Hosur"}
+  ]
+}
+</script>
+
+<!-- WEBSITE SCHEMA -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+ "@type": "WebSite",
+"@id": "https://aitagsinnovation.netlify.app/#website",
+  "name": "AI TAGS INNOVATION",
+  "alternateName": "AI TAGS",
+  "url": "https://aitagsinnovation.netlify.app/"
+}
+</script>
+
+
+<!-- FAQ SCHEMA -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What services does AI TAGS INNOVATION provide?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AI TAGS INNOVATION provides website development, custom software solutions, AI and WhatsApp automation, digital marketing, Google Ads, Meta Ads and UI/UX design services."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you develop custom business websites?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We develop modern, responsive business websites, e-commerce websites and custom web applications based on business requirements."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you provide AI and WhatsApp automation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We provide AI-powered chatbot solutions and WhatsApp automation to help businesses manage customer enquiries and improve communication."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you offer digital marketing services?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Our digital marketing services include Google Ads, Meta Ads, SEO and lead generation campaigns to help businesses improve their online visibility."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which locations does AI TAGS INNOVATION serve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We serve businesses in Dharmapuri, Salem, Hosur and other locations through our digital services."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I contact AI TAGS INNOVATION?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can contact our team through WhatsApp at +91 76038 98500 or email us at aitagsinnovation@gmail.com."
+      }
+    }
+  ]
+}
+</script>
+
+
+
   </head>
 
   <body class="home-page">
@@ -107,6 +191,7 @@
         <a href="#services" class="nav-link" data-section="services"
           >Services</a
         >
+        <a href="#faq" class="nav-link">FAQ</a>
         <a href="portfolio.html" class="nav-link">Portfolio</a>
         <a href="#contact" class="nav-link" data-section="contact">Contact</a>
       </nav>
@@ -140,7 +225,7 @@
         </button>
       </div>
     </header>
-
+<main id="main-content">
     <!-- HERO SECTION -->
     <section class="hero" id="home">
       <div class="hero-universe">
@@ -163,11 +248,11 @@
     </p>
 
     <div class="hero-title-content">
-       <h1>
-              INNOVATION  <br />
-              <span>IN EVERY </span>
-              <span>DIMENSION</span>
-            </h1>
+      <h1>
+  DIGITAL INNOVATION <br />
+  <span>FOR EVERY </span>
+  <span>BUSINESS</span>
+</h1>
 
       <a href="#services" class="primary-btn">
         EXPLORE OUR SERVICES ↗
@@ -253,9 +338,13 @@
           </h2>
 
           <p>
-            AI TAGS INNOVATION is a technology-driven company focused on web
-            development, custom software solutions, digital marketing and
-            intelligent automation.
+           
+AI TAGS INNOVATION is a digital technology and software solutions
+company providing website development, custom software development,
+AI automation, WhatsApp automation, digital marketing and UI/UX
+design services. We help businesses build their online presence,
+automate business processes and improve digital growth.
+
           </p>
 
           <p>
@@ -304,6 +393,47 @@
       </div>
     </section>
 
+<!-- HOMEPAGE FAQ SECTION -->
+<section id="faq" class="faq-section">
+  <div class="faq-heading">
+    <span class="section-tag">✦ FREQUENTLY ASKED QUESTIONS</span>
+    <h2>Everything You Need <span>To Know.</span></h2>
+    <p>Learn more about AI TAGS INNOVATION and our digital services.</p>
+  </div>
+
+  <div class="faq-container">
+    <details class="faq-item">
+      <summary>What services does AI TAGS INNOVATION provide?</summary>
+      <p>AI TAGS INNOVATION provides website development, custom software solutions, AI and WhatsApp automation, digital marketing, Google Ads, Meta Ads and UI/UX design services.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Do you develop custom business websites?</summary>
+      <p>Yes. We develop modern, responsive business websites, e-commerce websites and custom web applications based on business requirements.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Do you provide AI and WhatsApp automation?</summary>
+      <p>Yes. We provide AI-powered chatbot solutions and WhatsApp automation to help businesses manage customer enquiries and improve communication.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Do you offer digital marketing services?</summary>
+      <p>Yes. Our digital marketing services include Google Ads, Meta Ads, SEO and lead generation campaigns to help businesses improve their online visibility.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Which locations does AI TAGS INNOVATION serve?</summary>
+      <p>We serve businesses in Dharmapuri, Salem, Hosur and other locations through our digital services.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>How can I contact AI TAGS INNOVATION?</summary>
+      <p>You can contact our team through WhatsApp at +91 76038 98500 or email us at aitagsinnovation@gmail.com.</p>
+    </details>
+  </div>
+</section>
+
     <!-- CONTACT SECTION -->
     <section id="contact" class="contact-section">
       <div class="contact-heading">
@@ -325,16 +455,21 @@
             Starts Here.
           </h3>
 
-          <p>
-            Connect with AI TAGS INNOVATION for web development, software
-            solutions, digital advertising and AI automation.
-          </p>
+        
+<p>
+  AI TAGS INNOVATION provides website development, custom software
+  solutions, AI and WhatsApp automation, digital marketing and UI/UX
+  design services for businesses.
+</p>
+
 
           <div class="contact-detail">
             <span class="contact-detail-icon">⌖</span>
             <div>
-              <h4>Our Locations</h4>
-              <p>Dharmapuri · Salem · Hosur</p>
+            
+<h4>Service Areas</h4>
+<p>Dharmapuri · Salem · Hosur</p>
+
             </div>
           </div>
 
@@ -342,7 +477,7 @@
             <span class="contact-detail-icon">✦</span>
             <div>
               <h4>Our Expertise</h4>
-              <p>Web Development · Software · AI · Digital Marketing</p>
+            <p>Web Development · Digital Marketing · AI Automation · UI/UX Design</p>
             </div>
           </div>
 
@@ -393,7 +528,7 @@
         </div>
       </div>
     </section>
-
+</main>
     <!-- PREMIUM FOOTER -->
     <footer class="main-footer">
       <div class="footer-top-line"></div>
@@ -423,6 +558,7 @@
           <a href="index.html">Home</a>
           <a href="#about">About Us</a>
           <a href="portfolio.html">Our Portfolio</a>
+          <a href="#faq">FAQ</a>
           <a href="#contact">Contact</a>
         </div>
 
@@ -430,14 +566,13 @@
           <h3>Our Services</h3>
 
           <a href="web-development.html">Web Development</a>
-          <a href="digital-marketing.html">Google & Meta Ads</a>
+          <a href="digital-marketing.html">Digital Marketing</a>
           <a href="ai-automation.html">AI & Automation</a>
           <a href="ui-ux-design.html">UI/UX Design</a>
         </div>
 
         <div class="footer-location">
-          <h3>Find Us</h3>
-
+        <h3>Areas We Serve</h3>
           <p>⌖ Dharmapuri</p>
           <p>⌖ Salem</p>
           <p>⌖ Hosur</p>

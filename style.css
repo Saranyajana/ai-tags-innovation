@@ -6256,16 +6256,17 @@ body:not(.home-page) .hero .btn {
   font-size: 16px;
   line-height: 1.7;
 }
-@media (max-width: 768px) {
+@media (min-width: 601px) and (max-width: 768px) {
   .scroll-experience {
-    height: 250vh;
-    min-height: 0;
+    height: 115vh !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
 
   .scroll-3d-visual {
-    height: 100svh;
-    min-height: 600px;
-    overflow: hidden;
+    height: 100vh !important;
+    min-height: 0 !important;
   }
 
   #experienceCanvas {
@@ -6669,7 +6670,8 @@ header nav a:hover {
   position: fixed;
   inset: 0;
   width: 100%;
-  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
   background: #020817;
   display: flex;
   align-items: center;
@@ -6681,6 +6683,7 @@ header nav a:hover {
   transition:
     opacity 1.5s ease,
     visibility 1.5s ease;
+  isolation: isolate;
 }
 
 #logoIntro.hide {
@@ -10497,4 +10500,180 @@ body::before {
 
 .home-page .header .navbar {
   z-index: 1001 !important;
+}
+
+/* FINAL MOBILE HEADER FIX */
+@media (max-width: 900px) {
+  .header {
+    display: flex !important;
+    position: fixed !important;
+    left: 4% !important;
+    width: 92% !important;
+    box-sizing: border-box !important;
+    padding: 10px 12px !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px !important;
+    z-index: 99999 !important;
+  }
+
+  .header .logo {
+    font-size: 17px !important;
+    white-space: nowrap;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .header .nav-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-shrink: 0 !important;
+    margin-left: auto !important;
+  }
+
+  .header .nav-actions .whatsapp-nav {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .header .nav-actions .nav-toggle {
+    display: flex !important;
+    width: 38px !important;
+    height: 38px !important;
+    flex-shrink: 0 !important;
+    position: relative !important;
+    z-index: 100000 !important;
+  }
+}
+
+/* ===== 1024px HERO EARTH LAYOUT FIX ===== */
+@media (min-width: 769px) and (max-width: 1100px) {
+  .hero-main {
+    padding-left: 6% !important;
+    padding-right: 4% !important;
+  }
+
+  .hero-content {
+    width: 45% !important;
+    max-width: 460px !important;
+  }
+
+  #heroBuildingCanvas {
+    width: 100% !important;
+    height: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+  }
+}
+
+/* HOMEPAGE FAQ SECTION */
+.faq-section {
+  position: relative;
+  padding: 100px 8%;
+  background: #07111d;
+  overflow: hidden;
+}
+
+.faq-heading {
+  max-width: 750px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.faq-heading h2 {
+  margin: 18px 0;
+  color: #ffffff;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 700;
+}
+
+.faq-heading h2 span {
+  color: #00eaff;
+}
+
+.faq-heading p {
+  color: #aab8c8;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.faq-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  margin-bottom: 15px;
+  padding: 0 24px;
+  background: rgba(16, 31, 50, 0.75);
+  border: 1px solid rgba(0, 234, 255, 0.18);
+  border-radius: 12px;
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.faq-item:hover,
+.faq-item[open] {
+  border-color: #00eaff;
+  background: rgba(16, 40, 60, 0.95);
+}
+
+.faq-item summary {
+  position: relative;
+  padding: 22px 35px 22px 0;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #00eaff;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  margin: 0;
+  padding: 0 0 22px;
+  color: #b7c5d5;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+  .faq-section {
+    padding: 70px 6%;
+  }
+
+  .faq-item {
+    padding: 0 17px;
+  }
+
+  .faq-item summary {
+    font-size: 15px;
+  }
+
+  .faq-item p {
+    font-size: 14px;
+  }
 }

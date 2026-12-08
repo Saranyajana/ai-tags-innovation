@@ -8,9 +8,8 @@
 
     <meta
       name="description"
-      content="AI TAGS INNOVATION provides AI automation, WhatsApp chatbots, business workflow automation and intelligent solutions to help businesses across Tamil Nadu save time and grow."
+      content="AI TAGS INNOVATION provides AI chatbot development, WhatsApp automation and business workflow automation in Tamil Nadu to help businesses manage customer enquiries, save time and improve productivity."
     />
-
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="AI TAGS INNOVATION" />
     <meta name="theme-color" content="#030914" />
@@ -28,7 +27,7 @@
     />
     <meta
       property="og:description"
-      content="Discover AI chatbots, WhatsApp automation and intelligent business workflow solutions."
+      content="Automate customer communication and business workflows with AI chatbots and WhatsApp automation from AI TAGS INNOVATION."
     />
     <meta
       property="og:url"
@@ -40,9 +39,8 @@
     <meta name="twitter:title" content="AI & Automation | AI TAGS INNOVATION" />
     <meta
       name="twitter:description"
-      content="AI chatbots, WhatsApp automation and intelligent business solutions."
+      content="AI chatbot development, WhatsApp automation and intelligent business workflow solutions in Tamil Nadu."
     />
-
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
@@ -1520,11 +1518,12 @@
       {
         "@context": "https://schema.org",
         "@type": "Service",
-        "name": "AI Automation Services",
+        "name": "AI and WhatsApp Automation Services",
         "serviceType": "AI Automation and WhatsApp Automation",
-        "description": "AI chatbots, WhatsApp automation, intelligent business solutions and workflow automation for businesses.",
+        "description": "AI TAGS INNOVATION provides AI chatbot development, WhatsApp automation and business workflow automation to help businesses manage customer communication and improve productivity.",
         "provider": {
           "@type": "Organization",
+          "@id": "https://aitagsinnovation.netlify.app/#organization",
           "name": "AI TAGS INNOVATION",
           "url": "https://aitagsinnovation.netlify.app/"
         },
@@ -1553,7 +1552,7 @@
         ☰
       </button>
 
-      <nav class="nav-links" id="navLinks">
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="#about">About</a>
         <a href="#services">Services</a>
@@ -1808,7 +1807,7 @@
             <a
               href="#contact"
               class="service-enquire"
-              data-service="AI Business Solutions"
+              data-service="Business Process Automation"
             >
               Enquire Now →
             </a>
@@ -1825,7 +1824,7 @@
             <a
               href="#contact"
               class="service-enquire"
-              data-service="System Integration"
+              data-service="AI Business Solutions"
             >
               Enquire Now →
             </a>
@@ -2335,8 +2334,15 @@
       document.querySelectorAll(".service-enquire").forEach((link) => {
         link.addEventListener("click", () => {
           const selectedService = link.dataset.service;
+          const serviceSelect = document.getElementById("aiServiceType");
 
-          document.getElementById("aiServiceType").value = selectedService;
+          if (
+            [...serviceSelect.options].some(
+              (option) => option.value === selectedService,
+            )
+          ) {
+            serviceSelect.value = selectedService;
+          }
         });
       });
       // ENQUIRY FORM
@@ -2371,6 +2377,7 @@
           !enquiryData.projectDetails
         ) {
           aiEnquiryMessage.className = "form-message error";
+          aiEnquiryMessage.style.display = "block";
           aiEnquiryMessage.textContent = "Please fill in all required fields.";
           return;
         }
@@ -2402,6 +2409,8 @@
             "Thank you! Your enquiry has been submitted successfully. Our team will contact you soon.";
 
           aiEnquiryForm.reset();
+          document.getElementById("aiServiceType").value =
+            "AI and WhatsApp Automation";
         } catch (error) {
           console.error("Enquiry Error:", error);
 

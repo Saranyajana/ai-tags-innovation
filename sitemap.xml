@@ -8,18 +8,6 @@
   </url>
 
   <url>
-    <loc>https://aitagsinnovation.netlify.app/civil.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://aitagsinnovation.netlify.app/software.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
     <loc>https://aitagsinnovation.netlify.app/portfolio.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

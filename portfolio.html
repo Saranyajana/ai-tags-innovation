@@ -28,7 +28,7 @@
     <meta property="og:title" content="Our Portfolio | AI TAGS INNOVATION" />
     <meta
       property="og:description"
-      content="Explore our web development, AI automation, digital marketing and UI/UX design projects."
+      content="Explore AI TAGS INNOVATION's portfolio featuring website development, AI automation, digital marketing and UI/UX design work for businesses."
     />
     <meta
       property="og:url"
@@ -40,10 +40,11 @@
     <meta name="twitter:title" content="Our Portfolio | AI TAGS INNOVATION" />
     <meta
       name="twitter:description"
-      content="Discover our web development, AI automation and digital marketing projects."
+      content="Explore our digital portfolio of websites, AI automation solutions, digital marketing and UI/UX design projects."
     />
 
     <link rel="stylesheet" href="style.css" />
+
     <style>
       /* ===== PREMIUM GLASSMORPHISM PORTFOLIO ===== */
 
@@ -234,7 +235,11 @@
         cursor: pointer;
         transition: 0.3s;
       }
-
+      .portfolio-filters button:focus-visible {
+        outline: 3px solid #ffffff;
+        outline-offset: 4px;
+        box-shadow: 0 0 20px #00d9ff80;
+      }
       .portfolio-filters button:hover,
       .portfolio-filters button.active {
         background: rgba(0, 217, 255, 0.22);
@@ -789,11 +794,17 @@
       {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
+        "@id": "https://aitagsinnovation.netlify.app/portfolio.html#webpage",
         "name": "AI TAGS INNOVATION Portfolio",
         "description": "Explore website development, AI automation, digital marketing and UI/UX design projects by AI TAGS INNOVATION.",
         "url": "https://aitagsinnovation.netlify.app/portfolio.html",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://aitagsinnovation.netlify.app/#website"
+        },
         "publisher": {
           "@type": "Organization",
+          "@id": "https://aitagsinnovation.netlify.app/#organization",
           "name": "AI TAGS INNOVATION",
           "url": "https://aitagsinnovation.netlify.app/"
         }
@@ -808,7 +819,7 @@
         AI TAGS <span>INNOVATION</span>
       </a>
 
-      <nav class="portfolio-nav">
+      <nav class="portfolio-nav" aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="web-development.html">Web Development</a>
         <a href="digital-marketing.html">Digital Marketing</a>
@@ -863,11 +874,19 @@
 
       <!-- FILTER BUTTONS -->
       <div class="portfolio-filters">
-        <button class="active" data-filter="all">All Projects</button>
-        <button data-filter="web">Web Development</button>
-        <button data-filter="marketing">Digital Marketing</button>
-        <button data-filter="ai">AI & Automation</button>
-        <button data-filter="uiux">UI/UX Design</button>
+        <button class="active" data-filter="all" aria-pressed="true">
+          All Projects
+        </button>
+
+        <button data-filter="web" aria-pressed="false">Web Development</button>
+
+        <button data-filter="marketing" aria-pressed="false">
+          Digital Marketing
+        </button>
+
+        <button data-filter="ai" aria-pressed="false">AI & Automation</button>
+
+        <button data-filter="uiux" aria-pressed="false">UI/UX Design</button>
       </div>
       <div class="project-grid">
         <!-- WEB DEVELOPMENT -->
@@ -939,6 +958,7 @@
           <div class="project-image">
             <img
               src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=1000"
+              alt="UI UX design and creative user interface"
               loading="lazy"
             />
           </div>
@@ -993,6 +1013,30 @@
         <p>Designed with Innovation & Creativity.</p>
       </div>
     </footer>
+    <div
+      id="projectPreviewModal"
+      class="project-preview-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="previewTitle"
+      aria-describedby="previewDescription"
+    >
+      <div class="project-preview-content" tabindex="-1">
+        <button
+          type="button"
+          class="preview-close"
+          aria-label="Close project preview"
+        >
+          &times;
+        </button>
+
+        <div id="previewMedia"></div>
+
+        <h2 id="previewTitle"></h2>
+        <p id="previewCategory"></p>
+        <p id="previewDescription"></p>
+      </div>
+    </div>
 
     <script>
       const filterButtons = document.querySelectorAll(
@@ -1035,7 +1079,8 @@
       async function loadPortfolioProjects() {
         if (!projectContainer) return;
 
-        projectContainer.innerHTML = "<p>Loading projects...</p>";
+        projectContainer.innerHTML =
+          '<p role="status" aria-live="polite">Loading projects...</p>';
 
         try {
           const response = await fetch(
@@ -1048,15 +1093,20 @@
 
           const projects = await response.json();
 
+          if (!Array.isArray(projects)) {
+            throw new Error("Invalid portfolio API response");
+          }
+
           const activeProjects = projects.filter(
-            (project) => getPortfolioCategory(project.category) !== "exclude",
+            (project) =>
+              project && getPortfolioCategory(project.category) !== "exclude",
           );
 
           projectContainer.innerHTML = "";
 
           if (!activeProjects.length) {
             projectContainer.innerHTML =
-              "<p>No projects published yet for our current services.</p>";
+              '<p role="status" aria-live="polite">No projects published yet for our current services.</p>';
             return;
           }
 
@@ -1065,25 +1115,43 @@
 
             const card = document.createElement("div");
             card.className = "project-card";
+            card.setAttribute("tabindex", "0");
+            card.setAttribute("role", "group");
+            card.setAttribute(
+              "aria-label",
+              `View project: ${project.title || "Untitled Project"}`,
+            );
             card.dataset.category = category;
 
             const imageContainer = document.createElement("div");
             imageContainer.className = "project-image";
-
             if ((project.mediaType || "IMAGE").toUpperCase() === "VIDEO") {
               const video = document.createElement("video");
-              video.src = project.imageUrl;
+              video.src = project.imageUrl || "";
               video.controls = true;
               video.muted = true;
               video.loop = true;
               video.playsInline = true;
+
+              video.addEventListener("click", (event) => {
+                event.stopPropagation();
+              });
+
               imageContainer.appendChild(video);
-            } else {
+            } else if (project.imageUrl) {
               const image = document.createElement("img");
-              image.src = project.imageUrl || "";
-              image.alt = project.title || "Portfolio Project";
+              image.src = project.imageUrl;
+              image.alt = project.title
+                ? `${project.title} - AI TAGS INNOVATION portfolio`
+                : "AI TAGS INNOVATION portfolio project";
               image.loading = "lazy";
+              image.onerror = () => {
+                image.remove();
+                imageContainer.textContent = "Project image unavailable";
+              };
               imageContainer.appendChild(image);
+            } else {
+              imageContainer.textContent = "Project media unavailable";
             }
 
             const info = document.createElement("div");
@@ -1118,8 +1186,18 @@
 
             card.append(imageContainer, info);
 
-            card.addEventListener("click", () => {
+            card.addEventListener("click", (event) => {
+              if (event.target.closest("button, video")) return;
               openProjectPreview(project);
+            });
+
+            card.addEventListener("keydown", (event) => {
+              if (event.target !== card) return;
+
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openProjectPreview(project);
+              }
             });
 
             projectContainer.appendChild(card);
@@ -1130,10 +1208,10 @@
           console.error("Portfolio loading error:", error);
 
           projectContainer.innerHTML =
-            "<p>Unable to load projects. Please try again later.</p>";
+            '<p role="alert">Unable to load projects. Please try again later.</p>';
         }
       }
-
+      let previousFocusElement = null;
       function openProjectPreview(project) {
         const modal = document.getElementById("projectPreviewModal");
 
@@ -1156,6 +1234,7 @@
           video.src = project.imageUrl;
           video.controls = true;
           video.autoplay = true;
+          video.muted = true;
           video.playsInline = true;
           mediaContainer.appendChild(video);
         } else {
@@ -1164,8 +1243,9 @@
           image.alt = project.title || "Project preview";
           mediaContainer.appendChild(image);
         }
-
+        previousFocusElement = document.activeElement;
         modal.classList.add("active");
+        modal.querySelector(".preview-close").focus();
       }
 
       function applyPortfolioFilter(selectedFilter) {
@@ -1180,42 +1260,85 @@
                 : "none";
           });
       }
-
       filterButtons.forEach((button) => {
         button.addEventListener("click", () => {
           const selectedFilter = button.dataset.filter;
 
-          filterButtons.forEach((btn) => btn.classList.remove("active"));
+          filterButtons.forEach((btn) => {
+            btn.classList.remove("active");
+            btn.setAttribute("aria-pressed", "false");
+          });
 
           button.classList.add("active");
+          button.setAttribute("aria-pressed", "true");
 
           applyPortfolioFilter(selectedFilter);
         });
       });
 
       loadPortfolioProjects();
+
+      const previewModal = document.getElementById("projectPreviewModal");
+
+      function closeProjectPreview() {
+        if (!previewModal) return;
+
+        previewModal.classList.remove("active");
+        previousFocusElement?.focus();
+      }
+
+      // Close button
+      const closeButton = previewModal?.querySelector(".preview-close");
+
+      closeButton?.addEventListener("click", closeProjectPreview);
+
+      // Outside click
+      previewModal?.addEventListener("click", (event) => {
+        if (event.target === previewModal) {
+          closeProjectPreview();
+        }
+      });
+
+      // Keyboard accessibility
+      document.addEventListener("keydown", (event) => {
+        if (!previewModal?.classList.contains("active")) return;
+
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closeProjectPreview();
+          return;
+        }
+
+        if (event.key === "Tab") {
+          const focusableElements = previewModal.querySelectorAll(
+            'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), video[controls], [tabindex]:not([tabindex="-1"])',
+          );
+
+          const elements = Array.from(focusableElements).filter(
+            (element) => element.getClientRects().length > 0,
+          );
+
+          if (elements.length === 0) {
+            event.preventDefault();
+            previewModal.querySelector(".project-preview-content").focus();
+            return;
+          }
+
+          const firstElement = elements[0];
+          const lastElement = elements[elements.length - 1];
+
+          if (event.shiftKey && document.activeElement === firstElement) {
+            event.preventDefault();
+            lastElement.focus();
+          } else if (
+            !event.shiftKey &&
+            document.activeElement === lastElement
+          ) {
+            event.preventDefault();
+            firstElement.focus();
+          }
+        }
+      });
     </script>
-
-    <div id="projectPreviewModal" class="project-preview-modal">
-      <div class="project-preview-content">
-        <button
-          type="button"
-          class="preview-close"
-          onclick="
-            document
-              .getElementById('projectPreviewModal')
-              .classList.remove('active')
-          "
-        >
-          &times;
-        </button>
-
-        <div id="previewMedia"></div>
-
-        <h2 id="previewTitle"></h2>
-        <p id="previewCategory"></p>
-        <p id="previewDescription"></p>
-      </div>
-    </div>
   </body>
 </html>

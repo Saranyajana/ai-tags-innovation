@@ -514,16 +514,22 @@
 
     <button id="backToTop" aria-label="Back to top">↑</button>
     <section class="project-details">
-      <a href="portfolio.html" class="back-link">← Back to Portfolio</a>
+      <a
+        href="portfolio.html"
+        class="back-link"
+        aria-label="Go back to AI TAGS INNOVATION portfolio"
+      >
+        ← Back to Portfolio
+      </a>
 
       <div class="project-details-content">
         <small>AI TAGS INNOVATION · PORTFOLIO</small>
         <h1 id="projectTitle">Project Details</h1>
-        <p id="projectDescription">Explore our project and services.</p>
+        <p id="projectDescription" aria-live="polite">
+          Explore our project and services.
+        </p>
         <div id="projectCategory"></div>
-        <div class="project-preview" id="projectMediaContainer">
-          <img id="projectImage" src="" alt="Project preview" />
-        </div>
+        <div class="project-preview" id="projectMediaContainer"></div>
         <section class="project-overview">
           <small>PROJECT OVERVIEW</small>
           <h2>About This Project</h2>
@@ -547,6 +553,7 @@
             id="projectWhatsAppBtn"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Discuss your project with AI TAGS INNOVATION on WhatsApp"
           >
             DISCUSS YOUR PROJECT ↗
           </a>
@@ -581,7 +588,10 @@
           "This project is unavailable. Please return to the portfolio.";
         overviewElement.textContent = "";
         categoryElement.textContent = "";
-
+        document
+          .querySelector('meta[name="robots"]')
+          ?.setAttribute("content", "noindex, nofollow");
+        document.title = "Project Not Found | AI TAGS INNOVATION";
         if (mediaContainer) {
           mediaContainer.replaceChildren();
         }
@@ -656,7 +666,6 @@
           );
 
           // DYNAMIC CANONICAL URL
-
           const canonicalUrl =
             window.location.origin +
             window.location.pathname +
@@ -715,6 +724,7 @@
           if ((project.mediaType || "IMAGE").toUpperCase() === "VIDEO") {
             const video = document.createElement("video");
             video.src = project.imageUrl;
+            video.preload = "metadata";
             video.controls = true;
             video.muted = true;
             video.playsInline = true;
@@ -725,6 +735,7 @@
             img.src = project.imageUrl;
             img.alt = projectTitle;
             img.loading = "lazy";
+            img.decoding = "async";
             mediaContainer.appendChild(img);
           }
 
@@ -775,6 +786,11 @@
               if ((item.mediaType || "IMAGE").toUpperCase() === "VIDEO") {
                 const video = document.createElement("video");
                 video.src = item.imageUrl;
+                video.preload = "metadata";
+                video.setAttribute(
+                  "aria-label",
+                  item.title || "Related project video",
+                );
                 video.muted = true;
                 video.loop = true;
                 video.playsInline = true;
@@ -784,6 +800,7 @@
                 image.src = item.imageUrl;
                 image.alt = item.title || "Related project";
                 image.loading = "lazy";
+                image.decoding = "async";
                 card.appendChild(image);
               }
 
@@ -800,6 +817,13 @@
               card.appendChild(content);
               relatedContainer.appendChild(card);
             });
+          if (!relatedContainer.children.length) {
+            const emptyMessage = document.createElement("p");
+            emptyMessage.className = "related-empty";
+            emptyMessage.textContent = "No related projects available yet.";
+            emptyMessage.setAttribute("role", "status");
+            relatedContainer.appendChild(emptyMessage);
+          }
         } catch (error) {
           console.error("Related projects error:", error);
         }

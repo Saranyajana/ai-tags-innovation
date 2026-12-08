@@ -8,9 +8,8 @@
 
     <meta
       name="description"
-      content="Grow your business with AI TAGS INNOVATION, a digital marketing company in Tamil Nadu offering Google Ads, Meta Ads, SEO and online advertising services."
+      content="AI TAGS INNOVATION helps businesses grow with digital marketing services in Tamil Nadu, including Google Ads, Meta Ads, SEO and lead generation campaigns to improve online visibility."
     />
-
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="AI TAGS INNOVATION" />
     <meta name="theme-color" content="#030914" />
@@ -28,7 +27,7 @@
     />
     <meta
       property="og:description"
-      content="Google Ads, Meta Ads, SEO and digital marketing solutions to grow your business."
+      content="Reach more customers with Google Ads, Meta Ads, SEO and lead generation campaigns from AI TAGS INNOVATION."
     />
     <meta
       property="og:url"
@@ -43,7 +42,7 @@
     />
     <meta
       name="twitter:description"
-      content="Grow your business with Google Ads, Meta Ads and SEO."
+      content="Digital marketing services in Tamil Nadu — Google Ads, Meta Ads, SEO and lead generation for business growth."
     />
 
     <link rel="stylesheet" href="style.css" />
@@ -1233,9 +1232,10 @@
         "@type": "Service",
         "name": "Digital Marketing Services",
         "serviceType": "Digital Marketing",
-        "description": "Digital marketing services including Google Ads, Meta Ads, SEO and online advertising solutions for businesses.",
+        "description": "AI TAGS INNOVATION provides Google Ads, Meta Ads, SEO and lead generation campaigns to help businesses improve online visibility and reach potential customers.",
         "provider": {
           "@type": "Organization",
+          "@id": "https://aitagsinnovation.netlify.app/#organization",
           "name": "AI TAGS INNOVATION",
           "url": "https://aitagsinnovation.netlify.app/"
         },
@@ -1257,7 +1257,8 @@
         AI TAGS <span>INNOVATION</span>
       </a>
 
-      <nav class="dm-nav-links">
+      <nav class="dm-nav-links" aria-label="Main navigation">
+        0
         <a href="index.html">HOME</a>
         <a href="#services">SERVICES</a>
         <a href="#technology">TECHNOLOGY</a>
@@ -1660,7 +1661,7 @@
     <!-- CONTACT -->
     <section class="dm-contact-section" id="contact">
       <div class="dm-contact-heading">
-        <span class="dm-section-tag">05 / START A PROJECT</span>
+        <span class="dm-section-tag">06 / START A PROJECT</span>
 
         <h2>
           LET'S GROW<br />
@@ -1677,7 +1678,11 @@
         <div class="dm-contact-options">
           <a href="mailto:aitagsinnovation@gmail.com">✉ Email Us</a>
 
-          <a href="https://wa.me/917603898500" target="_blank" rel="noopener">
+          <a
+            href="https://wa.me/917603898500"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             WhatsApp Us ↗
           </a>
         </div>
@@ -1881,7 +1886,8 @@
         }
       });
 
-      backToTop.addEventListener("click", function () {
+      backToTop.addEventListener("click", function (event) {
+        event.preventDefault();
         window.scrollTo({
           top: 0,
           behavior: "smooth",
