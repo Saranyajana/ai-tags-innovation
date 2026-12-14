@@ -11562,17 +11562,15 @@ body.home-page::before {
   text-shadow: 0 10px 35px rgba(22, 135, 184, 0.13);
   opacity: 0;
   transform: translateY(18px) rotateX(-18deg);
-  filter: blur(8px);
+  will-change: opacity, transform;
   transition:
     opacity 0.35s ease,
-    transform 0.55s cubic-bezier(0.2, 0.75, 0.25, 1),
-    filter 0.45s ease;
+    transform 0.55s cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
 .home-page #logoIntro .intro-changing-word.is-visible {
   opacity: 1;
   transform: translateY(0) rotateX(0);
-  filter: blur(0);
 }
 
 .home-page #logoIntro .intro-word-line {
@@ -13979,7 +13977,8 @@ body.home-page .hero .ghost-btn:hover {
 }
 
 /* ---------- Tablet portrait + Mobile : stacked layout ---------- */
-@media (max-width: 768px) {
+@media (max-width: 768px),
+  (min-width: 769px) and (max-width: 1100px) and (orientation: portrait) {
   body.home-page .hero,
   body.home-page .hero .hero-universe {
     min-height: max(100svh, 660px) !important;
@@ -14121,5 +14120,94 @@ body.home-page .hero .ghost-btn:hover {
   .hero-scroll-mouse::after,
   body.home-page .hero .hero-content .tagline::before {
     animation: none !important;
+  }
+}
+
+/* ==========================================================
+   AI TAGS — HERO MOBILE FIX (centering, button width, fade overlay)
+   Old rules set "right: 5% !important" on .hero-title-content, which
+   pushed the stacked mobile text to the left. Reset it here.
+========================================================== */
+body.home-page .hero .hero-main {
+  z-index: 3;
+}
+
+body.home-page .hero::after {
+  z-index: 1;
+}
+
+@media (max-width: 768px),
+  (min-width: 769px) and (max-width: 1100px) and (orientation: portrait) {
+  body.home-page .hero .hero-main {
+    padding-bottom: 112px !important;
+  }
+
+  body.home-page .hero .hero-content,
+  body.home-page .hero .hero-title-content {
+    left: 0 !important;
+    right: 0 !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+  }
+
+  body.home-page .hero .hero-content {
+    width: 100% !important;
+    max-width: 560px !important;
+  }
+
+  body.home-page .hero .hero-title-content {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  body.home-page .hero .hero-actions {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    margin-top: 6px;
+  }
+
+  body.home-page .hero .hero-actions a.primary-btn,
+  body.home-page .hero .hero-actions a.ghost-btn {
+    margin: 0 !important;
+  }
+}
+
+@media (max-width: 600px) {
+  body.home-page .hero .hero-scroll {
+    display: none;
+  }
+
+  body.home-page .hero .hero-main {
+    padding-bottom: 72px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  body.home-page .hero .hero-actions {
+    padding: 0 6px;
+  }
+
+  body.home-page .hero .hero-actions a.primary-btn {
+    width: 100% !important;
+    max-width: 320px !important;
+  }
+}
+
+/* Floating cards cover the Earth on laptop screens - show them only on very wide screens */
+@media (max-width: 1500px) {
+  body.home-page .hero .hero-float {
+    display: none !important;
+  }
+}
+
+/* Very tall screens (e.g. 320x1440 in DevTools): don't stretch the hero endlessly */
+@media (max-width: 768px),
+  (min-width: 769px) and (max-width: 1100px) and (orientation: portrait) {
+  body.home-page .hero,
+  body.home-page .hero .hero-universe,
+  body.home-page .hero .hero-main {
+    min-height: clamp(660px, 100svh, 1000px) !important;
   }
 }

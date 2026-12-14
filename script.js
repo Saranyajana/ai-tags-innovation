@@ -2279,18 +2279,38 @@ document
   earthGroup.visible = false;
 
   // RESPONSIVE POSITION
+  // Tablets held upright (e.g. 820x1180, 1024x1408) use the same stacked
+  // layout as phones: Earth on top, text below. Otherwise the Earth is
+  // pushed off the right edge of the narrow screen.
+  function isStackedTablet() {
+    return (
+      window.innerWidth > 768 &&
+      window.innerWidth <= 1100 &&
+      window.innerHeight > window.innerWidth
+    );
+  }
+
+  // Remembers where the layout wants the Earth (set by adjustEarthForMobile)
+  let earthBaseX = 4.5;
+
   function adjustEarthForMobile() {
     const width = window.innerWidth;
 
-    if (width <= 480) {
+    if (width <= 400) {
+      earthGroup.position.set(0, 3.5, 0);
+    } else if (width <= 480) {
       earthGroup.position.set(0, 3.4, 0);
     } else if (width <= 768) {
       earthGroup.position.set(0, 3.0, 0);
+    } else if (isStackedTablet()) {
+      earthGroup.position.set(0, 2.8, 0);
     } else if (width <= 1100) {
-      earthGroup.position.set(3.0, -0.6, 0);
+      earthGroup.position.set(3.8, -0.5, 0);
     } else {
       earthGroup.position.set(4.5, -1.2, 0);
     }
+
+    earthBaseX = earthGroup.position.x;
   }
 
   adjustEarthForMobile();
@@ -2455,15 +2475,31 @@ document
     const earthScale = 1.3 - exitProgress * 0.35;
 
     const responsiveScale =
-      window.innerWidth <= 480
-        ? 0.6
-        : window.innerWidth <= 768
-          ? 0.8
-          : window.innerWidth <= 1100
-            ? 0.7
-            : 1;
+      window.innerWidth <= 400
+        ? 0.5
+        : window.innerWidth <= 480
+          ? 0.6
+          : window.innerWidth <= 768
+            ? 0.8
+            : isStackedTablet()
+              ? 0.8
+              : window.innerWidth <= 1100
+                ? 0.95
+                : 1;
 
-    earthGroup.scale.setScalar(responsiveScale * earthScale);
+    // Keep the whole Earth (and its rings) inside the canvas for ANY
+    // screen shape, e.g. 320x1440 phones or square 1440x1440 windows.
+    const halfWidth =
+      Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) *
+      camera.position.z *
+      camera.aspect;
+    const fitX = earthBaseX > 0 ? Math.min(earthBaseX, halfWidth * 0.44) : 0;
+    earthGroup.position.x = fitX;
+    const maxScale = (halfWidth * 0.96 - Math.abs(fitX)) / 4.4;
+
+    earthGroup.scale.setScalar(
+      Math.max(0.2, Math.min(responsiveScale * earthScale, maxScale)),
+    );
 
     // EARTH FADE
     const fadeOpacity = 1 - exitProgress;
@@ -2569,7 +2605,7 @@ document
     const offscreen = document.createElement("canvas");
     offscreen.width = width;
     offscreen.height = height;
-    const octx = offscreen.getContext("2d");
+    const octx = offscreen.getContext("2d", { willReadFrequently: true });
     if (!octx) return [];
 
     octx.fillStyle = "#102a43";
@@ -2584,7 +2620,7 @@ document
     octx.fillText("INNOVATION", width / 2, height / 2 + 45);
 
     const pixels = octx.getImageData(0, 0, width, height).data;
-    const gap = width < 600 ? 6 : 7;
+    const gap = width < 600 ? 8 : 9;
     const targets = [];
 
     for (let y = 0; y < height; y += gap) {
@@ -2595,11 +2631,22 @@ document
       }
     }
 
+    // Hard cap so low-end phones never draw thousands of dots.
+    const maxParticles = width < 600 ? 700 : 1100;
+    if (targets.length > maxParticles) {
+      const step = targets.length / maxParticles;
+      const thinned = [];
+      for (let i = 0; i < maxParticles; i++) {
+        thinned.push(targets[Math.floor(i * step)]);
+      }
+      return thinned;
+    }
+
     return targets;
   }
 
   function resize() {
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.6);
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.25);
     width = window.innerWidth;
     height = window.innerHeight;
     canvas.width = Math.round(width * pixelRatio);
@@ -2621,17 +2668,28 @@ document
 
   function animateParticles() {
     ctx.clearRect(0, 0, width, height);
+
+    // One path per layer instead of one per dot, and no shadowBlur
+    // (shadowBlur on every dot was the main cause of the lag).
+    ctx.beginPath();
     for (const particle of particles) {
       particle.x += (particle.targetX - particle.x) * particle.speed;
       particle.y += (particle.targetY - particle.y) * particle.speed;
-      ctx.beginPath();
-      ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-      ctx.fillStyle = "#1687b8";
-      ctx.shadowBlur = 9;
-      ctx.shadowColor = "rgba(22, 135, 184, 0.45)";
-      ctx.fill();
+      const r = particle.size * 2.4;
+      ctx.moveTo(particle.x + r, particle.y);
+      ctx.arc(particle.x, particle.y, r, 0, Math.PI * 2);
     }
-    ctx.shadowBlur = 0;
+    ctx.fillStyle = "rgba(22, 135, 184, 0.14)"; // soft glow halo
+    ctx.fill();
+
+    ctx.beginPath();
+    for (const particle of particles) {
+      ctx.moveTo(particle.x + particle.size, particle.y);
+      ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+    }
+    ctx.fillStyle = "#1687b8"; // bright core
+    ctx.fill();
+
     animationFrame = requestAnimationFrame(animateParticles);
   }
 
@@ -2658,6 +2716,8 @@ document
     wordStage.classList.add("is-active");
     changingWord.classList.add("is-visible");
     wordTimer = window.setInterval(showNextWord, 850);
+    // Canvas is invisible after the fade, so stop drawing it.
+    window.setTimeout(() => cancelAnimationFrame(animationFrame), 700);
   }, 1450);
 
   finishTimer = window.setTimeout(() => {
