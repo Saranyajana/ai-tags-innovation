@@ -167,9 +167,20 @@ if (rejectTracking) {
     }
   });
 }
-
 if (consentChoice === "accepted") {
-  trackWebsiteVisit();
+  window.addEventListener(
+    "load",
+    () => {
+      if ("requestIdleCallback" in window) {
+        requestIdleCallback(() => trackWebsiteVisit(), {
+          timeout: 2000,
+        });
+      } else {
+        setTimeout(trackWebsiteVisit, 1500);
+      }
+    },
+    { once: true },
+  );
 }
 
 function getAnonymousVisitorId() {
@@ -1175,15 +1186,6 @@ document
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-  // ===== KTX2 TEXTURE SUPPORT =====
-
-  const ktx2Loader = new KTX2Loader();
-
-  ktx2Loader.setTranscoderPath(
-    "https://www.gstatic.com/basis-universal/versioned/2021-04-15-ba1c3e4/",
-  );
-  ktx2Loader.detectSupport(renderer);
-
   // LIGHTS
 
   scene.add(new THREE.AmbientLight(0xffffff, 1.35));
@@ -1202,430 +1204,27 @@ document
   mainLight.shadow.bias = -0.0005;
   scene.add(mainLight);
 
-  const villaFillLight = new THREE.HemisphereLight(0xdbeafe, 0x3b4d36, 0.55);
-  scene.add(villaFillLight);
-
-  const villaSunLight = new THREE.DirectionalLight(0xffdfb8, 1.15);
-  villaSunLight.position.set(6, 5.5, 5);
-  scene.add(villaSunLight);
-
-  const villaInteriorLight = new THREE.PointLight(0xffb55e, 0, 9);
-  villaInteriorLight.position.set(0.3, -0.1, 0.3);
-  scene.add(villaInteriorLight);
-
-  const warmLight = new THREE.PointLight(0xffa45c, 0, 22);
-  warmLight.position.set(4, 3, 5);
-  scene.add(warmLight);
+  // Laptop lighting
   const softwareGlow = new THREE.PointLight(0x008cff, 0, 18);
   softwareGlow.position.set(-2, 2, 5);
   scene.add(softwareGlow);
+
   const laptopCyanRimLight = new THREE.PointLight(0x00e5ff, 0, 16);
   laptopCyanRimLight.position.set(-3.8, 2.4, 3.6);
   scene.add(laptopCyanRimLight);
+
   const laptopPurpleRimLight = new THREE.PointLight(0x9d4edd, 0, 16);
   laptopPurpleRimLight.position.set(3.8, 2.2, -1.8);
   scene.add(laptopPurpleRimLight);
+
   const laptopScreenLight = new THREE.PointLight(0x38bdf8, 0, 8);
   laptopScreenLight.position.set(0, 0.7, 1.4);
   scene.add(laptopScreenLight);
-  // SCROLL ENERGY LIGHT
-  const energyLight = new THREE.PointLight(0x00c8ff, 0, 25);
-  energyLight.position.set(0, 2, 5);
-  scene.add(energyLight);
+
   // GROUPS
 
-  const houseGroup = new THREE.Group();
   const laptopGroup = new THREE.Group();
-
-  scene.add(houseGroup);
   scene.add(laptopGroup);
-
-  // MATERIALS
-
-  const wallMat = new THREE.MeshStandardMaterial({
-    color: 0xe8e5dc,
-    roughness: 0.85,
-  });
-
-  const roofMat = new THREE.MeshStandardMaterial({
-    color: 0x8e4933,
-    roughness: 0.8,
-  });
-  // ===== BOX HELPER =====
-  function addBox(group, material, x, y, z, w, h, d) {
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
-
-    mesh.position.set(x, y, z);
-    group.add(mesh);
-
-    return mesh;
-  }
-  // ===== CONTEMPORARY INDIAN MODERN VILLA (GLB UPGRADE + GARDEN) =====
-
-  const houseParts = [];
-  const houseGlassMaterials = [];
-  const houseEmissiveMaterials = [];
-  let houseModel = null;
-
-  function createVillaWoodTexture() {
-    const texCanvas = document.createElement("canvas");
-    texCanvas.width = 512;
-    texCanvas.height = 512;
-    const ctx = texCanvas.getContext("2d");
-
-    ctx.fillStyle = "#96582c";
-    ctx.fillRect(0, 0, 512, 512);
-
-    for (let y = 0; y < 512; y += 16) {
-      ctx.fillStyle =
-        y % 32 === 0 ? "rgba(62, 30, 12, 0.22)" : "rgba(218, 152, 92, 0.14)";
-      ctx.fillRect(0, y, 512, 12);
-      ctx.fillStyle = "rgba(42, 18, 6, 0.35)";
-      ctx.fillRect(0, y + 14, 512, 2);
-    }
-
-    const tex = new THREE.CanvasTexture(texCanvas);
-    tex.wrapS = THREE.RepeatWrapping;
-    tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(2, 2);
-    return tex;
-  }
-
-  function createVillaStoneTexture() {
-    const texCanvas = document.createElement("canvas");
-    texCanvas.width = 512;
-    texCanvas.height = 512;
-    const ctx = texCanvas.getContext("2d");
-
-    ctx.fillStyle = "#8a8275";
-    ctx.fillRect(0, 0, 512, 512);
-
-    const tones = ["#7a7367", "#948c7e", "#827a6e", "#9e9688"];
-    const rows = 8;
-    const rowH = 512 / rows;
-    for (let r = 0; r < rows; r++) {
-      const offset = (r % 2) * 64;
-      for (let x = -64; x < 512; x += 128) {
-        ctx.fillStyle = tones[(r * 3 + Math.abs(x)) % tones.length];
-        ctx.fillRect(x + offset + 2, r * rowH + 2, 124, rowH - 4);
-      }
-    }
-
-    const tex = new THREE.CanvasTexture(texCanvas);
-    tex.wrapS = THREE.RepeatWrapping;
-    tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(3, 2);
-    return tex;
-  }
-
-  const villaWoodTexture = createVillaWoodTexture();
-  const villaStoneTexture = createVillaStoneTexture();
-
-  // Landscaped Architectural Plinth, Garden & Warm Exterior Detail
-  const villaGardenGroup = new THREE.Group();
-  houseGroup.add(villaGardenGroup);
-
-  const gardenLawnMat = new THREE.MeshStandardMaterial({
-    color: 0x35693a,
-    roughness: 0.92,
-    metalness: 0.0,
-  });
-  const gardenLawn = new THREE.Mesh(
-    new THREE.BoxGeometry(7.2, 0.14, 5.2),
-    gardenLawnMat,
-  );
-  gardenLawn.position.set(0, -1.53, 0.05);
-  gardenLawn.receiveShadow = true;
-  villaGardenGroup.add(gardenLawn);
-
-  const travertineDeckMat = new THREE.MeshStandardMaterial({
-    color: 0xe9e1d2,
-    roughness: 0.58,
-    metalness: 0.04,
-  });
-  const travertineDeck = new THREE.Mesh(
-    new THREE.BoxGeometry(5.85, 0.08, 4.05),
-    travertineDeckMat,
-  );
-  travertineDeck.position.set(0, -1.44, 0.0);
-  travertineDeck.receiveShadow = true;
-  villaGardenGroup.add(travertineDeck);
-
-  // Stone entrance steps & walkway leading to the main door
-  const walkwayStoneMat = new THREE.MeshStandardMaterial({
-    map: villaStoneTexture,
-    color: 0xbcb3a4,
-    roughness: 0.78,
-    metalness: 0.04,
-  });
-  for (let s = 0; s < 4; s++) {
-    const paver = new THREE.Mesh(
-      new THREE.BoxGeometry(0.95, 0.04, 0.34),
-      walkwayStoneMat,
-    );
-    paver.position.set(0.9, -1.44, 1.55 + s * 0.42);
-    paver.receiveShadow = true;
-    villaGardenGroup.add(paver);
-  }
-
-  // Landscaped border planters, green shrubs & warm garden bollard lights
-  const shrubMatDark = new THREE.MeshStandardMaterial({
-    color: 0x2d6a3e,
-    roughness: 0.85,
-  });
-  const shrubMatLight = new THREE.MeshStandardMaterial({
-    color: 0x4b8f4d,
-    roughness: 0.82,
-  });
-  const planterMat = new THREE.MeshStandardMaterial({
-    color: 0xd8cfc0,
-    roughness: 0.7,
-  });
-  const bollardBodyMat = new THREE.MeshStandardMaterial({
-    color: 0x262b33,
-    metalness: 0.75,
-    roughness: 0.35,
-  });
-  const bollardGlowMat = new THREE.MeshStandardMaterial({
-    color: 0xffd584,
-    emissive: new THREE.Color(0xffb347),
-    emissiveIntensity: 1.5,
-    roughness: 0.3,
-  });
-  houseEmissiveMaterials.push({ material: bollardGlowMat, baseEmissive: 1.5 });
-
-  const shrubSpecs = [
-    [-3.15, -1.32, 1.85, 0.32],
-    [-2.65, -1.34, 2.15, 0.24],
-    [-1.85, -1.35, 2.25, 0.22],
-    [-0.95, -1.33, 2.2, 0.26],
-    [2.15, -1.34, 2.15, 0.28],
-    [2.85, -1.32, 1.85, 0.32],
-    [3.15, -1.35, 0.65, 0.25],
-    [-3.15, -1.34, -0.75, 0.28],
-    [3.15, -1.33, -1.2, 0.3],
-  ];
-
-  shrubSpecs.forEach(([sx, sy, sz, radius], idx) => {
-    const bush = new THREE.Mesh(
-      new THREE.DodecahedronGeometry(radius, 1),
-      idx % 2 === 0 ? shrubMatDark : shrubMatLight,
-    );
-    bush.position.set(sx, sy, sz);
-    bush.scale.set(1.15, 0.85, 1.1);
-    bush.castShadow = true;
-    bush.receiveShadow = true;
-    villaGardenGroup.add(bush);
-  });
-
-  // Front ornamental planters flanking the double-height entrance
-  [0.25, 1.55].forEach((px) => {
-    const pot = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.16, 0.12, 0.26, 12),
-      planterMat,
-    );
-    pot.position.set(px, -1.32, 1.65);
-    pot.castShadow = true;
-    villaGardenGroup.add(pot);
-
-    const plant = new THREE.Mesh(
-      new THREE.ConeGeometry(0.18, 0.48, 8),
-      shrubMatLight,
-    );
-    plant.position.set(px, -1.04, 1.65);
-    plant.castShadow = true;
-    villaGardenGroup.add(plant);
-  });
-
-  // Warm garden path bollard lights
-  [
-    [0.32, 2.25],
-    [1.48, 2.25],
-    [-2.4, 2.2],
-  ].forEach(([bx, bz]) => {
-    const post = new THREE.Mesh(
-      new THREE.BoxGeometry(0.06, 0.26, 0.06),
-      bollardBodyMat,
-    );
-    post.position.set(bx, -1.35, bz);
-    post.castShadow = true;
-    villaGardenGroup.add(post);
-
-    const lampTop = new THREE.Mesh(
-      new THREE.BoxGeometry(0.065, 0.05, 0.065),
-      bollardGlowMat,
-    );
-    lampTop.position.set(bx, -1.21, bz);
-    villaGardenGroup.add(lampTop);
-  });
-
-  const houseLoader = new GLTFLoader();
-
-  houseLoader.load(
-    "models/AI_TAGS_modern_House.glb",
-
-    function (gltf) {
-      houseModel = gltf.scene;
-
-      // Hide stray untextured Cube blockout meshes so only the modern villa renders
-      houseModel.traverse(function (child) {
-        if (child.name && /^cube(\.\d+)?$/i.test(child.name)) {
-          child.visible = false;
-        }
-      });
-
-      const villaRoot =
-        houseModel.getObjectByName("modern-house") || houseModel;
-
-      // Calculate villa dimensions
-      const box = new THREE.Box3().setFromObject(villaRoot);
-      const size = box.getSize(new THREE.Vector3());
-      const center = box.getCenter(new THREE.Vector3());
-
-      console.log("Villa size:", size.x, size.y, size.z);
-
-      // Automatically resize villa to fit hero showcase
-      const maxDimension = Math.max(size.x, size.y, size.z);
-      const modelScale = 4.5 / maxDimension;
-
-      houseModel.scale.setScalar(modelScale);
-
-      // Center and seat villa cleanly onto the travertine plinth
-      houseModel.position.set(
-        -center.x * modelScale,
-        -1.42 - box.min.y * modelScale,
-        -center.z * modelScale,
-      );
-
-      // Upgrade materials for contemporary Indian luxury villa visualization
-      villaRoot.traverse(function (child) {
-        if (!child.isMesh || !child.material) return;
-
-        child.castShadow = true;
-        child.receiveShadow = true;
-
-        const matName = (child.material.name || "").toLowerCase();
-        child.material = child.material.clone();
-
-        if (matName.includes("window_glass")) {
-          child.material.color.set(0x88cbe8);
-          child.material.metalness = 0.72;
-          child.material.roughness = 0.08;
-          child.material.transparent = true;
-          child.material.opacity = 0.56;
-          houseGlassMaterials.push({
-            material: child.material,
-            baseOpacity: 0.56,
-          });
-        } else if (matName.includes("glint")) {
-          child.material.color.set(0xe3f6ff);
-          child.material.roughness = 0.08;
-          child.material.transparent = true;
-          child.material.opacity = 0.35;
-          houseGlassMaterials.push({
-            material: child.material,
-            baseOpacity: 0.35,
-          });
-        } else if (matName.includes("opening_dark")) {
-          // Warm interior lighting visible through large glass windows & double-height foyer
-          child.material.color.set(0x3a2818);
-          child.material.emissive = new THREE.Color(0xffb563);
-          child.material.emissiveIntensity = 0.65;
-          child.material.roughness = 0.85;
-          houseEmissiveMaterials.push({
-            material: child.material,
-            baseEmissive: 0.65,
-          });
-        } else if (matName.includes("lamp_butter")) {
-          child.material.color.set(0xffe09e);
-          child.material.emissive = new THREE.Color(0xffb347);
-          child.material.emissiveIntensity = 1.65;
-          child.material.roughness = 0.25;
-          houseEmissiveMaterials.push({
-            material: child.material,
-            baseEmissive: 1.65,
-          });
-        } else if (matName.includes("slat_wood")) {
-          // Rich warm teakwood facade panels
-          child.material.map = villaWoodTexture;
-          child.material.color.set(0xc98856);
-          child.material.roughness = 0.46;
-          child.material.metalness = 0.05;
-        } else if (matName.includes("plinth_stone")) {
-          // Natural Indian sandstone / slate plinth cladding
-          child.material.map = villaStoneTexture;
-          child.material.color.set(0xb3aa9b);
-          child.material.roughness = 0.86;
-          child.material.metalness = 0.02;
-        } else if (
-          matName.includes("frame_white") ||
-          matName.includes("slab_white")
-        ) {
-          // Warm ivory & white contemporary architectural stucco/concrete
-          child.material.color.set(0xf7f2e8);
-          child.material.roughness = 0.44;
-          child.material.metalness = 0.04;
-        } else if (matName.includes("body_pbr")) {
-          // Main two-floor villa body (white & warm beige blend)
-          child.material.color.lerp(new THREE.Color(0xf9f4ea), 0.3);
-          child.material.roughness = 0.68;
-          child.material.metalness = 0.03;
-        } else if (matName.includes("door_butter")) {
-          // Luxury carved wooden main entrance door
-          child.material.map = villaWoodTexture;
-          child.material.color.set(0x8e4b22);
-          child.material.roughness = 0.34;
-          child.material.metalness = 0.08;
-        } else if (matName.includes("brass")) {
-          child.material.color.set(0xdba84c);
-          child.material.metalness = 0.88;
-          child.material.roughness = 0.22;
-        } else if (matName.includes("steel_charcoal")) {
-          child.material.color.set(0x232933);
-          child.material.metalness = 0.78;
-          child.material.roughness = 0.32;
-        } else if (
-          matName.includes("leaves_sage") ||
-          matName.includes("roof_green")
-        ) {
-          child.material.color.set(0x3f7d47);
-          child.material.roughness = 0.82;
-        }
-
-        child.material.needsUpdate = true;
-      });
-
-      houseGroup.add(houseModel);
-
-      console.log("Contemporary Indian Modern Villa loaded!");
-    },
-
-    undefined,
-
-    function (error) {
-      console.error("House model loading failed:", error);
-    },
-  );
-  function ensureScreenUVs(geometry) {
-    if (geometry.attributes.uv) return;
-
-    geometry.computeBoundingBox();
-
-    const pos = geometry.attributes.position;
-    const box = geometry.boundingBox;
-
-    const spanX = box.max.x - box.min.x || 1;
-    const spanZ = box.max.z - box.min.z || 1;
-
-    const uvs = new Float32Array(pos.count * 2);
-
-    for (let i = 0; i < pos.count; i++) {
-      uvs[i * 2] = (pos.getX(i) - box.min.x) / spanX;
-      uvs[i * 2 + 1] = (pos.getZ(i) - box.min.z) / spanZ;
-    }
-
-    geometry.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
-  }
 
   function createLaptopCodeEditor() {
     const codeCanvas = document.createElement("canvas");
@@ -1871,7 +1470,7 @@ document
     let lastBucket = -1;
 
     function updatePanel(animTime) {
-      const bucket = Math.floor(animTime * 6);
+      const bucket = Math.floor(animTime * 4);
       if (bucket === lastBucket) return;
       lastBucket = bucket;
 
@@ -2161,8 +1760,52 @@ document
   );
   laptopFxGroup.add(laptopParticles);
 
-  // ===== REALISTIC BLENDER LAPTOP MODEL =====
+  // ===== LAPTOP HELPER FUNCTIONS =====
 
+  function addBox(parent, material, x, y, z, w, h, d) {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+
+    mesh.position.set(x, y, z);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+
+    parent.add(mesh);
+    return mesh;
+  }
+
+  function ensureScreenUVs(geometry) {
+    if (geometry.attributes.uv) return;
+
+    const position = geometry.attributes.position;
+
+    if (!position) return;
+
+    geometry.computeBoundingBox();
+
+    const box = geometry.boundingBox;
+    const width = box.max.x - box.min.x || 1;
+    const height = box.max.y - box.min.y || 1;
+
+    const uvs = [];
+
+    for (let i = 0; i < position.count; i++) {
+      const x = position.getX(i);
+      const y = position.getY(i);
+
+      uvs.push((x - box.min.x) / width, (y - box.min.y) / height);
+    }
+
+    geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  }
+
+  // ===== REALISTIC BLENDER LAPTOP MODEL =====
+  const ktx2Loader = new KTX2Loader();
+
+  ktx2Loader.setTranscoderPath(
+    "https://www.gstatic.com/basis-universal/versioned/2021-04-15-ba1c3e4/",
+  );
+
+  ktx2Loader.detectSupport(renderer);
   const laptopLoader = new GLTFLoader();
   laptopLoader.setMeshoptDecoder(MeshoptDecoder);
   laptopLoader.setKTX2Loader(ktx2Loader);
@@ -2312,38 +1955,69 @@ document
   addBox(laptopGroup, screenMat, 0, -0.15, -1.16, 4.45, 2.45, 0.025);
 
   // INITIAL POSITIONS
-  houseGroup.scale.setScalar(0.85);
+
   laptopGroup.scale.setScalar(0.85);
 
-  // SCROLL PROGRESS
-  let progress = 0;
+  let sectionDocumentTop = 0;
+  let sectionScrollDistance = 1;
 
-  function getScrollProgress() {
+  function updateExperienceMetrics() {
     const rect = section.getBoundingClientRect();
-    const distance = Math.max(1, section.offsetHeight - window.innerHeight);
 
-    return THREE.MathUtils.clamp(-rect.top / distance, 0, 1);
+    sectionDocumentTop = rect.top + window.scrollY;
+    sectionScrollDistance = Math.max(1, rect.height - window.innerHeight);
   }
 
-  // GROUP VISIBILITY
+  function getScrollProgress() {
+    const scrollPosition = window.scrollY - sectionDocumentTop;
+
+    return THREE.MathUtils.clamp(scrollPosition / sectionScrollDistance, 0, 1);
+  }
+
+  // GROUP VISIBILITY - OPTIMIZED
+  let laptopMaterials = null;
+
   function setOpacity(group, opacity) {
-    group.traverse((object) => {
-      if (!object.isMesh) return;
+    // Collect materials only once
+    if (!laptopMaterials) {
+      laptopMaterials = [];
 
-      const materials = Array.isArray(object.material)
-        ? object.material
-        : [object.material];
+      const materialSet = new Set();
 
-      materials.forEach((material) => {
-        material.transparent = true;
-        material.opacity = opacity;
-        material.depthWrite = opacity > 0.95;
+      group.traverse((object) => {
+        if (!object.isMesh) return;
+
+        const materials = Array.isArray(object.material)
+          ? object.material
+          : [object.material];
+
+        materials.forEach((material) => {
+          if (material && !materialSet.has(material)) {
+            materialSet.add(material);
+            laptopMaterials.push(material);
+          }
+        });
       });
+    }
+
+    // Update cached materials
+    laptopMaterials.forEach((material) => {
+      material.transparent = true;
+      material.opacity = opacity;
+      material.depthWrite = opacity > 0.95;
     });
   }
 
   // RESPONSIVE
+  const heroSection = canvas.closest(".hero");
+  let heroDocumentTop = 0;
 
+  function updateHeroMetrics() {
+    if (!heroSection) return;
+
+    const rect = heroSection.getBoundingClientRect();
+    heroDocumentTop = rect.top + window.scrollY;
+  }
   function resizeScene() {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
@@ -2374,69 +2048,61 @@ document
 
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
+    updateExperienceMetrics();
   }
   window.addEventListener("resize", resizeScene);
   resizeScene();
 
   // ANIMATION
   let time = 0;
+  let progress = 0;
+  let experienceVisible = false;
+  let experienceAnimationId = null;
 
+  const experienceObserver = new IntersectionObserver(
+    (entries) => {
+      experienceVisible = entries[0].isIntersecting;
+
+      if (experienceVisible && experienceAnimationId === null) {
+        animateExperience();
+      }
+    },
+    { threshold: 0 },
+  );
+  experienceObserver.observe(section);
+  const sceneTitle = document.getElementById("sceneTitle");
+  const sceneDescription = document.getElementById("sceneDescription");
+  if (sceneTitle) {
+    sceneTitle.textContent = "ENGINEERING THE DIGITAL FUTURE";
+    sceneTitle.style.color = "#00D9FF";
+    sceneTitle.style.textShadow = "0 0 15px rgba(0, 217, 255, 0.5)";
+  }
+
+  if (sceneDescription) {
+    sceneDescription.textContent =
+      "Turning innovative ideas into intelligent software.";
+  }
   function animateExperience() {
-    requestAnimationFrame(animateExperience);
+    if (!experienceVisible) {
+      experienceAnimationId = null;
+      return;
+    }
+
+    experienceAnimationId = requestAnimationFrame(animateExperience);
 
     time += 0.008;
 
     const target = getScrollProgress();
-
     progress += (target - progress) * 0.045;
-
-    // SCROLL BASED ENERGY GLOW
-    const energyGlow = THREE.MathUtils.smoothstep(progress, 0.02, 0.35);
-
-    energyLight.intensity = energyGlow * 5;
-
-    // VILLA APPEARANCE
-    const buildProgress = THREE.MathUtils.clamp(progress / 0.42, 0, 1);
-    houseParts.forEach((part) => {
-      const reveal = THREE.MathUtils.smoothstep(
-        buildProgress,
-        part.start,
-        part.end,
-      );
-
-      part.mesh.scale.y = Math.max(0.001, reveal);
-
-      part.mesh.position.y =
-        part.baseY -
-        (1 - reveal) * part.height * 0.5 +
-        (1 - reveal) * part.lift;
-    });
-    const houseOpacity = 0;
 
     const laptopOpacity = THREE.MathUtils.smoothstep(progress, 0.05, 0.32);
 
-    // DYNAMIC VILLA TO SOFTWARE LIGHTING (SMOOTH, NO FLICKER)
-    const villaLightFactor =
-      1 - THREE.MathUtils.smoothstep(progress, 0.38, 0.68);
-    warmLight.intensity = villaLightFactor * 7.5;
-    villaSunLight.intensity = villaLightFactor * 1.15;
-    villaFillLight.intensity = villaLightFactor * 0.55;
-    villaInteriorLight.intensity = villaLightFactor * 3.8;
     softwareGlow.intensity = laptopOpacity * 16;
     laptopCyanRimLight.intensity = laptopOpacity * 9;
     laptopPurpleRimLight.intensity = laptopOpacity * 8;
     laptopScreenLight.intensity = laptopOpacity * 4.5;
 
-    setOpacity(houseGroup, houseOpacity);
-    houseGroup.visible = houseOpacity > 0.01;
-
-    houseGlassMaterials.forEach(({ material, baseOpacity }) => {
-      material.opacity = baseOpacity * houseOpacity;
-    });
-    houseEmissiveMaterials.forEach(({ material, baseEmissive }) => {
-      material.emissiveIntensity = baseEmissive * houseOpacity;
-    });
-
+    // Laptop visibility
     setOpacity(laptopGroup, laptopOpacity);
     laptopGroup.visible = laptopOpacity > 0.01;
 
@@ -2446,8 +2112,6 @@ document
     }
 
     if (laptopOpacity > 0.02) {
-      codeEditor.renderEditor(time * 2.5);
-
       fxOpacityItems.forEach(({ material, baseOpacity }) => {
         material.opacity = baseOpacity * laptopOpacity;
       });
@@ -2455,8 +2119,10 @@ document
       holoPanels.forEach((panel) => {
         panel.group.position.y =
           panel.basePos.y + Math.sin(time * 2.2 + panel.phase) * 0.09;
+
         panel.group.rotation.y =
           panel.baseRotY + Math.sin(time * 1.4 + panel.phase) * 0.05;
+
         panel.updatePanel(time * 2.5);
       });
 
@@ -2465,54 +2131,31 @@ document
       laptopParticles.rotation.y = time * 0.25;
     }
 
-    // Slow cinematic villa camera-orbit movement during scroll
-    const villaOrbit = -0.32 + Math.min(progress, 0.65) * 0.72;
-    houseGroup.rotation.y = villaOrbit + Math.sin(time * 0.3) * 0.07;
-    houseGroup.rotation.x = 0.05 + Math.sin(time * 0.22) * 0.012;
-    houseGroup.position.y = Math.sin(time * 0.85) * 0.03;
-
-    // Laptop movement (scroll-linked gentle reveal rotation + idle float)
+    // Laptop movement
     const scrollPan = (laptopOpacity - 1) * 0.28;
+
     laptopGroup.rotation.y = scrollPan + Math.sin(time * 0.4) * 0.11;
+
     laptopGroup.rotation.x = Math.sin(time * 0.3) * 0.025;
     laptopGroup.position.y = Math.sin(time * 1.2) * 0.06;
 
-    // Smooth scene transition
-    houseGroup.scale.setScalar(0.85 + Math.min(progress, 0.6) * 0.14);
     laptopGroup.scale.setScalar(0.7 + laptopOpacity * 0.15);
-
-    const title = document.getElementById("sceneTitle");
-    const description = document.getElementById("sceneDescription");
-
-    if (title) {
-      title.textContent = "ENGINEERING THE DIGITAL FUTURE";
-    }
-
-    if (description) {
-      description.textContent =
-        "Turning innovative ideas into intelligent software.";
-    }
 
     renderer.render(scene, camera);
   }
 
-  animateExperience();
-
-  console.log("AI TAGS house and laptop experience loaded");
+  console.log("AI TAGS laptop experience loaded");
 })();
 
-/* ===== AI TAGS - REALISTIC HERO EARTH ===== */
+/* ===== AI TAGS - PREMIUM CINEMATIC HERO EARTH ===== */
 (function () {
   const canvas = document.getElementById("heroBuildingCanvas");
 
-  if (!canvas || !window.THREE) {
-    return;
-  }
+  if (!canvas || !window.THREE) return;
 
   const scene = new THREE.Scene();
 
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-
   camera.position.set(0, 0, 19);
   camera.lookAt(0, 0, 0);
 
@@ -2522,7 +2165,7 @@ document
     antialias: true,
   });
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setClearColor(0x000000, 0);
 
   if ("outputEncoding" in renderer) {
@@ -2533,118 +2176,83 @@ document
   const earthGroup = new THREE.Group();
   earthGroup.position.set(4.5, -1.2, 0);
   scene.add(earthGroup);
-  earthGroup.renderOrder = 1;
-  // ===== CINEMATIC EARTH CENTER TEXT =====
 
-  const earthWordNames = [
-    "BUILD",
-    "INNOVATE",
-    "DESIGN",
-    "TECHNOLOGY",
-    "SOFTWARE",
-    "FUTURE",
-  ];
-
-  const wordCanvas = document.createElement("canvas");
-  wordCanvas.width = 1024;
-  wordCanvas.height = 256;
-
-  const wordContext = wordCanvas.getContext("2d");
-
-  const wordTexture = new THREE.CanvasTexture(wordCanvas);
-
-  const wordMaterial = new THREE.SpriteMaterial({
-    map: wordTexture,
-    transparent: true,
-    opacity: 0,
-    depthWrite: false,
-    depthTest: false,
-  });
-
-  const centerWord = new THREE.Sprite(wordMaterial);
-
-  centerWord.position.set(0, 0, 3.4);
-  centerWord.scale.set(5.5, 1.4, 1);
-
-  earthGroup.add(centerWord);
-  function drawEarthWord(name) {
-    wordContext.clearRect(0, 0, 1024, 256);
-
-    wordContext.font = "bold 115px Arial";
-    wordContext.textAlign = "center";
-    wordContext.textBaseline = "middle";
-
-    // Strong cyan outer glow
-    wordContext.shadowColor = "#00dfff";
-    wordContext.shadowBlur = 55;
-
-    // Bright white-cyan text
-    wordContext.fillStyle = "#ffffff";
-    wordContext.fillText(name, 512, 128);
-
-    // Second glow layer
-    wordContext.shadowColor = "#00bfff";
-    wordContext.shadowBlur = 25;
-    wordContext.fillStyle = "#baf7ff";
-    wordContext.fillText(name, 512, 128);
-
-    wordTexture.needsUpdate = true;
-  }
-
-  let activeWordIndex = 0;
-  let wordChangeTime = 0;
-
-  drawEarthWord(earthWordNames[0]);
-  // TEXTURES
+  // TEXTURE LOADER
   const loader = new THREE.TextureLoader();
+
+  let completedTextures = 0;
+  const totalTextures = 3;
+
+  function onTextureComplete() {
+    completedTextures++;
+
+    if (completedTextures === totalTextures) {
+      earthGroup.visible = true;
+    }
+  }
 
   const earthTexture = loader.load(
     "https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg",
+    onTextureComplete,
+    undefined,
+    onTextureComplete,
   );
 
   const normalTexture = loader.load(
     "https://threejs.org/examples/textures/planets/earth_normal_2048.jpg",
+    onTextureComplete,
+    undefined,
+    onTextureComplete,
   );
 
   const cloudTexture = loader.load(
     "https://threejs.org/examples/textures/planets/earth_clouds_1024.png",
+    onTextureComplete,
+    undefined,
+    () => {
+      clouds.visible = false;
+      onTextureComplete();
+    },
   );
 
-  earthTexture.colorSpace = THREE.SRGBColorSpace;
-  cloudTexture.colorSpace = THREE.SRGBColorSpace;
+  earthTexture.encoding = THREE.sRGBEncoding;
+  cloudTexture.encoding = THREE.sRGBEncoding;
 
-  // EARTH
+  // EARTH SURFACE
   const earth = new THREE.Mesh(
-    new THREE.SphereGeometry(3.25, 96, 96),
+    new THREE.SphereGeometry(3.25, 128, 128),
     new THREE.MeshPhongMaterial({
       map: earthTexture,
       normalMap: normalTexture,
-      shininess: 20,
+      color: 0xffffff,
+      shininess: 28,
+      specular: 0x263f65,
     }),
   );
 
   earthGroup.add(earth);
 
-  // CLOUDS
+  // CLOUD LAYER
   const clouds = new THREE.Mesh(
-    new THREE.SphereGeometry(3.28, 96, 96),
+    new THREE.SphereGeometry(3.29, 128, 128),
     new THREE.MeshLambertMaterial({
       map: cloudTexture,
+      color: 0xffffff,
       transparent: true,
-      opacity: 0.35,
+      opacity: 0.38,
       depthWrite: false,
     }),
   );
 
   earthGroup.add(clouds);
 
-  // ===== PREMIUM BLUE EARTH ATMOSPHERE =====
+  // ATMOSPHERE - INNER GLOW
   const atmosphere = new THREE.Mesh(
-    new THREE.SphereGeometry(3.58, 96, 96),
+    new THREE.SphereGeometry(3.48, 96, 96),
     new THREE.MeshBasicMaterial({
-      color: 0x168cff,
+      color: 0x20bfff,
       transparent: true,
-      opacity: 0.24,
+      opacity: 0.22,
       side: THREE.BackSide,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
@@ -2653,67 +2261,85 @@ document
 
   earthGroup.add(atmosphere);
 
+  // ATMOSPHERE - OUTER BLUE HALO
+  const outerAtmosphere = new THREE.Mesh(
+    new THREE.SphereGeometry(3.68, 96, 96),
+    new THREE.MeshBasicMaterial({
+      color: 0x087dff,
+      transparent: true,
+      opacity: 0.1,
+      side: THREE.BackSide,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    }),
+  );
+
+  earthGroup.add(outerAtmosphere);
+
+  earthGroup.visible = false;
+
+  // RESPONSIVE POSITION
   function adjustEarthForMobile() {
     const width = window.innerWidth;
 
     if (width <= 480) {
-      earthGroup.position.set(0, 2.8, 0);
-      earthGroup.scale.setScalar(0.45);
+      earthGroup.position.set(0, 3.4, 0);
     } else if (width <= 768) {
-      earthGroup.position.set(1.5, -1, 0);
-      earthGroup.scale.setScalar(0.55);
+      earthGroup.position.set(0, 3.0, 0);
     } else if (width <= 1100) {
-      earthGroup.position.set(2.5, -1.2, 0);
-      earthGroup.scale.setScalar(0.75);
+      earthGroup.position.set(3.0, -0.6, 0);
     } else {
       earthGroup.position.set(4.5, -1.2, 0);
-      earthGroup.scale.setScalar(1);
     }
   }
 
   adjustEarthForMobile();
   window.addEventListener("resize", adjustEarthForMobile);
 
-  // SUBTLE ORBIT RINGS
+  // ORBIT RING 1
   const ring1 = new THREE.Mesh(
-    new THREE.TorusGeometry(4.15, 0.012, 8, 160),
+    new THREE.TorusGeometry(4.15, 0.012, 8, 180),
     new THREE.MeshBasicMaterial({
-      color: 0x00d9ff,
+      color: 0x16caff,
       transparent: true,
-      opacity: 0.45,
+      opacity: 0.48,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
     }),
   );
 
   ring1.rotation.set(1.1, 0.3, 0.25);
   earthGroup.add(ring1);
 
+  // ORBIT RING 2
   const ring2 = new THREE.Mesh(
-    new THREE.TorusGeometry(4.4, 0.009, 8, 160),
+    new THREE.TorusGeometry(4.4, 0.009, 8, 180),
     new THREE.MeshBasicMaterial({
-      color: 0x9875ff,
+      color: 0x777bff,
       transparent: true,
       opacity: 0.35,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
     }),
   );
 
   ring2.rotation.set(0.4, 1, 0.7);
   earthGroup.add(ring2);
 
-  // LIGHTING
-  scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+  // CINEMATIC LIGHTING
+  scene.add(new THREE.AmbientLight(0xc5e5ff, 0.65));
 
-  // CINEMATIC SUNLIGHT
-  const sunlight = new THREE.DirectionalLight(0xffffff, 3.2);
-  sunlight.position.set(-4, 5, 8);
-  scene.add(sunlight);
-  const blueLight = new THREE.PointLight(0x008cff, 35, 18);
-  blueLight.position.set(-5, 2, 3);
-  scene.add(blueLight);
+  const heroSunlight = new THREE.DirectionalLight(0xffffff, 2.8);
+  heroSunlight.position.set(-5, 4, 7);
+  scene.add(heroSunlight);
 
-  // WARM CINEMATIC CIVIL LIGHT
-  const warmLight = new THREE.PointLight(0xffa45c, 0, 22);
-  warmLight.position.set(4, 3, 5);
-  scene.add(warmLight);
+  const heroBlueLight = new THREE.PointLight(0x168cff, 28, 20);
+  heroBlueLight.position.set(4, -2, 5);
+  scene.add(heroBlueLight);
+
+  const rimLight = new THREE.PointLight(0x00dfff, 18, 16);
+  rimLight.position.set(5, 3, -4);
+  scene.add(rimLight);
 
   // SPACE PARTICLES
   const positions = [];
@@ -2736,16 +2362,29 @@ document
   const particles = new THREE.Points(
     particleGeometry,
     new THREE.PointsMaterial({
-      color: 0x75dfff,
+      color: 0x40caff,
       size: 0.035,
       transparent: true,
-      opacity: 0.7,
+      opacity: 0.55,
       depthWrite: false,
+      sizeAttenuation: true,
     }),
   );
 
   scene.add(particles);
 
+  // HERO SCROLL METRICS
+  const heroSection = canvas.closest(".hero");
+  let heroDocumentTop = 0;
+
+  function updateHeroMetrics() {
+    if (!heroSection) return;
+
+    const rect = heroSection.getBoundingClientRect();
+    heroDocumentTop = rect.top + window.scrollY;
+  }
+
+  // RESPONSIVE CAMERA
   function resizeEarth() {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
@@ -2761,6 +2400,9 @@ document
     } else if (width <= 768) {
       camera.fov = 46;
       camera.position.set(0, 0, 21);
+    } else if (width <= 1100) {
+      camera.fov = 48;
+      camera.position.set(0, 0, 19);
     } else {
       camera.fov = 42;
       camera.position.set(0, 0, 19);
@@ -2768,6 +2410,8 @@ document
 
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
+
+    updateHeroMetrics();
   }
 
   window.addEventListener("resize", resizeEarth);
@@ -2777,203 +2421,270 @@ document
   let mouseX = 0;
   let mouseY = 0;
 
-  window.addEventListener("mousemove", (event) => {
-    mouseX = (event.clientX / window.innerWidth - 0.5) * 0.18;
-    mouseY = (event.clientY / window.innerHeight - 0.5) * 0.12;
-  });
+  window.addEventListener(
+    "mousemove",
+    (event) => {
+      mouseX = (event.clientX / window.innerWidth - 0.5) * 0.18;
+      mouseY = (event.clientY / window.innerHeight - 0.5) * 0.12;
+    },
+    { passive: true },
+  );
 
   // ANIMATION
   let time = 0;
+  let earthAnimationId = null;
+  let earthVisible = false;
 
   function animateEarthHero() {
-    requestAnimationFrame(animateEarthHero);
+    if (!earthVisible) {
+      earthAnimationId = null;
+      return;
+    }
+
+    earthAnimationId = requestAnimationFrame(animateEarthHero);
 
     time += 0.003;
 
-    // ===== SMOOTH CINEMATIC WORD CHANGING =====
-
-    wordChangeTime += 0.016;
-
-    const cycleDuration = 3.2;
-
-    const currentCycle = Math.floor(wordChangeTime / cycleDuration);
-    const localTime = wordChangeTime % cycleDuration;
-
-    const nextWordIndex = currentCycle % earthWordNames.length;
-
-    if (nextWordIndex !== activeWordIndex) {
-      activeWordIndex = nextWordIndex;
-      drawEarthWord(earthWordNames[activeWordIndex]);
-    }
-
-    const wordFadeIn = THREE.MathUtils.smoothstep(localTime, 0, 0.45);
-
-    const wordFadeOut = 1 - THREE.MathUtils.smoothstep(localTime, 2.65, 3.1);
-
-    const wordBaseOpacity = wordFadeIn * wordFadeOut;
-
-    wordMaterial.opacity = wordBaseOpacity;
-
-    centerWord.scale.set(
-      5.5 + Math.sin(localTime * 2) * 0.08,
-      1.4 + Math.sin(localTime * 2) * 0.02,
-      1,
-    );
-
-    // SCROLL ZOOM OUT TRANSITION
-    const heroSection = canvas.closest(".hero");
-    const heroRect = heroSection.getBoundingClientRect();
-
+    // SCROLL ZOOM OUT
     const exitProgress = THREE.MathUtils.clamp(
-      -heroRect.top / (window.innerHeight * 0.8),
+      (window.scrollY - heroDocumentTop) / (window.innerHeight * 0.8),
       0,
       1,
     );
 
     const earthScale = 1.3 - exitProgress * 0.35;
+
     const responsiveScale =
       window.innerWidth <= 480
-        ? 0.45
+        ? 0.6
         : window.innerWidth <= 768
-          ? 0.55
+          ? 0.8
           : window.innerWidth <= 1100
-            ? 0.75
+            ? 0.7
             : 1;
 
     earthGroup.scale.setScalar(responsiveScale * earthScale);
 
-    // EARTH FADE OUT
+    // EARTH FADE
     const fadeOpacity = 1 - exitProgress;
-
-    // FADE CENTER TEXT WITH EARTH
-    centerWord.material.opacity = wordBaseOpacity * fadeOpacity;
 
     earth.material.transparent = true;
     earth.material.opacity = fadeOpacity;
 
-    clouds.material.opacity = 0.35 * fadeOpacity;
-    atmosphere.material.opacity = 0.24 * fadeOpacity;
+    clouds.material.opacity = 0.38 * fadeOpacity;
+    atmosphere.material.opacity = 0.22 * fadeOpacity;
+    outerAtmosphere.material.opacity = 0.1 * fadeOpacity;
 
-    ring1.material.opacity = 0.45 * fadeOpacity;
+    ring1.material.opacity = 0.48 * fadeOpacity;
     ring2.material.opacity = 0.35 * fadeOpacity;
 
-    particles.material.opacity = 0.7 * fadeOpacity;
+    particles.material.opacity = 0.55 * fadeOpacity;
+
+    // NATURAL ROTATION
     earth.rotation.y += 0.00025;
-    clouds.rotation.y += 0.00032;
+    clouds.rotation.y += 0.00034;
+
+    // ORBIT MOVEMENT
     ring1.rotation.z += 0.0008;
     ring2.rotation.z -= 0.0006;
 
+    // SUBTLE MOUSE PARALLAX
+    earthGroup.rotation.y += (mouseX - earthGroup.rotation.y) * 0.008;
+    earthGroup.rotation.x += (mouseY - earthGroup.rotation.x) * 0.008;
+
+    // SOFT PARTICLE MOVEMENT
     particles.rotation.y += 0.0003;
+    particles.rotation.x = Math.sin(time * 0.3) * 0.015;
 
     renderer.render(scene, camera);
   }
 
-  animateEarthHero();
+  // START / STOP WHEN HERO IS VISIBLE
+  const earthObserver = new IntersectionObserver(
+    (entries) => {
+      earthVisible = entries[0].isIntersecting;
 
-  console.log("AI TAGS realistic Hero Earth loaded");
+      if (earthVisible && earthAnimationId === null) {
+        animateEarthHero();
+      }
+    },
+    { threshold: 0 },
+  );
+
+  earthObserver.observe(heroSection || canvas);
+
+  console.log("AI TAGS Premium Cinematic Earth loaded");
 })();
-// ===== AI TAGS PARTICLE LOGO INTRO =====
+
+// ===== AI TAGS CINEMATIC PARTICLE + FLOATING WORD INTRO =====
 (function () {
   const intro = document.getElementById("logoIntro");
   const canvas = document.getElementById("logoParticles");
+  const logo = intro?.querySelector(".intro-logo");
 
-  if (!intro || !canvas) return;
+  if (!intro || !canvas || !logo) return;
 
-  const ctx = canvas.getContext("2d");
-
-  let width, height;
-  let particles = [];
-  let targets = [];
-  let animationFrame;
-  document.body.style.overflow = "hidden";
-  function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-
-    createTargets();
+  // Keep the intro from replaying when returning from an internal page or refreshing.
+  if (location.hash === "#home") {
+    sessionStorage.setItem("aitagsLogoIntroPlayed", "yes");
   }
 
-  function createTargets() {
-    const offscreen = document.createElement("canvas");
-    const octx = offscreen.getContext("2d");
+  if (sessionStorage.getItem("aitagsLogoIntroPlayed") === "yes") {
+    intro.style.display = "none";
+    document.body.style.overflow = "";
+    return;
+  }
 
+  sessionStorage.setItem("aitagsLogoIntroPlayed", "yes");
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    intro.style.display = "none";
+    document.body.style.overflow = "";
+    return;
+  }
+
+  let width = 0;
+  let height = 0;
+  let particles = [];
+  let animationFrame = 0;
+  let resizeTimer = 0;
+  let wordTimer = 0;
+  let finishTimer = 0;
+
+  document.body.style.overflow = "hidden";
+  logo.innerHTML = `
+    <div class="intro-word-stage" aria-live="polite" aria-atomic="true">
+      <span class="intro-word-kicker">AI TAGS INNOVATION</span>
+      <strong class="intro-changing-word">INNOVATION</strong>
+      <span class="intro-word-line">BUILDING THE DIGITAL FUTURE</span>
+    </div>
+  `;
+  const wordStage = logo.querySelector(".intro-word-stage");
+  const changingWord = logo.querySelector(".intro-changing-word");
+  const words = ["INNOVATION", "TECHNOLOGY", "CREATIVITY", "DIGITAL FUTURE"];
+  let wordIndex = 0;
+
+  function createParticleTargets() {
+    const offscreen = document.createElement("canvas");
     offscreen.width = width;
     offscreen.height = height;
+    const octx = offscreen.getContext("2d");
+    if (!octx) return [];
 
-    octx.fillStyle = "#ffffff";
+    octx.fillStyle = "#102a43";
     octx.textAlign = "center";
     octx.textBaseline = "middle";
 
     const mainSize = Math.min(width * 0.13, 110);
-    octx.font = `900 ${mainSize}px Arial`;
+    octx.font = `900 ${mainSize}px Arial, sans-serif`;
     octx.fillText("AI TAGS", width / 2, height / 2 - 35);
 
-    octx.font = `bold ${Math.min(width * 0.045, 34)}px Arial`;
+    octx.font = `800 ${Math.min(width * 0.045, 34)}px Arial, sans-serif`;
     octx.fillText("INNOVATION", width / 2, height / 2 + 45);
 
-    const image = octx.getImageData(0, 0, width, height).data;
-
-    targets = [];
-
-    const gap = width < 600 ? 5 : 6;
+    const pixels = octx.getImageData(0, 0, width, height).data;
+    const gap = width < 600 ? 6 : 7;
+    const targets = [];
 
     for (let y = 0; y < height; y += gap) {
       for (let x = 0; x < width; x += gap) {
-        const index = (y * width + x) * 4;
-
-        if (image[index + 3] > 128) {
+        if (pixels[(y * width + x) * 4 + 3] > 128) {
           targets.push({ x, y });
         }
       }
     }
 
+    return targets;
+  }
+
+  function resize() {
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.6);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+    const targets = createParticleTargets();
     particles = targets.map((target) => ({
       x: Math.random() * width,
       y: Math.random() * height,
       targetX: target.x,
       targetY: target.y,
-      size: Math.random() * 1.8 + 0.7,
-      speed: Math.random() * 0.035 + 0.025,
-      alpha: Math.random() * 0.5 + 0.5,
+      size: Math.random() * 1.5 + 0.65,
+      speed: Math.random() * 0.035 + 0.035,
     }));
   }
 
-  function animate() {
+  function animateParticles() {
     ctx.clearRect(0, 0, width, height);
-
-    particles.forEach((p) => {
-      p.x += (p.targetX - p.x) * p.speed;
-      p.y += (p.targetY - p.y) * p.speed;
-
+    for (const particle of particles) {
+      particle.x += (particle.targetX - particle.x) * particle.speed;
+      particle.y += (particle.targetY - particle.y) * particle.speed;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-
-      ctx.fillStyle = `rgba(0,190,255,${p.alpha})`;
-      ctx.shadowBlur = 12;
-      ctx.shadowColor = "#008cff";
+      ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+      ctx.fillStyle = "#1687b8";
+      ctx.shadowBlur = 9;
+      ctx.shadowColor = "rgba(22, 135, 184, 0.45)";
       ctx.fill();
-    });
-
+    }
     ctx.shadowBlur = 0;
-    animationFrame = requestAnimationFrame(animate);
+    animationFrame = requestAnimationFrame(animateParticles);
+  }
+
+  function showNextWord() {
+    changingWord.classList.remove("is-visible");
+    window.setTimeout(() => {
+      wordIndex = (wordIndex + 1) % words.length;
+      changingWord.textContent = words[wordIndex];
+      changingWord.classList.add("is-visible");
+    }, 220);
   }
 
   resize();
-  animate();
+  animateParticles();
+  function handleIntroResize() {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(resize, 120);
+  }
+  window.addEventListener("resize", handleIntroResize, { passive: true });
 
-  window.addEventListener("resize", resize);
+  // First let the particle logo assemble, then transition into floating words.
+  window.setTimeout(() => {
+    canvas.classList.add("intro-particles-fade");
+    wordStage.classList.add("is-active");
+    changingWord.classList.add("is-visible");
+    wordTimer = window.setInterval(showNextWord, 850);
+  }, 1450);
 
-  setTimeout(() => {
+  finishTimer = window.setTimeout(() => {
+    window.clearInterval(wordTimer);
     intro.classList.add("hide");
-
-    setTimeout(() => {
+    window.setTimeout(() => {
       intro.style.display = "none";
       document.body.style.overflow = "";
       cancelAnimationFrame(animationFrame);
-      window.removeEventListener("resize", resize);
-    }, 1600);
-  }, 6500);
+      window.removeEventListener("resize", handleIntroResize);
+    }, 1500);
+  }, 5000);
+
+  // Safety fallback: never leave the page scroll-locked if the tab is backgrounded.
+  document.addEventListener("visibilitychange", function onVisibilityChange() {
+    if (
+      document.visibilityState === "visible" &&
+      intro.classList.contains("hide")
+    ) {
+      window.clearInterval(wordTimer);
+      window.clearTimeout(finishTimer);
+      document.body.style.overflow = "";
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    }
+  });
 })();
+
 // ===== RESPONSIVE NAVBAR, SMOOTH SCROLL & ACTIVE SECTION UNDERLINE =====
 (function () {
   const header = document.querySelector(".header");
@@ -3032,6 +2743,7 @@ document
 
       if (sectionKey === "home") {
         event.preventDefault();
+        console.log("HOME CLICK EVENT WORKING");
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (sectionKey === "services" && sectionTargets.services) {
         event.preventDefault();
@@ -3261,3 +2973,41 @@ if (window.matchMedia("(pointer: fine)").matches) {
     { passive: true },
   );
 }
+
+const heroWords = [
+  "INNOVATION",
+  "TECHNOLOGY",
+  "CREATIVITY",
+  "DIGITAL FUTURE",
+  "NEW POSSIBILITIES",
+];
+
+let heroWordIndex = 0;
+
+const heroChangingText = document.getElementById("heroChangingText");
+
+if (heroChangingText) {
+  setInterval(() => {
+    heroChangingText.style.animation = "none";
+    heroChangingText.offsetHeight;
+
+    heroWordIndex = (heroWordIndex + 1) % heroWords.length;
+
+    heroChangingText.textContent = heroWords[heroWordIndex];
+    heroChangingText.style.animation =
+      "textShine 3s linear infinite, textReveal 0.8s ease";
+  }, 2500);
+}
+
+/* ===== SERVICE CARD MOUSE LIGHT ===== */
+document.querySelectorAll(".service-card").forEach((card) => {
+  card.addEventListener("mousemove", (event) => {
+    const rect = card.getBoundingClientRect();
+
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    card.style.setProperty("--card-mouse-x", `${x}px`);
+    card.style.setProperty("--card-mouse-y", `${y}px`);
+  });
+});

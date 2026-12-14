@@ -789,6 +789,493 @@
         box-shadow: 0 0 18px rgba(37, 211, 102, 0.18);
         transform: translateY(-2px);
       }
+
+      /* =====================================
+   AI TAGS - PREMIUM PORTFOLIO DESIGN
+===================================== */
+
+      /* PAGE BACKGROUND */
+      body {
+        background:
+          radial-gradient(
+            ellipse at 15% 15%,
+            rgba(22, 134, 180, 0.13),
+            transparent 38%
+          ),
+          radial-gradient(
+            ellipse at 85% 55%,
+            rgba(0, 217, 255, 0.08),
+            transparent 40%
+          ),
+          linear-gradient(135deg, #020914, #071a2c 50%, #020914) !important;
+        color: #fff;
+      }
+
+      /* NAVBAR */
+      .portfolio-header {
+        background: rgba(2, 14, 28, 0.88);
+        border: 1px solid rgba(92, 195, 230, 0.2);
+        border-radius: 16px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(18px);
+      }
+
+      .portfolio-logo span {
+        color: #5cc3e6;
+      }
+
+      .portfolio-nav a:hover,
+      .portfolio-nav a.active {
+        color: #5cc3e6;
+        text-shadow: 0 0 12px rgba(92, 195, 230, 0.5);
+      }
+
+      /* HERO */
+      .portfolio-hero {
+        min-height: 620px;
+        background:
+          radial-gradient(
+            ellipse at 75% 30%,
+            rgba(22, 134, 180, 0.22),
+            transparent 40%
+          ),
+          linear-gradient(120deg, #020914, #0b263e, #020914) !important;
+      }
+
+      .portfolio-hero-content {
+        max-width: 760px;
+        background: rgba(7, 26, 44, 0.82);
+        border: 1px solid rgba(92, 195, 230, 0.28);
+        border-radius: 22px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      }
+
+      .portfolio-hero small,
+      .work-heading small {
+        color: #5cc3e6;
+        letter-spacing: 3px;
+      }
+
+      .portfolio-hero h1 span {
+        color: #5cc3e6;
+        text-shadow: 0 0 25px rgba(92, 195, 230, 0.3);
+      }
+
+      .portfolio-hero p {
+        color: #b8cad9;
+      }
+
+      .portfolio-hero-btn {
+        background: linear-gradient(120deg, #1686b4, #5cc3e6);
+        border: none;
+        color: #031522;
+        font-weight: 800;
+      }
+
+      .portfolio-hero-btn:hover {
+        background: #5cc3e6;
+        box-shadow: 0 0 28px rgba(92, 195, 230, 0.4);
+      }
+
+      /* PROJECT SECTION */
+      .portfolio-work {
+        padding: 100px 7%;
+        background: transparent;
+      }
+
+      .work-heading {
+        max-width: 750px;
+      }
+
+      .work-heading h2 {
+        color: #fff;
+      }
+
+      .work-heading h2 span {
+        color: #5cc3e6 !important;
+      }
+
+      .work-heading p {
+        color: #a9bdce;
+      }
+
+      /* CATEGORY FILTERS */
+      .portfolio-filters button {
+        background: #0b2034;
+        border: 1px solid rgba(92, 195, 230, 0.25);
+        color: #c4d5e4;
+        backdrop-filter: none;
+      }
+
+      .portfolio-filters button:hover,
+      .portfolio-filters button.active {
+        background: rgba(22, 134, 180, 0.2);
+        border-color: #5cc3e6;
+        color: #5cc3e6;
+        box-shadow: 0 0 18px rgba(92, 195, 230, 0.16);
+      }
+
+      /* PROJECT GRID */
+      .project-grid {
+        gap: 28px;
+      }
+
+      .project-card {
+        background: linear-gradient(145deg, #102a43, #071a2c);
+        border: 1px solid rgba(92, 195, 230, 0.25);
+        border-radius: 20px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+        backdrop-filter: none;
+        transition: 0.35s ease;
+      }
+
+      .project-card::before {
+        background: linear-gradient(
+          135deg,
+          rgba(92, 195, 230, 0.07),
+          transparent 50%
+        );
+      }
+
+      .project-card:hover {
+        transform: translateY(-8px);
+        border-color: #5cc3e6;
+        box-shadow: 0 18px 40px rgba(22, 134, 180, 0.2);
+      }
+
+      .project-image {
+        height: 300px;
+        background: #071a2c;
+      }
+
+      .project-image img,
+      .project-image video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .project-info {
+        padding: 28px;
+        background: transparent;
+      }
+
+      .project-info small {
+        color: #5cc3e6;
+        letter-spacing: 2px;
+      }
+
+      .project-info h3 {
+        color: #fff;
+        font-size: 22px;
+      }
+
+      .project-info p {
+        color: #b5c9d9;
+        line-height: 1.8;
+      }
+
+      .view-project,
+      .view-details-btn {
+        background: rgba(22, 134, 180, 0.16);
+        border: 1px solid #5cc3e6;
+        border-radius: 30px;
+        color: #5cc3e6;
+        transition: 0.3s ease;
+      }
+
+      .view-project:hover,
+      .view-details-btn:hover {
+        background: #5cc3e6;
+        color: #031522;
+        box-shadow: 0 0 22px rgba(92, 195, 230, 0.3);
+      }
+
+      /* FOOTER */
+      .portfolio-footer {
+        background: linear-gradient(180deg, #071a2c, #020914) !important;
+        border-top: 1px solid rgba(92, 195, 230, 0.2);
+      }
+
+      .footer-glass {
+        background: linear-gradient(145deg, #102a43, #071a2c);
+        border: 1px solid rgba(92, 195, 230, 0.22);
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        backdrop-filter: none;
+      }
+
+      .footer-brand h2 span,
+      .footer-glass h3 {
+        color: #5cc3e6;
+      }
+
+      .footer-brand p,
+      .footer-contact p,
+      .footer-glass a {
+        color: #b5c9d9;
+      }
+
+      .footer-glass a:hover {
+        color: #5cc3e6;
+      }
+
+      /* PROJECT PREVIEW */
+      .project-preview-content {
+        background: linear-gradient(145deg, #102a43, #071a2c);
+        border: 1px solid rgba(92, 195, 230, 0.35);
+        border-radius: 20px;
+      }
+
+      .preview-close {
+        background: #163b56;
+        color: #5cc3e6;
+      }
+
+      #previewTitle {
+        color: #5cc3e6;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 850px) {
+        .portfolio-hero {
+          min-height: 550px;
+        }
+
+        .project-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 600px) {
+        .portfolio-hero {
+          min-height: 500px;
+          padding: 60px 5%;
+        }
+
+        .portfolio-hero-content {
+          padding: 30px 22px;
+        }
+
+        .portfolio-hero h1 {
+          font-size: 43px;
+        }
+
+        .portfolio-work {
+          padding: 70px 5%;
+        }
+
+        .project-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .project-image {
+          height: 240px;
+        }
+
+        .portfolio-filters {
+          gap: 10px;
+        }
+
+        .portfolio-filters button {
+          padding: 11px 16px;
+          font-size: 12px;
+        }
+      }
+
+      /* =================================
+   PORTFOLIO - WEB PAGE COLOUR THEME
+================================= */
+
+      body {
+        background: #f5fbff !important;
+        color: #263b50 !important;
+      }
+
+      /* NAVBAR */
+      .portfolio-header {
+        background: #ffffff !important;
+        border: 1px solid #dcecf5 !important;
+        box-shadow: 0 5px 25px rgba(24, 90, 125, 0.08) !important;
+        backdrop-filter: none !important;
+      }
+
+      .portfolio-logo {
+        color: #102a43 !important;
+      }
+
+      .portfolio-logo span {
+        color: #1686b4 !important;
+      }
+
+      .portfolio-nav a {
+        color: #526d82 !important;
+      }
+
+      .portfolio-nav a.active,
+      .portfolio-nav a:hover {
+        color: #1686b4 !important;
+        text-shadow: none !important;
+      }
+
+      /* HERO */
+      .portfolio-hero {
+        background:
+          radial-gradient(circle at 80% 20%, #d7f2fc, transparent 40%),
+          linear-gradient(135deg, #eaf7fc, #f5fbff) !important;
+      }
+
+      .portfolio-hero::before,
+      .portfolio-hero::after {
+        display: none !important;
+      }
+
+      .portfolio-hero-content {
+        background: rgba(255, 255, 255, 0.9) !important;
+        border: 1px solid #d8edf6 !important;
+        box-shadow: 0 15px 45px rgba(24, 90, 125, 0.1) !important;
+        backdrop-filter: none !important;
+      }
+
+      .portfolio-hero h1 {
+        color: #102a43 !important;
+      }
+
+      .portfolio-hero h1 span {
+        color: #1686b4 !important;
+        text-shadow: none !important;
+      }
+
+      .portfolio-hero small,
+      .work-heading small {
+        color: #1686b4 !important;
+      }
+
+      .portfolio-hero p {
+        color: #6d8295 !important;
+      }
+
+      .portfolio-hero-btn {
+        background: #1686b4 !important;
+        color: #fff !important;
+        border: 1px solid #1686b4 !important;
+      }
+
+      /* PROJECT SECTION */
+      .portfolio-work {
+        background: #f5fbff !important;
+      }
+
+      .work-heading h2 {
+        color: #102a43 !important;
+      }
+
+      .work-heading h2 span {
+        color: #1686b4 !important;
+      }
+
+      .work-heading p {
+        color: #6d8295 !important;
+      }
+
+      /* FILTER BUTTONS */
+      .portfolio-filters button {
+        background: #ffffff !important;
+        color: #526d82 !important;
+        border: 1px solid #d5e8f2 !important;
+        backdrop-filter: none !important;
+        box-shadow: none !important;
+      }
+
+      .portfolio-filters button.active,
+      .portfolio-filters button:hover {
+        background: #1686b4 !important;
+        color: #ffffff !important;
+        border-color: #1686b4 !important;
+      }
+
+      /* PROJECT CARDS */
+      .project-card {
+        background: #ffffff !important;
+        border: 1px solid #dcecf5 !important;
+        box-shadow: 0 15px 40px rgba(24, 90, 125, 0.08) !important;
+        backdrop-filter: none !important;
+      }
+
+      .project-card::before {
+        display: none !important;
+      }
+
+      .project-card:hover {
+        border-color: #5cc3e6 !important;
+        box-shadow: 0 18px 40px rgba(22, 134, 180, 0.15) !important;
+      }
+
+      .project-info {
+        background: #ffffff !important;
+      }
+
+      .project-info small {
+        color: #1686b4 !important;
+      }
+
+      .project-info h3 {
+        color: #102a43 !important;
+      }
+
+      .project-info p {
+        color: #6d8295 !important;
+      }
+
+      .view-project,
+      .view-details-btn {
+        background: #1686b4 !important;
+        color: #ffffff !important;
+        border: 1px solid #1686b4 !important;
+      }
+
+      /* FOOTER */
+      .portfolio-footer {
+        background: #102a43 !important;
+        border-top: 1px solid #dcecf5 !important;
+      }
+
+      .footer-glass {
+        background: #0c2238 !important;
+        border: 1px solid rgba(92, 195, 230, 0.2) !important;
+        backdrop-filter: none !important;
+      }
+
+      .footer-brand h2,
+      .footer-glass h3 {
+        color: #ffffff !important;
+      }
+
+      .footer-brand h2 span {
+        color: #5cc3e6 !important;
+      }
+
+      .footer-brand p,
+      .footer-contact p,
+      .footer-glass a,
+      .footer-bottom {
+        color: #c1d4e3 !important;
+      }
+
+      /* MOBILE */
+      @media (max-width: 600px) {
+        .portfolio-header {
+          background: #ffffff !important;
+        }
+
+        .portfolio-hero {
+          background: linear-gradient(135deg, #eaf7fc, #f5fbff) !important;
+        }
+
+        .portfolio-work {
+          background: #f5fbff !important;
+        }
+      }
     </style>
     <script type="application/ld+json">
       {
@@ -820,7 +1307,7 @@
       </a>
 
       <nav class="portfolio-nav" aria-label="Main navigation">
-        <a href="index.html">Home</a>
+        <a href="index.html#home">Home</a>
         <a href="web-development.html">Web Development</a>
         <a href="digital-marketing.html">Digital Marketing</a>
         <a href="ai-automation.html">AI & Automation</a>
@@ -987,7 +1474,7 @@
 
         <div class="footer-links">
           <h3>Quick Links</h3>
-          <a href="index.html">Home</a>
+          <a href="index.html#home">Home</a>
           <a href="portfolio.html">Portfolio</a>
           <a href="index.html#contact">Contact</a>
         </div>
