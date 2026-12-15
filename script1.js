@@ -199,41 +199,41 @@ async function trackWebsiteVisit() {
     return;
   }
 
-  // ===== OPTIMIZED VISITOR TRACKING =====
-
   // Track only Home page
   const currentPath = window.location.pathname.toLowerCase();
 
   const isHomePage = currentPath === "/" || currentPath.endsWith("/index.html");
 
-  if (isHomePage) {
-    const visitorData = {
-      visitorId: getAnonymousVisitorId(),
-      pagePath: "/",
-      eventType: "PAGE_VIEW",
-    };
+  if (!isHomePage) {
+    return;
+  }
 
-    // Run tracking in background without blocking page rendering
-    const trackVisitor = () => {
-      fetch("https://ai-tags-backend.onrender.com/api/visitors/track", {
+  const visitorData = {
+    visitorId: getAnonymousVisitorId(),
+    pagePath: "/",
+    eventType: "PAGE_VIEW",
+  };
+
+  try {
+    const response = await fetch(
+      "https://ai-tags-backend.onrender.com/api/visitors/track",
+      {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(visitorData),
-        keepalive: true,
-      }).catch((error) => {
-        console.error("Visitor tracking error:", error);
-      });
-    };
+      },
+    );
 
-    if ("requestIdleCallback" in window) {
-      requestIdleCallback(trackVisitor, { timeout: 2000 });
-    } else {
-      setTimeout(trackVisitor, 1000);
+    if (!response.ok) {
+      console.error("Visitor tracking failed:", response.status);
     }
+  } catch (error) {
+    console.error("Visitor tracking error:", error);
   }
 }
+
 /* ===== INTERACTIVE 3D CARD TILT ===== */
 
 document.querySelectorAll(".selection-card").forEach((card) => {
@@ -605,6 +605,15 @@ if (civilBuilding) {
   scene.add(rimLight);
 
   // Resize
+  function resizeBuilding() {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    if (!width || !height) return;
+
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  }
 
   window.addEventListener("resize", resizeBuilding);
   resizeBuilding();
@@ -612,25 +621,10 @@ if (civilBuilding) {
   let targetX = -0.08;
   let targetY = 0;
 
-  let canvasWidth = 1;
-  let canvasHeight = 1;
-
-  function resizeBuilding() {
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-    if (!width || !height) return;
-
-    canvasWidth = width;
-    canvasHeight = height;
-
-    renderer.setSize(width, height, false);
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-  }
-
   canvas.addEventListener("pointermove", (event) => {
-    targetY = (event.offsetX / canvasWidth - 0.5) * 0.55;
-    targetX = (event.offsetY / canvasHeight - 0.5) * 0.22;
+    const rect = canvas.getBoundingClientRect();
+    targetY = ((event.clientX - rect.left) / rect.width - 0.5) * 0.55;
+    targetX = ((event.clientY - rect.top) / rect.height - 0.5) * 0.22;
   });
 
   canvas.addEventListener("pointerleave", () => {
@@ -1066,6 +1060,15 @@ if (civilBuilding) {
   scene.add(cyanLight);
 
   // Resize
+  function resizeLaptop() {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    if (!width || !height) return;
+
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  }
 
   window.addEventListener("resize", resizeLaptop);
   resizeLaptop();
@@ -1073,25 +1076,10 @@ if (civilBuilding) {
   let targetX = -0.1;
   let targetY = 0;
 
-  let laptopCanvasWidth = 1;
-  let laptopCanvasHeight = 1;
-
-  function resizeLaptop() {
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-    if (!width || !height) return;
-
-    laptopCanvasWidth = width;
-    laptopCanvasHeight = height;
-
-    renderer.setSize(width, height, false);
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-  }
-
   canvas.addEventListener("pointermove", (event) => {
-    targetY = (event.offsetX / laptopCanvasWidth - 0.5) * 0.5;
-    targetX = (event.offsetY / laptopCanvasHeight - 0.5) * 0.22;
+    const rect = canvas.getBoundingClientRect();
+    targetY = ((event.clientX - rect.left) / rect.width - 0.5) * 0.5;
+    targetX = ((event.clientY - rect.top) / rect.height - 0.5) * 0.22;
   });
 
   canvas.addEventListener("pointerleave", () => {
@@ -1145,7 +1133,6 @@ if (civilBuilding) {
 
   animateLaptop();
 })();
-
 /* SOFTWARE SERVICE ICON ANIMATION */
 
 document
@@ -1153,29 +1140,24 @@ document
   .forEach((card) => {
     const icon = card.querySelector(".service-icon");
 
-    if (!icon) return;
+    card.addEventListener("mousemove", (event) => {
+      if (!icon) return;
 
-    let cardRect = null;
+      const rect = card.getBoundingClientRect();
 
-    card.addEventListener("pointerenter", () => {
-      cardRect = card.getBoundingClientRect();
-    });
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
 
-    card.addEventListener("pointermove", (event) => {
-      if (!cardRect) return;
-
-      const x = event.clientX - cardRect.left;
-      const y = event.clientY - cardRect.top;
-
-      const rotateY = (x / cardRect.width - 0.5) * 30;
-      const rotateX = (y / cardRect.height - 0.5) * -30;
+      const rotateY = (x / rect.width - 0.5) * 30;
+      const rotateX = (y / rect.height - 0.5) * -30;
 
       icon.style.transform = `translateY(-12px) translateZ(35px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.15)`;
     });
 
-    card.addEventListener("pointerleave", () => {
-      icon.style.transform = "";
-      cardRect = null;
+    card.addEventListener("mouseleave", () => {
+      if (icon) {
+        icon.style.transform = "";
+      }
     });
   });
 
@@ -1199,7 +1181,7 @@ document
     antialias: true,
   });
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setClearColor(0x000000, 0);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -1211,8 +1193,8 @@ document
   const mainLight = new THREE.DirectionalLight(0xfff6ea, 1.65);
   mainLight.position.set(-5, 8, 6);
   mainLight.castShadow = true;
-  mainLight.shadow.mapSize.width = 512;
-  mainLight.shadow.mapSize.height = 512;
+  mainLight.shadow.mapSize.width = 1024;
+  mainLight.shadow.mapSize.height = 1024;
   mainLight.shadow.camera.near = 1;
   mainLight.shadow.camera.far = 24;
   mainLight.shadow.camera.left = -4.5;
@@ -1246,12 +1228,10 @@ document
 
   function createLaptopCodeEditor() {
     const codeCanvas = document.createElement("canvas");
-    codeCanvas.width = 2048;
-    codeCanvas.height = 1152;
+    codeCanvas.width = 3840;
+    codeCanvas.height = 2160; // Sharp 4K CanvasTexture
 
     const ctx = codeCanvas.getContext("2d");
-
-    ctx.scale(2048 / 3840, 1152 / 2160);
 
     const codeLines = [
       [
@@ -1829,104 +1809,84 @@ document
   const laptopLoader = new GLTFLoader();
   laptopLoader.setMeshoptDecoder(MeshoptDecoder);
   laptopLoader.setKTX2Loader(ktx2Loader);
-  const startLaptopModelLoad = () => {
-    laptopLoader.load(
-      "models/laptop.glb",
 
-      function (gltf) {
-        const laptopModel = gltf.scene;
+  laptopLoader.load(
+    "models/laptop.glb",
 
-        const box = new THREE.Box3().setFromObject(laptopModel);
-        const size = box.getSize(new THREE.Vector3());
-        const center = box.getCenter(new THREE.Vector3());
+    function (gltf) {
+      const laptopModel = gltf.scene;
 
-        const maxDimension = Math.max(size.x, size.y, size.z);
-        const scale = 3.5 / maxDimension;
+      const box = new THREE.Box3().setFromObject(laptopModel);
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
 
-        laptopModel.scale.setScalar(scale);
+      const maxDimension = Math.max(size.x, size.y, size.z);
+      const scale = 3.5 / maxDimension;
 
-        laptopModel.position.set(
-          -center.x * scale,
-          -center.y * scale,
-          -center.z * scale,
-        );
+      laptopModel.scale.setScalar(scale);
 
-        laptopGroup.children.forEach((child) => {
-          if (child !== laptopFxGroup) {
-            child.visible = false;
+      laptopModel.position.set(
+        -center.x * scale,
+        -center.y * scale,
+        -center.z * scale,
+      );
+
+      laptopGroup.children.forEach((child) => {
+        if (child !== laptopFxGroup) {
+          child.visible = false;
+        }
+      });
+
+      laptopGroup.add(laptopModel);
+
+      laptopModel.traverse((child) => {
+        if (child.isMesh) {
+          child.castShadow = true;
+          child.receiveShadow = true;
+
+          if (child.name.toLowerCase() === "screen") {
+            ensureScreenUVs(child.geometry);
+
+            child.material = new THREE.MeshStandardMaterial({
+              color: new THREE.Color(0x000000),
+              emissive: new THREE.Color(0xffffff),
+              emissiveMap: codeTexture,
+              emissiveIntensity: 0.92,
+              roughness: 0.92,
+              metalness: 0.0,
+              side: THREE.DoubleSide,
+              transparent: true,
+              opacity: 0,
+              toneMapped: false,
+            });
+
+            laptopScreenMaterial = child.material;
+          } else if (child.material) {
+            child.material = child.material.clone();
+            // Enhance metallic silver chassis appearance while keeping baked keyboard/touchpad detail
+            child.material.color.lerp(new THREE.Color(0xdbe4ef), 0.35);
+            child.material.metalness = Math.max(
+              child.material.metalness || 0.65,
+              0.78,
+            );
+            child.material.roughness = Math.min(
+              child.material.roughness || 0.35,
+              0.28,
+            );
+            child.material.needsUpdate = true;
           }
-        });
+        }
+      });
 
-        laptopGroup.add(laptopModel);
-
-        laptopModel.traverse((child) => {
-          if (child.isMesh) {
-            child.castShadow = true;
-            child.receiveShadow = true;
-
-            if (child.name.toLowerCase() === "screen") {
-              ensureScreenUVs(child.geometry);
-
-              child.material = new THREE.MeshStandardMaterial({
-                color: new THREE.Color(0x000000),
-                emissive: new THREE.Color(0xffffff),
-                emissiveMap: codeTexture,
-                emissiveIntensity: 0.92,
-                roughness: 0.92,
-                metalness: 0.0,
-                side: THREE.DoubleSide,
-                transparent: true,
-                opacity: 0,
-                toneMapped: false,
-              });
-
-              laptopScreenMaterial = child.material;
-            } else if (child.material) {
-              child.material = child.material.clone();
-              // Enhance metallic silver chassis appearance while keeping baked keyboard/touchpad detail
-              child.material.color.lerp(new THREE.Color(0xdbe4ef), 0.35);
-              child.material.metalness = Math.max(
-                child.material.metalness || 0.65,
-                0.78,
-              );
-              child.material.roughness = Math.min(
-                child.material.roughness || 0.35,
-                0.28,
-              );
-              child.material.needsUpdate = true;
-            }
-          }
-        });
-        laptopMaterials = null;
-        previousLaptopOpacity = -1;
-
-        setOpacity(laptopGroup, 0);
-
-        console.log("Realistic laptop model loaded!");
-      },
-
-      undefined,
-
-      function (error) {
-        console.error("Laptop model loading failed:", error);
-      },
-    );
-  };
-
-  const laptopLoadObserver = new IntersectionObserver(
-    (entries, observer) => {
-      if (!entries[0].isIntersecting) return;
-
-      observer.disconnect();
-      startLaptopModelLoad();
+      console.log("Realistic laptop model loaded!");
     },
-    {
-      rootMargin: "600px 0px",
+
+    undefined,
+
+    function (error) {
+      console.error("Laptop model loading failed:", error);
     },
   );
-
-  laptopLoadObserver.observe(section);
-
   // LAPTOP BODY (fallback while GLB loads)
   const laptopBody = new THREE.Mesh(
     new THREE.BoxGeometry(4.7, 0.18, 2.8),
@@ -2015,11 +1975,10 @@ document
   }
 
   // GROUP VISIBILITY - OPTIMIZED
-
   let laptopMaterials = null;
-  let previousLaptopOpacity = -1;
 
   function setOpacity(group, opacity) {
+    // Collect materials only once
     if (!laptopMaterials) {
       laptopMaterials = [];
 
@@ -2036,42 +1995,22 @@ document
           if (material && !materialSet.has(material)) {
             materialSet.add(material);
             laptopMaterials.push(material);
-            material.transparent = true;
           }
         });
       });
     }
 
-    // Update only when opacity meaningfully changes
-    if (Math.abs(previousLaptopOpacity - opacity) < 0.002) return;
-
-    previousLaptopOpacity = opacity;
-
+    // Update cached materials
     laptopMaterials.forEach((material) => {
+      material.transparent = true;
       material.opacity = opacity;
       material.depthWrite = opacity > 0.95;
     });
   }
 
   // RESPONSIVE
-
   const heroSection = canvas.closest(".hero");
   let heroDocumentTop = 0;
-
-  let cachedScrollY = window.scrollY;
-  let cachedWindowWidth = window.innerWidth;
-
-  window.addEventListener(
-    "scroll",
-    () => {
-      cachedScrollY = window.scrollY;
-    },
-    { passive: true },
-  );
-
-  window.addEventListener("resize", () => {
-    cachedWindowWidth = window.innerWidth;
-  });
 
   function updateHeroMetrics() {
     if (!heroSection) return;
@@ -2079,13 +2018,12 @@ document
     const rect = heroSection.getBoundingClientRect();
     heroDocumentTop = rect.top + window.scrollY;
   }
-
   function resizeScene() {
-    // Layout measurements first — before changing canvas size
-    updateExperienceMetrics();
-
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
+
+    console.log("Canvas:", width, height);
+    console.log("Camera aspect:", width / height);
 
     if (!width || !height) return;
 
@@ -2093,6 +2031,7 @@ document
 
     camera.aspect = width / height;
 
+    // RESPONSIVE CAMERA SETTINGS
     if (width <= 480) {
       camera.fov = 48;
       camera.position.set(0, 0, 12);
@@ -2109,8 +2048,8 @@ document
 
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
+    updateExperienceMetrics();
   }
-
   window.addEventListener("resize", resizeScene);
   resizeScene();
 
@@ -2133,9 +2072,10 @@ document
   experienceObserver.observe(section);
   const sceneTitle = document.getElementById("sceneTitle");
   const sceneDescription = document.getElementById("sceneDescription");
-
   if (sceneTitle) {
     sceneTitle.textContent = "ENGINEERING THE DIGITAL FUTURE";
+    sceneTitle.style.color = "#00D9FF";
+    sceneTitle.style.textShadow = "0 0 15px rgba(0, 217, 255, 0.5)";
   }
 
   if (sceneDescription) {
@@ -2206,18 +2146,16 @@ document
 
   console.log("AI TAGS laptop experience loaded");
 })();
-/* ===== AI TAGS - REALISTIC HERO EARTH ===== */
+
+/* ===== AI TAGS - PREMIUM CINEMATIC HERO EARTH ===== */
 (function () {
   const canvas = document.getElementById("heroBuildingCanvas");
 
-  if (!canvas || !window.THREE) {
-    return;
-  }
+  if (!canvas || !window.THREE) return;
 
   const scene = new THREE.Scene();
 
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-
   camera.position.set(0, 0, 19);
   camera.lookAt(0, 0, 0);
 
@@ -2227,7 +2165,7 @@ document
     antialias: true,
   });
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setClearColor(0x000000, 0);
 
   if ("outputEncoding" in renderer) {
@@ -2238,136 +2176,83 @@ document
   const earthGroup = new THREE.Group();
   earthGroup.position.set(4.5, -1.2, 0);
   scene.add(earthGroup);
-  earthGroup.renderOrder = 1;
-  // ===== CINEMATIC EARTH CENTER TEXT =====
 
-  const earthWordNames = [
-    "BUILD",
-    "INNOVATE",
-    "DESIGN",
-    "TECHNOLOGY",
-    "SOFTWARE",
-    "FUTURE",
-  ];
-
-  const wordCanvas = document.createElement("canvas");
-  wordCanvas.width = 1024;
-  wordCanvas.height = 256;
-
-  const wordContext = wordCanvas.getContext("2d");
-
-  const wordTexture = new THREE.CanvasTexture(wordCanvas);
-
-  const wordMaterial = new THREE.SpriteMaterial({
-    map: wordTexture,
-    transparent: true,
-    opacity: 0,
-    depthWrite: false,
-    depthTest: false,
-  });
-
-  const centerWord = new THREE.Sprite(wordMaterial);
-
-  centerWord.position.set(0, 0, 3.4);
-  centerWord.scale.set(5.5, 1.4, 1);
-
-  earthGroup.add(centerWord);
-  function drawEarthWord(name) {
-    wordContext.clearRect(0, 0, 1024, 256);
-
-    wordContext.font = "bold 115px Arial";
-    wordContext.textAlign = "center";
-    wordContext.textBaseline = "middle";
-
-    // Strong cyan outer glow
-    wordContext.shadowColor = "#00dfff";
-    wordContext.shadowBlur = 55;
-
-    // Bright white-cyan text
-    wordContext.fillStyle = "#ffffff";
-    wordContext.fillText(name, 512, 128);
-
-    // Second glow layer
-    wordContext.shadowColor = "#00bfff";
-    wordContext.shadowBlur = 25;
-    wordContext.fillStyle = "#baf7ff";
-    wordContext.fillText(name, 512, 128);
-
-    wordTexture.needsUpdate = true;
-  }
-
-  let activeWordIndex = 0;
-  let wordChangeTime = 0;
-
-  drawEarthWord(earthWordNames[0]);
-
-  // TEXTURES
+  // TEXTURE LOADER
   const loader = new THREE.TextureLoader();
 
-  let loadedTextures = 0;
+  let completedTextures = 0;
   const totalTextures = 3;
 
-  function onTextureLoaded() {
-    loadedTextures++;
+  function onTextureComplete() {
+    completedTextures++;
 
-    if (loadedTextures === totalTextures) {
+    if (completedTextures === totalTextures) {
       earthGroup.visible = true;
     }
   }
 
   const earthTexture = loader.load(
     "https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg",
-    onTextureLoaded,
+    onTextureComplete,
+    undefined,
+    onTextureComplete,
   );
 
   const normalTexture = loader.load(
     "https://threejs.org/examples/textures/planets/earth_normal_2048.jpg",
-    onTextureLoaded,
+    onTextureComplete,
+    undefined,
+    onTextureComplete,
   );
 
   const cloudTexture = loader.load(
     "https://threejs.org/examples/textures/planets/earth_clouds_1024.png",
-    onTextureLoaded,
+    onTextureComplete,
+    undefined,
+    () => {
+      clouds.visible = false;
+      onTextureComplete();
+    },
   );
 
-  earthTexture.colorSpace = THREE.SRGBColorSpace;
-  cloudTexture.colorSpace = THREE.SRGBColorSpace;
+  earthTexture.encoding = THREE.sRGBEncoding;
+  cloudTexture.encoding = THREE.sRGBEncoding;
 
-  // EARTH
+  // EARTH SURFACE
   const earth = new THREE.Mesh(
-    new THREE.SphereGeometry(3.25, 96, 96),
+    new THREE.SphereGeometry(3.25, 128, 128),
     new THREE.MeshPhongMaterial({
       map: earthTexture,
       normalMap: normalTexture,
-      shininess: 20,
+      color: 0xffffff,
+      shininess: 28,
+      specular: 0x263f65,
     }),
   );
 
   earthGroup.add(earth);
 
-  // CLOUDS
+  // CLOUD LAYER
   const clouds = new THREE.Mesh(
-    new THREE.SphereGeometry(3.28, 96, 96),
+    new THREE.SphereGeometry(3.29, 128, 128),
     new THREE.MeshLambertMaterial({
       map: cloudTexture,
+      color: 0xffffff,
       transparent: true,
-      opacity: 0.35,
+      opacity: 0.38,
       depthWrite: false,
     }),
   );
 
   earthGroup.add(clouds);
 
-  // Hide until all textures load
-  earthGroup.visible = false;
-
-  // ===== PREMIUM BLUE EARTH ATMOSPHERE =====
+  // ATMOSPHERE - INNER GLOW
   const atmosphere = new THREE.Mesh(
-    new THREE.SphereGeometry(3.58, 96, 96),
+    new THREE.SphereGeometry(3.48, 96, 96),
     new THREE.MeshBasicMaterial({
-      color: 0x168cff,
+      color: 0x20bfff,
       transparent: true,
-      opacity: 0.24,
+      opacity: 0.22,
       side: THREE.BackSide,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
@@ -2376,63 +2261,105 @@ document
 
   earthGroup.add(atmosphere);
 
+  // ATMOSPHERE - OUTER BLUE HALO
+  const outerAtmosphere = new THREE.Mesh(
+    new THREE.SphereGeometry(3.68, 96, 96),
+    new THREE.MeshBasicMaterial({
+      color: 0x087dff,
+      transparent: true,
+      opacity: 0.1,
+      side: THREE.BackSide,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    }),
+  );
+
+  earthGroup.add(outerAtmosphere);
+
+  earthGroup.visible = false;
+
+  // RESPONSIVE POSITION
+  // Tablets held upright (e.g. 820x1180, 1024x1408) use the same stacked
+  // layout as phones: Earth on top, text below. Otherwise the Earth is
+  // pushed off the right edge of the narrow screen.
+  function isStackedTablet() {
+    return (
+      window.innerWidth > 768 &&
+      window.innerWidth <= 1100 &&
+      window.innerHeight > window.innerWidth
+    );
+  }
+
+  // Remembers where the layout wants the Earth (set by adjustEarthForMobile)
+  let earthBaseX = 4.5;
+
   function adjustEarthForMobile() {
     const width = window.innerWidth;
 
-    if (width <= 480) {
-      earthGroup.position.set(0, 2.8, 0);
+    if (width <= 400) {
+      earthGroup.position.set(0, 3.5, 0);
+    } else if (width <= 480) {
+      earthGroup.position.set(0, 3.4, 0);
     } else if (width <= 768) {
-      earthGroup.position.set(1.5, -1, 0);
+      earthGroup.position.set(0, 3.0, 0);
+    } else if (isStackedTablet()) {
+      earthGroup.position.set(0, 2.8, 0);
     } else if (width <= 1100) {
-      earthGroup.position.set(0.5, -1.2, 0);
+      earthGroup.position.set(3.8, -0.5, 0);
     } else {
       earthGroup.position.set(4.5, -1.2, 0);
     }
+
+    earthBaseX = earthGroup.position.x;
   }
 
   adjustEarthForMobile();
   window.addEventListener("resize", adjustEarthForMobile);
 
-  // SUBTLE ORBIT RINGS
+  // ORBIT RING 1
   const ring1 = new THREE.Mesh(
-    new THREE.TorusGeometry(4.15, 0.012, 8, 160),
+    new THREE.TorusGeometry(4.15, 0.012, 8, 180),
     new THREE.MeshBasicMaterial({
-      color: 0x00d9ff,
+      color: 0x16caff,
       transparent: true,
-      opacity: 0.45,
+      opacity: 0.48,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
     }),
   );
 
   ring1.rotation.set(1.1, 0.3, 0.25);
   earthGroup.add(ring1);
 
+  // ORBIT RING 2
   const ring2 = new THREE.Mesh(
-    new THREE.TorusGeometry(4.4, 0.009, 8, 160),
+    new THREE.TorusGeometry(4.4, 0.009, 8, 180),
     new THREE.MeshBasicMaterial({
-      color: 0x9875ff,
+      color: 0x777bff,
       transparent: true,
       opacity: 0.35,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
     }),
   );
 
   ring2.rotation.set(0.4, 1, 0.7);
   earthGroup.add(ring2);
 
-  // LIGHTING
-  scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+  // CINEMATIC LIGHTING
+  scene.add(new THREE.AmbientLight(0xc5e5ff, 0.65));
 
-  // CINEMATIC SUNLIGHT
-  const sunlight = new THREE.DirectionalLight(0xffffff, 3.2);
-  sunlight.position.set(-4, 5, 8);
-  scene.add(sunlight);
-  const blueLight = new THREE.PointLight(0x008cff, 35, 18);
-  blueLight.position.set(-5, 2, 3);
-  scene.add(blueLight);
+  const heroSunlight = new THREE.DirectionalLight(0xffffff, 2.8);
+  heroSunlight.position.set(-5, 4, 7);
+  scene.add(heroSunlight);
 
-  // WARM CINEMATIC CIVIL LIGHT
-  const warmLight = new THREE.PointLight(0xffa45c, 0, 22);
-  warmLight.position.set(4, 3, 5);
-  scene.add(warmLight);
+  const heroBlueLight = new THREE.PointLight(0x168cff, 28, 20);
+  heroBlueLight.position.set(4, -2, 5);
+  scene.add(heroBlueLight);
+
+  const rimLight = new THREE.PointLight(0x00dfff, 18, 16);
+  rimLight.position.set(5, 3, -4);
+  scene.add(rimLight);
 
   // SPACE PARTICLES
   const positions = [];
@@ -2455,15 +2382,18 @@ document
   const particles = new THREE.Points(
     particleGeometry,
     new THREE.PointsMaterial({
-      color: 0x75dfff,
+      color: 0x40caff,
       size: 0.035,
       transparent: true,
-      opacity: 0.7,
+      opacity: 0.55,
       depthWrite: false,
+      sizeAttenuation: true,
     }),
   );
 
   scene.add(particles);
+
+  // HERO SCROLL METRICS
   const heroSection = canvas.closest(".hero");
   let heroDocumentTop = 0;
 
@@ -2473,6 +2403,8 @@ document
     const rect = heroSection.getBoundingClientRect();
     heroDocumentTop = rect.top + window.scrollY;
   }
+
+  // RESPONSIVE CAMERA
   function resizeEarth() {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
@@ -2498,6 +2430,7 @@ document
 
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
+
     updateHeroMetrics();
   }
 
@@ -2508,30 +2441,20 @@ document
   let mouseX = 0;
   let mouseY = 0;
 
-  window.addEventListener("mousemove", (event) => {
-    mouseX = (event.clientX / window.innerWidth - 0.5) * 0.18;
-    mouseY = (event.clientY / window.innerHeight - 0.5) * 0.12;
-  });
-
-  // ANIMATION
-  let time = 0;
-
-  let earthAnimationId = null;
-  let earthVisible = false;
-  let cachedScrollY = window.scrollY;
-  let cachedWindowWidth = window.innerWidth;
-
   window.addEventListener(
-    "scroll",
-    () => {
-      cachedScrollY = window.scrollY;
+    "mousemove",
+    (event) => {
+      mouseX = (event.clientX / window.innerWidth - 0.5) * 0.18;
+      mouseY = (event.clientY / window.innerHeight - 0.5) * 0.12;
     },
     { passive: true },
   );
 
-  window.addEventListener("resize", () => {
-    cachedWindowWidth = window.innerWidth;
-  });
+  // ANIMATION
+  let time = 0;
+  let earthAnimationId = null;
+  let earthVisible = false;
+
   function animateEarthHero() {
     if (!earthVisible) {
       earthAnimationId = null;
@@ -2542,81 +2465,77 @@ document
 
     time += 0.003;
 
-    // ===== SMOOTH CINEMATIC WORD CHANGING =====
-
-    wordChangeTime += 0.016;
-
-    const cycleDuration = 3.2;
-
-    const currentCycle = Math.floor(wordChangeTime / cycleDuration);
-    const localTime = wordChangeTime % cycleDuration;
-
-    const nextWordIndex = currentCycle % earthWordNames.length;
-
-    if (nextWordIndex !== activeWordIndex) {
-      activeWordIndex = nextWordIndex;
-      drawEarthWord(earthWordNames[activeWordIndex]);
-    }
-
-    const wordFadeIn = THREE.MathUtils.smoothstep(localTime, 0, 0.45);
-
-    const wordFadeOut = 1 - THREE.MathUtils.smoothstep(localTime, 2.65, 3.1);
-
-    const wordBaseOpacity = wordFadeIn * wordFadeOut;
-
-    wordMaterial.opacity = wordBaseOpacity;
-
-    centerWord.scale.set(
-      5.5 + Math.sin(localTime * 2) * 0.08,
-      1.4 + Math.sin(localTime * 2) * 0.02,
-      1,
-    );
-
-    // SCROLL ZOOM OUT TRANSITION
+    // SCROLL ZOOM OUT
     const exitProgress = THREE.MathUtils.clamp(
-      (cachedScrollY - heroDocumentTop) / (window.innerHeight * 0.8),
+      (window.scrollY - heroDocumentTop) / (window.innerHeight * 0.8),
       0,
       1,
     );
 
     const earthScale = 1.3 - exitProgress * 0.35;
+
     const responsiveScale =
-      cachedWindowWidth <= 480
-        ? 0.45
-        : cachedWindowWidth <= 768
-          ? 0.55
-          : cachedWindowWidth <= 1100
-            ? 0.55
-            : 1;
+      window.innerWidth <= 400
+        ? 0.5
+        : window.innerWidth <= 480
+          ? 0.6
+          : window.innerWidth <= 768
+            ? 0.8
+            : isStackedTablet()
+              ? 0.8
+              : window.innerWidth <= 1100
+                ? 0.95
+                : 1;
 
-    earthGroup.scale.setScalar(responsiveScale * earthScale);
+    // Keep the whole Earth (and its rings) inside the canvas for ANY
+    // screen shape, e.g. 320x1440 phones or square 1440x1440 windows.
+    const halfWidth =
+      Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) *
+      camera.position.z *
+      camera.aspect;
+    const fitX = earthBaseX > 0 ? Math.min(earthBaseX, halfWidth * 0.44) : 0;
+    earthGroup.position.x = fitX;
+    const maxScale = (halfWidth * 0.96 - Math.abs(fitX)) / 4.4;
 
-    // EARTH FADE OUT
+    earthGroup.scale.setScalar(
+      Math.max(0.2, Math.min(responsiveScale * earthScale, maxScale)),
+    );
+
+    // EARTH FADE
     const fadeOpacity = 1 - exitProgress;
-
-    // FADE CENTER TEXT WITH EARTH
-    centerWord.material.opacity = wordBaseOpacity * fadeOpacity;
 
     earth.material.transparent = true;
     earth.material.opacity = fadeOpacity;
 
-    clouds.material.opacity = 0.35 * fadeOpacity;
-    atmosphere.material.opacity = 0.24 * fadeOpacity;
+    clouds.material.opacity = 0.38 * fadeOpacity;
+    atmosphere.material.opacity = 0.22 * fadeOpacity;
+    outerAtmosphere.material.opacity = 0.1 * fadeOpacity;
 
-    ring1.material.opacity = 0.45 * fadeOpacity;
+    ring1.material.opacity = 0.48 * fadeOpacity;
     ring2.material.opacity = 0.35 * fadeOpacity;
 
-    particles.material.opacity = 0.7 * fadeOpacity;
+    particles.material.opacity = 0.55 * fadeOpacity;
+
+    // NATURAL ROTATION
     earth.rotation.y += 0.00025;
-    clouds.rotation.y += 0.00032;
+    clouds.rotation.y += 0.00034;
+
+    // ORBIT MOVEMENT
     ring1.rotation.z += 0.0008;
     ring2.rotation.z -= 0.0006;
 
+    // SUBTLE MOUSE PARALLAX
+    earthGroup.rotation.y += (mouseX - earthGroup.rotation.y) * 0.008;
+    earthGroup.rotation.x += (mouseY - earthGroup.rotation.x) * 0.008;
+
+    // SOFT PARTICLE MOVEMENT
     particles.rotation.y += 0.0003;
+    particles.rotation.x = Math.sin(time * 0.3) * 0.015;
 
     renderer.render(scene, camera);
   }
 
+  // START / STOP WHEN HERO IS VISIBLE
   const earthObserver = new IntersectionObserver(
     (entries) => {
       earthVisible = entries[0].isIntersecting;
@@ -2630,17 +2549,17 @@ document
 
   earthObserver.observe(heroSection || canvas);
 
-  console.log("AI TAGS realistic Hero Earth loaded");
+  console.log("AI TAGS Premium Cinematic Earth loaded");
 })();
 
-// ===== AI TAGS PARTICLE LOGO INTRO =====
+// ===== AI TAGS LIGHTWEIGHT CINEMATIC LOGO INTRO =====
 (function () {
   const intro = document.getElementById("logoIntro");
   const canvas = document.getElementById("logoParticles");
+  const logo = intro?.querySelector(".intro-logo");
 
-  if (!intro || !canvas) return;
+  if (!intro || !canvas || !logo) return;
 
-  // Skip intro when coming from Portfolio
   if (location.hash === "#home") {
     sessionStorage.setItem("aitagsLogoIntroPlayed", "yes");
   }
@@ -2653,109 +2572,221 @@ document
 
   sessionStorage.setItem("aitagsLogoIntroPlayed", "yes");
 
-  // Keep the remaining existing particle animation code below this line
-
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext("2d", { alpha: true });
 
   if (!ctx) {
     intro.style.display = "none";
-    document.body.style.overflow = "";
     return;
   }
 
-  let width, height;
+  let width = 0;
+  let height = 0;
   let particles = [];
-  let animationFrame;
+  let animationFrame = null;
+  let wordTimer = null;
+  let finishTimer = null;
+  let resizeTimer = null;
+  let running = true;
+
+  const words = ["INNOVATION", "TECHNOLOGY", "CREATIVITY", "DIGITAL FUTURE"];
+
+  let wordIndex = 0;
 
   document.body.style.overflow = "hidden";
 
-  function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
+  logo.innerHTML = `
+    <div class="intro-word-stage" aria-live="polite">
+      <span class="intro-word-kicker">AI TAGS INNOVATION</span>
+      <strong class="intro-changing-word">INNOVATION</strong>
+      <span class="intro-word-line">BUILDING THE DIGITAL FUTURE</span>
+    </div>
+  `;
 
+  const wordStage = logo.querySelector(".intro-word-stage");
+  const changingWord = logo.querySelector(".intro-changing-word");
+
+  function createParticles() {
     const offscreen = document.createElement("canvas");
+
     offscreen.width = width;
     offscreen.height = height;
 
-    const octx = offscreen.getContext("2d");
+    const octx = offscreen.getContext("2d", {
+      willReadFrequently: true,
+    });
 
-    octx.fillStyle = "#ffffff";
+    if (!octx) return [];
+
+    octx.fillStyle = "#102a43";
     octx.textAlign = "center";
     octx.textBaseline = "middle";
 
     const mainSize = Math.min(width * 0.13, 110);
-    octx.font = `900 ${mainSize}px Arial`;
-    octx.fillText("AI TAGS", width / 2, height / 2 - 35);
 
-    octx.font = `bold ${Math.min(width * 0.045, 34)}px Arial`;
+    octx.font = `900 ${mainSize}px Arial`;
+    octx.fillText("AI TAGS", width / 2, height / 2 - 30);
+
+    octx.font = `800 ${Math.min(width * 0.045, 34)}px Arial`;
     octx.fillText("INNOVATION", width / 2, height / 2 + 45);
 
     const pixels = octx.getImageData(0, 0, width, height).data;
-    const gap = width < 600 ? 5 : 6;
+
+    const gap = width < 600 ? 11 : 13;
     const targets = [];
 
     for (let y = 0; y < height; y += gap) {
       for (let x = 0; x < width; x += gap) {
-        const index = (y * width + x) * 4;
+        const index = (y * width + x) * 4 + 3;
 
-        if (pixels[index + 3] > 128) {
+        if (pixels[index] > 128) {
           targets.push({ x, y });
         }
       }
     }
+
+    const maxParticles = width < 600 ? 350 : 550;
+
+    if (targets.length > maxParticles) {
+      const step = targets.length / maxParticles;
+
+      return Array.from(
+        { length: maxParticles },
+        (_, i) => targets[Math.floor(i * step)],
+      );
+    }
+
+    return targets;
+  }
+
+  function resize() {
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.2);
+
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+    const targets = createParticles();
 
     particles = targets.map((target) => ({
       x: Math.random() * width,
       y: Math.random() * height,
       targetX: target.x,
       targetY: target.y,
-      size: Math.random() * 1.8 + 0.7,
-      speed: Math.random() * 0.035 + 0.025,
+      size: Math.random() * 1.1 + 0.7,
     }));
   }
 
   function animate() {
+    if (!running) return;
+
     ctx.clearRect(0, 0, width, height);
 
-    ctx.save();
+    ctx.beginPath();
 
-    ctx.fillStyle = "#00c8ff";
-    ctx.shadowBlur = 8;
-    ctx.shadowColor = "#00c8ff";
+    for (const p of particles) {
+      p.x += (p.targetX - p.x) * 0.075;
+      p.y += (p.targetY - p.y) * 0.075;
 
-    particles.forEach((p) => {
-      p.x += (p.targetX - p.x) * p.speed;
-      p.y += (p.targetY - p.y) * p.speed;
-
-      ctx.beginPath();
+      ctx.moveTo(p.x + p.size, p.y);
       ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      ctx.fill();
-    });
+    }
 
-    ctx.restore();
+    ctx.fillStyle = "#1687b8";
+    ctx.fill();
 
-    ctx.shadowBlur = 0;
     animationFrame = requestAnimationFrame(animate);
+  }
+
+  function stopParticles() {
+    running = false;
+
+    if (animationFrame !== null) {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = null;
+    }
+  }
+
+  function showNextWord() {
+    changingWord.classList.remove("is-visible");
+
+    setTimeout(() => {
+      wordIndex = (wordIndex + 1) % words.length;
+
+      changingWord.textContent = words[wordIndex];
+      changingWord.classList.add("is-visible");
+    }, 180);
+  }
+
+  function handleResize() {
+    clearTimeout(resizeTimer);
+
+    resizeTimer = setTimeout(() => {
+      if (!running) return;
+      resize();
+    }, 200);
   }
 
   resize();
   animate();
 
-  console.log("Particle count:", particles.length);
-  console.log("Canvas context:", ctx);
+  window.addEventListener("resize", handleResize, {
+    passive: true,
+  });
 
-  window.addEventListener("resize", resize);
-
+  // Particle logo assembly
   setTimeout(() => {
+    canvas.classList.add("intro-particles-fade");
+
+    wordStage.classList.add("is-active");
+    changingWord.classList.add("is-visible");
+
+    // Stop particle rendering completely.
+    setTimeout(stopParticles, 500);
+
+    wordTimer = setInterval(showNextWord, 1100);
+  }, 1200);
+
+  // Finish intro
+  finishTimer = setTimeout(() => {
+    clearInterval(wordTimer);
+
     intro.classList.add("hide");
 
     setTimeout(() => {
       intro.style.display = "none";
       document.body.style.overflow = "";
-      cancelAnimationFrame(animationFrame);
-      window.removeEventListener("resize", resize);
-    }, 1600);
-  }, 2000);
+
+      stopParticles();
+
+      window.removeEventListener("resize", handleResize);
+      clearTimeout(resizeTimer);
+    }, 900);
+  }, 4800);
+
+  // Prevent scroll lock if tab visibility changes.
+  document.addEventListener("visibilitychange", function onVisibility() {
+    if (
+      document.visibilityState === "visible" &&
+      intro.classList.contains("hide")
+    ) {
+      clearInterval(wordTimer);
+      clearTimeout(finishTimer);
+
+      intro.style.display = "none";
+      document.body.style.overflow = "";
+
+      stopParticles();
+
+      document.removeEventListener("visibilitychange", onVisibility);
+    }
+  });
 })();
 
 // ===== RESPONSIVE NAVBAR, SMOOTH SCROLL & ACTIVE SECTION UNDERLINE =====
@@ -2836,15 +2867,10 @@ document
     });
   }
 
-  let cachedSections = [];
-  let cachedHeaderHeight = header.offsetHeight;
+  function updateNavbarOnScroll() {
+    header.classList.toggle("is-scrolled", window.scrollY > 30);
 
-  let cachedScrollHeight = document.documentElement.scrollHeight;
-
-  function refreshNavbarMetrics() {
-    cachedHeaderHeight = header.offsetHeight;
-
-    cachedSections = Object.entries(sectionTargets)
+    const sections = Object.entries(sectionTargets)
       .filter(([, el]) => Boolean(el))
       .map(([key, el]) => ({
         key,
@@ -2852,63 +2878,43 @@ document
       }))
       .sort((a, b) => a.top - b.top);
 
-    cachedScrollHeight = document.documentElement.scrollHeight;
+    if (!sections.length) return;
 
-    updateNavbarOnScroll();
-  }
+    const scrollMarker = window.scrollY + header.offsetHeight + 120;
+    let currentKey = sections[0].key;
 
-  function updateNavbarOnScroll() {
-    const scrollY = window.scrollY;
-    const scrollMarker = scrollY + cachedHeaderHeight + 120;
-
-    header.classList.toggle("is-scrolled", scrollY > 30);
-
-    if (!cachedSections.length) return;
-
-    let currentKey = cachedSections[0].key;
-
-    for (const section of cachedSections) {
+    for (const section of sections) {
       if (scrollMarker >= section.top) {
         currentKey = section.key;
       }
     }
 
-    if (window.innerHeight + scrollY >= cachedScrollHeight - 40) {
-      currentKey = cachedSections[cachedSections.length - 1].key;
+    if (
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 40
+    ) {
+      currentKey = sections[sections.length - 1].key;
     }
 
     setActiveLink(currentKey);
   }
-  let ticking = false;
 
+  let ticking = false;
   window.addEventListener(
     "scroll",
     () => {
-      if (ticking) return;
-
-      ticking = true;
-
-      requestAnimationFrame(() => {
-        updateNavbarOnScroll();
-        ticking = false;
-      });
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          updateNavbarOnScroll();
+          ticking = false;
+        });
+        ticking = true;
+      }
     },
     { passive: true },
   );
 
-  let navbarResizeFrame = null;
-
-  window.addEventListener("resize", () => {
-    cancelAnimationFrame(navbarResizeFrame);
-
-    navbarResizeFrame = requestAnimationFrame(refreshNavbarMetrics);
-  });
-
-  window.addEventListener("load", refreshNavbarMetrics, {
-    once: true,
-  });
-
-  refreshNavbarMetrics();
+  updateNavbarOnScroll();
 })();
 /* ===== CINEMATIC SCROLL REVEAL ===== */
 (function () {
@@ -2935,50 +2941,32 @@ document
 
   sections.forEach((section) => observer.observe(section));
 })();
-
 /* ===== OPTIMIZED 3D SCROLL PARALLAX ===== */
 (function () {
   const scenes = [
     {
       canvas: document.getElementById("civilBuildingCanvas"),
       container: document.querySelector(".civil-3d-container"),
-      top: 0,
-      height: 0,
     },
     {
       canvas: document.getElementById("softwareLaptopCanvas"),
       container: document.querySelector(".software-3d-container"),
-      top: 0,
-      height: 0,
     },
   ];
 
-  function refreshSceneMetrics() {
-    scenes.forEach((scene) => {
-      if (!scene.canvas || !scene.container) return;
-
-      const rect = scene.container.getBoundingClientRect();
-
-      scene.top = rect.top + window.scrollY;
-      scene.height = rect.height;
-    });
-  }
-
   function updateScrollParallax() {
-    const scrollY = window.scrollY;
-    const vh = window.innerHeight;
+    scenes.forEach(({ canvas, container }) => {
+      if (!canvas || !container) return;
 
-    scenes.forEach((scene) => {
-      if (!scene.canvas || !scene.container) return;
-
-      const sectionTop = scene.top - scrollY;
+      const rect = container.getBoundingClientRect();
+      const vh = window.innerHeight;
 
       const progress = Math.max(
         -1,
-        Math.min(1, (vh * 0.5 - (sectionTop + scene.height * 0.5)) / vh),
+        Math.min(1, (vh * 0.5 - (rect.top + rect.height * 0.5)) / vh),
       );
 
-      scene.canvas.style.transform = `translateY(${progress * -16}px) scale(${1 + Math.abs(progress) * 0.025})`;
+      canvas.style.transform = `translateY(${progress * -16}px) scale(${1 + Math.abs(progress) * 0.025})`;
     });
   }
 
@@ -2995,28 +2983,11 @@ document
     });
   }
 
-  window.addEventListener("scroll", requestUpdate, {
-    passive: true,
-  });
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate);
 
-  window.addEventListener("resize", () => {
-    refreshSceneMetrics();
-    requestUpdate();
-  });
-
-  window.addEventListener(
-    "load",
-    () => {
-      refreshSceneMetrics();
-      requestUpdate();
-    },
-    { once: true },
-  );
-
-  refreshSceneMetrics();
   updateScrollParallax();
 })();
-
 /* ===== GLOBAL SCROLL PROGRESS + BACK TO TOP ===== */
 
 (function () {
@@ -3026,46 +2997,29 @@ document
   if (!progress || !topButton) return;
 
   let ticking = false;
-  let cachedScrollable = 0;
-
-  function refreshScrollMetrics() {
-    cachedScrollable =
-      document.documentElement.scrollHeight - window.innerHeight;
-  }
 
   function updateScroll() {
-    const percentage =
-      cachedScrollable > 0 ? (window.scrollY / cachedScrollable) * 100 : 0;
+    const scrollable =
+      document.documentElement.scrollHeight - window.innerHeight;
+
+    const percentage = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
 
     progress.style.width = percentage + "%";
+
     topButton.classList.toggle("visible", window.scrollY > 400);
 
     ticking = false;
   }
 
-  function requestScrollUpdate() {
-    if (ticking) return;
-
-    ticking = true;
-    requestAnimationFrame(updateScroll);
-  }
-
-  window.addEventListener("scroll", requestScrollUpdate, {
-    passive: true,
-  });
-
-  window.addEventListener("resize", () => {
-    refreshScrollMetrics();
-    requestScrollUpdate();
-  });
-
   window.addEventListener(
-    "load",
+    "scroll",
     () => {
-      refreshScrollMetrics();
-      requestScrollUpdate();
+      if (!ticking) {
+        requestAnimationFrame(updateScroll);
+        ticking = true;
+      }
     },
-    { once: true },
+    { passive: true },
   );
 
   topButton.addEventListener("click", () => {
@@ -3075,7 +3029,6 @@ document
     });
   });
 
-  refreshScrollMetrics();
   updateScroll();
 })();
 /* ===== SCROLL REVEAL OBSERVER ===== */
@@ -3124,3 +3077,41 @@ if (window.matchMedia("(pointer: fine)").matches) {
     { passive: true },
   );
 }
+
+const heroWords = [
+  "INNOVATION",
+  "TECHNOLOGY",
+  "CREATIVITY",
+  "DIGITAL FUTURE",
+  "NEW POSSIBILITIES",
+];
+
+let heroWordIndex = 0;
+
+const heroChangingText = document.getElementById("heroChangingText");
+
+if (heroChangingText) {
+  setInterval(() => {
+    heroChangingText.style.animation = "none";
+    heroChangingText.offsetHeight;
+
+    heroWordIndex = (heroWordIndex + 1) % heroWords.length;
+
+    heroChangingText.textContent = heroWords[heroWordIndex];
+    heroChangingText.style.animation =
+      "textShine 3s linear infinite, textReveal 0.8s ease";
+  }, 2500);
+}
+
+/* ===== SERVICE CARD MOUSE LIGHT ===== */
+document.querySelectorAll(".service-card").forEach((card) => {
+  card.addEventListener("mousemove", (event) => {
+    const rect = card.getBoundingClientRect();
+
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    card.style.setProperty("--card-mouse-x", `${x}px`);
+    card.style.setProperty("--card-mouse-y", `${y}px`);
+  });
+});

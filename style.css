@@ -14211,3 +14211,18 @@ body.home-page .hero::after {
     min-height: clamp(660px, 100svh, 1000px) !important;
   }
 }
+
+/* ==========================================================
+   PERFORMANCE: stop endless full-page background repaints
+   Lighthouse showed "backgroundMove" (body) and "heroBackgroundMove" (hero)
+   animating background-position forever. That cannot run on the GPU, so the
+   whole page was repainted every frame (98s of main-thread work in the test).
+   The light glacier backgrounds are static, so these animations did nothing
+   visible anyway.
+========================================================== */
+body.home-page,
+body.home-page .hero,
+body.home-page .hero-universe,
+.home-page .hero {
+  animation: none !important;
+}
