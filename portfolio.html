@@ -1297,6 +1297,7 @@
         }
       }
     </script>
+      <link rel="stylesheet" href="features.css" />
   </head>
 
   <body>
@@ -1691,6 +1692,7 @@
           });
 
           applyPortfolioFilter("all");
+          window.dispatchEvent(new Event("portfolio:updated"));
         } catch (error) {
           console.error("Portfolio loading error:", error);
 
@@ -1827,5 +1829,6 @@
         }
       });
     </script>
+      <script src="site-enhancements.js" defer></script>
   </body>
 </html>

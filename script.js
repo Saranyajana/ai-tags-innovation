@@ -48,41 +48,81 @@ onReady(function () {
     });
   }
 
-  function showEnquiryMessage(form, message, type) {
+  function showEnquiryMessage(form, message, type, enquiryId = null) {
     let notification = form.querySelector(".enquiry-message");
 
     if (!notification) {
       notification = document.createElement("div");
       notification.className = "enquiry-message";
-      notification.style.cssText = `
-      padding: 15px 20px;
-      margin-top: 15px;
-      border-radius: 12px;
-      font-size: 15px;
-      text-align: center;
-      font-weight: 600;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: all 0.3s ease;
-    `;
       form.appendChild(notification);
     }
 
-    notification.textContent = message;
-    notification.style.background = type === "success" ? "#e8fff1" : "#fff0f0";
-    notification.style.color = type === "success" ? "#087a3d" : "#c62828";
+    notification.innerHTML = "";
+    notification.style.cssText = `
+    padding: 20px;
+    margin-top: 18px;
+    border-radius: 14px;
+    text-align: center;
+    background: ${type === "success" ? "#eaf8ff" : "#fff0f0"};
+    color: ${type === "success" ? "#102a43" : "#c62828"};
+    border: 1px solid ${type === "success" ? "#b9e5f3" : "#ffcaca"};
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 1;
+    transform: translateY(0);
+  `;
 
-    requestAnimationFrame(() => {
-      notification.style.opacity = "1";
-      notification.style.transform = "translateY(0)";
-    });
+    const text = document.createElement("p");
+    text.textContent = message;
+    text.style.margin = "0 0 12px";
+    notification.appendChild(text);
 
-    clearTimeout(notification.hideTimer);
+    if (type === "success" && enquiryId !== null) {
+      const idBox = document.createElement("div");
+      idBox.style.cssText = `
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+    `;
 
-    notification.hideTimer = setTimeout(() => {
-      notification.style.opacity = "0";
-      notification.style.transform = "translateY(10px)";
-    }, 3000);
+      const idText = document.createElement("strong");
+      idText.textContent = `ENQUIRY ID: ${enquiryId}`;
+      idText.style.cssText = `
+      font-size: 17px;
+      color: #087eaa;
+      letter-spacing: 1px;
+    `;
+
+      const copyButton = document.createElement("button");
+      copyButton.type = "button";
+      copyButton.textContent = "Copy ID";
+      copyButton.style.cssText = `
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(110deg, #102a43, #1687b8);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    `;
+
+      copyButton.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(String(enquiryId));
+          copyButton.textContent = "Copied!";
+        } catch (error) {
+          copyButton.textContent = "Copy failed";
+          console.error("Copy failed:", error);
+        }
+      });
+
+      idBox.appendChild(idText);
+      idBox.appendChild(copyButton);
+      notification.appendChild(idBox);
+    }
   }
 
   // Enquiry form backend connection
@@ -94,7 +134,8 @@ onReady(function () {
 
       const enquiry = {
         customerName: formData.get("customerName"),
-        phoneNumber: formData.get("customerPhone"),
+        phoneNumber: formData.get("phoneNumber"),
+        customerEmail: formData.get("customerEmail"),
         serviceType:
           formData.get("civilService") ||
           formData.get("softwareService") ||
@@ -118,10 +159,13 @@ onReady(function () {
           throw new Error("Enquiry submission failed");
         }
 
+        const savedEnquiry = await response.json();
+
         showEnquiryMessage(
           form,
-          "Your enquiry has been submitted successfully!",
+          "Your enquiry has been submitted successfully! Please save your reference ID to track your enquiry.",
           "success",
+          savedEnquiry.id,
         );
 
         form.reset();
@@ -2191,41 +2235,34 @@ document
   earthGroup.position.set(4.5, -1.2, 0);
   scene.add(earthGroup);
 
-  // TEXTURE LOADER
+  // TEXTURE LOADER - FASTER EARTH DISPLAY
   const loader = new THREE.TextureLoader();
 
-  let completedTextures = 0;
-  const totalTextures = 3;
-
-  function onTextureComplete() {
-    completedTextures++;
-
-    if (completedTextures === totalTextures) {
-      earthGroup.visible = true;
-    }
-  }
-
+  // Show Earth as soon as its main texture loads.
   const earthTexture = loader.load(
     "https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg",
-    onTextureComplete,
+    () => {
+      earthGroup.visible = true;
+    },
     undefined,
-    onTextureComplete,
+    () => {
+      // Keep Earth visible even if the texture fails.
+      earthGroup.visible = true;
+    },
   );
 
+  // Load normal map independently.
   const normalTexture = loader.load(
     "https://threejs.org/examples/textures/planets/earth_normal_2048.jpg",
-    onTextureComplete,
-    undefined,
-    onTextureComplete,
   );
 
+  // Clouds are optional; they should not delay Earth.
   const cloudTexture = loader.load(
     "https://threejs.org/examples/textures/planets/earth_clouds_1024.png",
-    onTextureComplete,
+    undefined,
     undefined,
     () => {
       clouds.visible = false;
-      onTextureComplete();
     },
   );
 
