@@ -1724,7 +1724,7 @@
         }
       }
     </style>
-      <link rel="stylesheet" href="features.css" />
+    <link rel="stylesheet" href="features.css" />
   </head>
 
   <body class="web-page">
@@ -2221,7 +2221,15 @@
             pattern="[+]?[0-9]{10,15}"
             title="Enter a valid phone number"
           />
-
+          <label for="customerEmail">Email Address *</label>
+          <input
+            type="email"
+            id="customerEmail"
+            name="customerEmail"
+            placeholder="Enter your email address"
+            required
+            maxlength="150"
+          />
           <label for="serviceType">Service Required</label>
           <select id="serviceType" required>
             <option value="Web Development" selected>Web Development</option>
@@ -2345,6 +2353,7 @@
         const enquiryData = {
           customerName: document.getElementById("customerName").value.trim(),
           phoneNumber: document.getElementById("phoneNumber").value.trim(),
+          customerEmail: document.getElementById("customerEmail").value.trim(),
           serviceType: document.getElementById("serviceType").value,
           projectDetails: document
             .getElementById("projectDetails")
@@ -2355,6 +2364,7 @@
         if (
           !enquiryData.customerName ||
           !enquiryData.phoneNumber ||
+          !enquiryData.customerEmail ||
           !enquiryData.serviceType ||
           !enquiryData.projectDetails
         ) {
@@ -2383,10 +2393,9 @@
           if (!response.ok) {
             throw new Error("Unable to submit enquiry.");
           }
-
+          const savedEnquiry = await response.json();
           enquiryMessage.className = "success";
-          enquiryMessage.textContent =
-            "Thank you! Your enquiry has been submitted successfully. Our team will contact you soon.";
+          enquiryMessage.textContent = `Thank you! Your enquiry has been submitted successfully. Your Enquiry ID is ${savedEnquiry.id}. Please save it for tracking.`;
 
           enquiryMessage.scrollIntoView({
             behavior: "smooth",
@@ -2495,6 +2504,6 @@
         });
       }
     </script>
-      <script src="site-enhancements.js" defer></script>
+    <script src="site-enhancements.js" defer></script>
   </body>
 </html>

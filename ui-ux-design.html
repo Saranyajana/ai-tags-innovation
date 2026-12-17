@@ -1585,7 +1585,7 @@
         }
       }
     </style>
-      <link rel="stylesheet" href="features.css" />
+    <link rel="stylesheet" href="features.css" />
   </head>
 
   <body class="ux-page">
@@ -2154,7 +2154,17 @@
                     required
                   />
                 </div>
-
+                <div class="form-group full">
+                  <label for="uxCustomerEmail">Email Address *</label>
+                  <input
+                    type="email"
+                    id="uxCustomerEmail"
+                    name="customerEmail"
+                    placeholder="Enter your email address"
+                    maxlength="150"
+                    required
+                  />
+                </div>
                 <div class="form-group full">
                   <label for="uxServiceType">Select Service *</label>
                   <select id="uxServiceType" name="serviceType" required>
@@ -2504,6 +2514,9 @@
               .getElementById("uxCustomerName")
               .value.trim(),
             phoneNumber: document.getElementById("uxPhoneNumber").value.trim(),
+            customerEmail: document
+              .getElementById("uxCustomerEmail")
+              .value.trim(),
             serviceType: document.getElementById("uxServiceType").value,
             projectDetails: document
               .getElementById("uxProjectDetails")
@@ -2533,8 +2546,9 @@
               );
             }
 
-            messageBox.textContent =
-              "Thank you! Your enquiry has been submitted successfully. We will contact you soon.";
+            const savedEnquiry = await response.json();
+
+            messageBox.textContent = `Thank you! Your enquiry has been submitted successfully. Your Enquiry ID is ${savedEnquiry.id}. Please save it for tracking.`;
 
             messageBox.className = "form-message success";
 
@@ -2552,6 +2566,6 @@
         });
       });
     </script>
-      <script src="site-enhancements.js" defer></script>
+    <script src="site-enhancements.js" defer></script>
   </body>
 </html>

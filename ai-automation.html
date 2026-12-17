@@ -1834,7 +1834,7 @@
         "url": "https://aitagsinnovation.netlify.app/ai-automation.html"
       }
     </script>
-      <link rel="stylesheet" href="features.css" />
+    <link rel="stylesheet" href="features.css" />
   </head>
 
   <body class="ai-page">
@@ -2379,7 +2379,17 @@
                 required
               />
             </div>
-
+            <div class="form-group">
+              <label for="aiCustomerEmail">Email Address *</label>
+              <input
+                type="email"
+                id="aiCustomerEmail"
+                name="customerEmail"
+                placeholder="Enter your email address"
+                maxlength="150"
+                required
+              />
+            </div>
             <div class="form-group">
               <label for="aiServiceType">Select Service *</label>
               <select id="aiServiceType" name="serviceType" required>
@@ -2602,6 +2612,9 @@
         const enquiryData = {
           customerName: document.getElementById("aiCustomerName").value.trim(),
           phoneNumber: document.getElementById("aiPhoneNumber").value.trim(),
+          customerEmail: document
+            .getElementById("aiCustomerEmail")
+            .value.trim(),
           serviceType: document.getElementById("aiServiceType").value,
           projectDetails: document
             .getElementById("aiProjectDetails")
@@ -2641,10 +2654,10 @@
             throw new Error("Enquiry submission failed");
           }
 
-          aiEnquiryMessage.className = "form-message success";
-          aiEnquiryMessage.textContent =
-            "Thank you! Your enquiry has been submitted successfully. Our team will contact you soon.";
+          const savedEnquiry = await response.json();
 
+          aiEnquiryMessage.className = "form-message success";
+          aiEnquiryMessage.textContent = `Thank you! Your enquiry has been submitted successfully. Your Enquiry ID is ${savedEnquiry.id}. Please save it for tracking.`;
           aiEnquiryForm.reset();
 
           // Reset to the correct default option
@@ -2723,6 +2736,6 @@
         startProcessSlider();
       }
     </script>
-      <script src="site-enhancements.js" defer></script>
+    <script src="site-enhancements.js" defer></script>
   </body>
 </html>

@@ -131,12 +131,14 @@ onReady(function () {
       event.preventDefault();
 
       const formData = new FormData(form);
+      console.log("Email from form:", formData.get("customerEmail"));
 
       const enquiry = {
         customerName: formData.get("customerName"),
         phoneNumber: formData.get("phoneNumber"),
         customerEmail: formData.get("customerEmail"),
         serviceType:
+          formData.get("serviceType") ||
           formData.get("civilService") ||
           formData.get("softwareService") ||
           serviceName,
@@ -181,8 +183,13 @@ onReady(function () {
     });
   }
 
+  const mainForm = document.getElementById("enquiryForm");
   const civilForm = document.getElementById("civilEnquiryForm");
   const softwareForm = document.getElementById("softwareEnquiryForm");
+
+  if (mainForm) {
+    submitEnquiry(mainForm, null);
+  }
 
   if (civilForm) {
     submitEnquiry(civilForm, "Civil");
