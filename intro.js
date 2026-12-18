@@ -1,213 +1,338 @@
-/* AI TAGS intro - classic script so it starts immediately, without waiting
-   for Three.js / loaders to download and the 3D scenes to initialise.
-   script.js waits for window.__introReady before building the heavy 3D scenes,
-   so the intro animation has the CPU/GPU to itself and stays smooth. */
-(function () {
-  let release;
-  window.__introReady = new Promise(function (resolve) {
-    release = resolve;
-  });
-  // Safety net: never block the 3D scenes for more than 7 seconds.
-  window.setTimeout(release, 7000);
-  window.__releaseIntro = release;
-})();
+(() => {
+  const isHomePage =
+    window.location.pathname === "/" ||
+    window.location.pathname.endsWith("/index.html");
 
-// ===== AI TAGS CINEMATIC PARTICLE + FLOATING WORD INTRO =====
-(function () {
-  const intro = document.getElementById("logoIntro");
-  const canvas = document.getElementById("logoParticles");
-  const logo = intro?.querySelector(".intro-logo");
+  if (!isHomePage) return;
 
-  if (!intro || !canvas || !logo) {
-    window.__releaseIntro();
-    return;
-  }
+  if (sessionStorage.getItem("introShown")) return;
 
-  // Keep the intro from replaying when returning from an internal page or refreshing.
-  if (location.hash === "#home") {
-    sessionStorage.setItem("aitagsLogoIntroPlayed", "yes");
-  }
+  sessionStorage.setItem("introShown", "true");
 
-  if (sessionStorage.getItem("aitagsLogoIntroPlayed") === "yes") {
-    intro.style.display = "none";
-    document.body.style.overflow = "";
-    window.__releaseIntro();
-    return;
-  }
+  if (document.getElementById("brandIntro")) return;
 
-  sessionStorage.setItem("aitagsLogoIntroPlayed", "yes");
+  const intro = document.createElement("div");
+  intro.id = "brandIntro";
 
-  const ctx = canvas.getContext("2d");
-  if (!ctx) {
-    intro.style.display = "none";
-    document.body.style.overflow = "";
-    window.__releaseIntro();
-    return;
-  }
+  intro.innerHTML = `
+    <canvas id="introCanvas"></canvas>
 
-  let width = 0;
-  let height = 0;
-  let particles = [];
-  let animationFrame = 0;
-  let resizeTimer = 0;
-  let wordTimer = 0;
-  let finishTimer = 0;
+    <div class="intro-vignette"></div>
+    <div class="intro-portal"></div>
+    <div class="intro-portal inner"></div>
 
-  document.body.style.overflow = "hidden";
-  logo.innerHTML = `
-    <div class="intro-word-stage" aria-live="polite" aria-atomic="true">
-      <span class="intro-word-kicker">AI TAGS INNOVATION</span>
-      <strong class="intro-changing-word">INNOVATION</strong>
-      <span class="intro-word-line">BUILDING THE DIGITAL FUTURE</span>
+    <div class="intro-logo-stage">
+      <div class="intro-emblem">
+        <span>AI</span>
+      </div>
+
+      <div class="intro-wordmark">
+        <h1>AI TAGS</h1>
+        <p>INNOVATION</p>
+      </div>
+
+      <div class="intro-underline"></div>
     </div>
+
+    <div class="intro-tagline">
+      INNOVATION <span>·</span> TECHNOLOGY <span>·</span> CREATIVITY
+    </div>
+
+    <div class="intro-flash"></div>
   `;
-  const wordStage = logo.querySelector(".intro-word-stage");
-  const changingWord = logo.querySelector(".intro-changing-word");
-  const words = ["INNOVATION", "TECHNOLOGY", "CREATIVITY", "DIGITAL FUTURE"];
-  let wordIndex = 0;
 
-  function createParticleTargets() {
-    const offscreen = document.createElement("canvas");
-    offscreen.width = width;
-    offscreen.height = height;
-    const octx = offscreen.getContext("2d", { willReadFrequently: true });
-    if (!octx) return [];
+  const style = document.createElement("style");
+  style.textContent = `
+    #brandIntro {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 50% 48%, #23638a 0%, #17466e 30%, #102e56 65%, #183b69 100%);
+      animation: introEnd .55s ease 2.55s forwards;
+    }
 
-    octx.fillStyle = "#102a43";
-    octx.textAlign = "center";
-    octx.textBaseline = "middle";
+    #introCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
 
-    const mainSize = Math.min(width * 0.13, 110);
-    octx.font = `900 ${mainSize}px Arial, sans-serif`;
-    octx.fillText("AI TAGS", width / 2, height / 2 - 35);
+    .intro-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at center, transparent 25%, #10284955 75%, #10284988 100%);
+    }
 
-    octx.font = `800 ${Math.min(width * 0.045, 34)}px Arial, sans-serif`;
-    octx.fillText("INNOVATION", width / 2, height / 2 + 45);
+    .intro-portal {
+      position: absolute;
+      width: min(65vw, 520px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      border-top-color: #83f5ff;
+      border-right-color: #9571ff;
+      box-shadow: 0 0 22px #2ceaff55, inset 0 0 22px #5e7bff22;
+      opacity: 0;
+      animation:
+        portalOpen 1s cubic-bezier(.16,1,.3,1) .15s forwards,
+        portalSpin 8s linear 1.15s infinite;
+    }
 
-    const pixels = octx.getImageData(0, 0, width, height).data;
-    const gap = width < 600 ? 8 : 9;
-    const targets = [];
+    .intro-portal.inner {
+      width: min(54vw, 430px);
+      border-width: 1px;
+      border-style: dashed;
+      border-color: #83eaff66;
+      animation:
+        portalOpen .9s ease .3s forwards,
+        portalReverse 12s linear 1.2s infinite;
+    }
 
-    for (let y = 0; y < height; y += gap) {
-      for (let x = 0; x < width; x += gap) {
-        if (pixels[(y * width + x) * 4 + 3] > 128) {
-          targets.push({ x, y });
-        }
+    .intro-logo-stage {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      opacity: 0;
+      transform: perspective(900px) rotateX(18deg) scale(.55);
+      filter: blur(12px);
+      animation: logoBuild .9s cubic-bezier(.16,1,.3,1) .75s forwards;
+    }
+
+    .intro-emblem {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      flex: 0 0 88px;
+      display: grid;
+      place-items: center;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #5deeff, #4779ed 55%, #9b66ff);
+      box-shadow:
+        0 0 22px #46eaffaa,
+        0 0 55px #5a74ff77,
+        inset 0 0 15px #ffffff66;
+      transform: rotate(-8deg);
+    }
+
+    .intro-emblem::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 29px;
+      border: 1px solid #b4faffaa;
+      box-shadow: 0 0 15px #45eaff77;
+    }
+
+    .intro-emblem span {
+      color: white;
+      font-size: 43px;
+      font-weight: 950;
+      letter-spacing: -5px;
+      text-shadow: 0 3px 15px #174a8a;
+      transform: rotate(8deg);
+    }
+
+    .intro-wordmark h1 {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(30px, 5.5vw, 48px);
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-shadow: 0 0 22px #54eaff99, 0 3px 8px #071b38;
+    }
+
+    .intro-wordmark p {
+      margin: 8px 0 0;
+      color: #8cf3ff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 9px;
+      text-shadow: 0 0 16px #39eaff;
+    }
+
+    .intro-underline {
+      position: absolute;
+      left: 0;
+      bottom: -22px;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #5ef4ff, #a279ff, transparent);
+      box-shadow: 0 0 18px #55eaff;
+      transform: scaleX(0);
+      animation: underlineBuild .65s ease 1.35s forwards;
+    }
+
+    .intro-tagline {
+      position: absolute;
+      z-index: 5;
+      bottom: 16%;
+      color: #d6f4ff;
+      font-size: 9px;
+      letter-spacing: 4px;
+      opacity: 0;
+      animation: taglineBuild .45s ease 1.65s forwards;
+    }
+
+    .intro-tagline span {
+      color: #a98aff;
+      padding: 0 5px;
+    }
+
+    .intro-flash {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      background: radial-gradient(circle, #b7faffaa, transparent 60%);
+      opacity: 0;
+      animation: finalFlash .4s ease 2.3s;
+    }
+
+    @keyframes portalOpen {
+      from { opacity: 0; scale: .25; }
+      to { opacity: .85; scale: 1; }
+    }
+
+    @keyframes portalSpin {
+      to { rotate: 360deg; }
+    }
+
+    @keyframes portalReverse {
+      to { rotate: -360deg; }
+    }
+
+    @keyframes logoBuild {
+      to {
+        opacity: 1;
+        transform: perspective(900px) rotateX(0) scale(1);
+        filter: blur(0);
       }
     }
 
-    // Hard cap so low-end phones never draw thousands of dots.
-    const maxParticles = width < 600 ? 700 : 1100;
-    if (targets.length > maxParticles) {
-      const step = targets.length / maxParticles;
-      const thinned = [];
-      for (let i = 0; i < maxParticles; i++) {
-        thinned.push(targets[Math.floor(i * step)]);
-      }
-      return thinned;
+    @keyframes underlineBuild {
+      to { transform: scaleX(1); }
     }
 
-    return targets;
-  }
+    @keyframes taglineBuild {
+      to { opacity: .9; }
+    }
+
+    @keyframes finalFlash {
+      0% { opacity: 0; }
+      40% { opacity: .65; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes introEnd {
+      to { opacity: 0; visibility: hidden; }
+    }
+
+    @media(max-width:480px) {
+      .intro-logo-stage { gap: 14px; }
+      .intro-emblem { width: 64px; height: 64px; flex-basis: 64px; border-radius: 18px; }
+      .intro-emblem span { font-size: 32px; }
+      .intro-wordmark h1 { font-size: 26px; letter-spacing: 2px; }
+      .intro-wordmark p { font-size: 9px; letter-spacing: 5px; }
+      .intro-tagline { font-size: 7px; letter-spacing: 2px; }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      #brandIntro { animation: introEnd .1s ease .1s forwards; }
+      .intro-logo-stage { opacity: 1; filter: none; transform: none; animation: none; }
+    }
+  `;
+
+  document.head.appendChild(style);
+  document.body.prepend(intro);
+
+  const canvas = intro.querySelector("#introCanvas");
+  const ctx = canvas.getContext("2d");
+
+  let width,
+    height,
+    particles = [];
+  let animationFrame;
 
   function resize() {
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.25);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     width = window.innerWidth;
     height = window.innerHeight;
-    canvas.width = Math.round(width * pixelRatio);
-    canvas.height = Math.round(height * pixelRatio);
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
-    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const targets = createParticleTargets();
-    particles = targets.map((target) => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      targetX: target.x,
-      targetY: target.y,
-      size: Math.random() * 1.5 + 0.65,
-      speed: Math.random() * 0.035 + 0.035,
+    particles = Array.from({ length: 100 }, () => ({
+      angle: Math.random() * Math.PI * 2,
+      radius: 40 + Math.random() * Math.max(width, height) * 0.55,
+      speed: 0.003 + Math.random() * 0.009,
+      size: 0.5 + Math.random() * 2,
+      alpha: 0.2 + Math.random() * 0.7,
     }));
   }
 
-  function animateParticles() {
+  function draw() {
     ctx.clearRect(0, 0, width, height);
 
-    // One path per layer instead of one per dot, and no shadowBlur
-    // (shadowBlur on every dot was the main cause of the lag).
-    ctx.beginPath();
-    for (const particle of particles) {
-      particle.x += (particle.targetX - particle.x) * particle.speed;
-      particle.y += (particle.targetY - particle.y) * particle.speed;
-      const r = particle.size * 2.4;
-      ctx.moveTo(particle.x + r, particle.y);
-      ctx.arc(particle.x, particle.y, r, 0, Math.PI * 2);
-    }
-    ctx.fillStyle = "rgba(22, 135, 184, 0.14)"; // soft glow halo
-    ctx.fill();
+    const cx = width / 2;
+    const cy = height / 2;
 
-    ctx.beginPath();
-    for (const particle of particles) {
-      ctx.moveTo(particle.x + particle.size, particle.y);
-      ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-    }
-    ctx.fillStyle = "#1687b8"; // bright core
-    ctx.fill();
+    const elapsed = (performance.now() - startTime) / 1000;
+    const pulse = 1 + Math.sin(elapsed * 4) * 0.04;
 
-    animationFrame = requestAnimationFrame(animateParticles);
+    const glow = ctx.createRadialGradient(
+      cx,
+      cy,
+      5,
+      cx,
+      cy,
+      Math.min(width, height) * 0.55,
+    );
+    glow.addColorStop(0, "rgba(75,225,255,0.16)");
+    glow.addColorStop(0.5, "rgba(115,100,255,0.07)");
+    glow.addColorStop(1, "rgba(35,90,160,0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, width, height);
+
+    particles.forEach((p) => {
+      p.angle += p.speed;
+      const x = cx + Math.cos(p.angle) * p.radius * pulse;
+      const y = cy + Math.sin(p.angle) * p.radius * pulse;
+
+      ctx.beginPath();
+      ctx.arc(x, y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(116,239,255," + p.alpha + ")";
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = "#42eaff";
+      ctx.fill();
+    });
+
+    ctx.shadowBlur = 0;
+
+    if (elapsed < 2.8) {
+      animationFrame = requestAnimationFrame(draw);
+    }
   }
 
-  function showNextWord() {
-    changingWord.classList.remove("is-visible");
-    window.setTimeout(() => {
-      wordIndex = (wordIndex + 1) % words.length;
-      changingWord.textContent = words[wordIndex];
-      changingWord.classList.add("is-visible");
-    }, 220);
-  }
-
+  const startTime = performance.now();
   resize();
-  animateParticles();
-  function handleIntroResize() {
-    window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(resize, 120);
-  }
-  window.addEventListener("resize", handleIntroResize, { passive: true });
+  draw();
 
-  // First let the particle logo assemble, then transition into floating words.
-  window.setTimeout(() => {
-    canvas.classList.add("intro-particles-fade");
-    wordStage.classList.add("is-active");
-    changingWord.classList.add("is-visible");
-    wordTimer = window.setInterval(showNextWord, 850);
-    // Canvas is invisible after the fade, so stop drawing it.
-    window.setTimeout(() => cancelAnimationFrame(animationFrame), 700);
-  }, 1450);
+  window.addEventListener("resize", resize);
 
-  finishTimer = window.setTimeout(() => {
-    window.clearInterval(wordTimer);
-    intro.classList.add("hide");
-    window.setTimeout(() => {
-      intro.style.display = "none";
-      document.body.style.overflow = "";
-      cancelAnimationFrame(animationFrame);
-      window.removeEventListener("resize", handleIntroResize);
-    }, 1500);
-    // Start the heavy 3D scenes as the intro fades out.
-    window.__releaseIntro();
-  }, 5000);
-
-  // Safety fallback: never leave the page scroll-locked if the tab is backgrounded.
-  document.addEventListener("visibilitychange", function onVisibilityChange() {
-    if (
-      document.visibilityState === "visible" &&
-      intro.classList.contains("hide")
-    ) {
-      window.clearInterval(wordTimer);
-      window.clearTimeout(finishTimer);
-      document.body.style.overflow = "";
-      document.removeEventListener("visibilitychange", onVisibilityChange);
-    }
-  });
+  setTimeout(() => {
+    cancelAnimationFrame(animationFrame);
+    window.removeEventListener("resize", resize);
+    intro.remove();
+    style.remove();
+  }, 3200);
 })();

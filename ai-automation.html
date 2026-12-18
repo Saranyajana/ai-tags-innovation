@@ -12,7 +12,7 @@
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="AI TAGS INNOVATION" />
-    <meta name="theme-color" content="#f5fbff" />
+    <meta name="theme-color" content="#071827" />
 
     <link
       rel="canonical"
@@ -45,1782 +45,21 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
-    <style>
-      :root {
-        --navy: #102a43;
-        --blue: #1686b4;
-        --cyan: #5cc3e6;
-        --light-blue: #e5f4fa;
-        --white: #ffffff;
-        --muted: #526b80;
-        --border: rgba(22, 134, 180, 0.16);
-        --gradient: linear-gradient(110deg, #102a43, #1687b8);
-        --shadow: 0 18px 50px rgba(16, 42, 67, 0.09);
-      }
-
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-        scroll-padding-top: 100px;
-      }
-
-      body.ai-page {
-        font-family: "Inter", sans-serif;
-        background: #f5fbff;
-        color: var(--navy);
-        overflow-x: hidden;
-      }
-
-      body.ai-page a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      body.ai-page button,
-      body.ai-page input,
-      body.ai-page select,
-      body.ai-page textarea {
-        font: inherit;
-      }
-
-      ::selection {
-        background: #1686b4;
-        color: #fff;
-      }
-
-      .scroll-progress {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 0;
-        height: 3px;
-        background: linear-gradient(90deg, #1686b4, #5cc3e6, #a9baff);
-        z-index: 2000;
-      }
-
-      /* NAVBAR */
-
-      .ai-page .navbar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        z-index: 1000;
-        padding: 19px 7%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        background: rgba(255, 255, 255, 0.82);
-        backdrop-filter: blur(22px) saturate(160%);
-        -webkit-backdrop-filter: blur(22px) saturate(160%);
-        border-bottom: 1px solid rgba(22, 134, 180, 0.12);
-        box-shadow: 0 8px 30px rgba(16, 42, 67, 0.05);
-      }
-
-      .ai-page .logo {
-        font-size: 21px;
-        font-weight: 900;
-        letter-spacing: -1px;
-        white-space: nowrap;
-        color: var(--navy);
-      }
-
-      .ai-page .logo span {
-        color: var(--blue);
-      }
-
-      .ai-page .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 27px;
-      }
-
-      .ai-page .nav-links > a {
-        color: #526b80;
-        font-size: 12px;
-        font-weight: 700;
-        transition: 0.3s;
-      }
-
-      .ai-page .nav-links > a:hover {
-        color: var(--blue);
-      }
-
-      .ai-page .nav-contact {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 43px;
-        height: 43px;
-        border: 1px solid rgba(37, 211, 102, 0.25);
-        border-radius: 50%;
-        color: #20ba5a !important;
-        background: #effff5;
-        transition: 0.3s;
-      }
-
-      .ai-page .nav-contact:hover {
-        background: #25d366;
-        color: #fff !important;
-        transform: translateY(-3px);
-      }
-
-      .ai-page .menu-toggle {
-        display: none;
-        border: 0;
-        background: transparent;
-        color: var(--navy);
-        font-size: 27px;
-        cursor: pointer;
-      }
-
-      /* COMMON */
-
-      .ai-page section {
-        position: relative;
-        padding: 105px 8%;
-        scroll-margin-top: 75px;
-      }
-
-      .ai-page .section-label {
-        color: var(--blue);
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 3px;
-        margin-bottom: 17px;
-        text-transform: uppercase;
-      }
-
-      .ai-page .section-title {
-        color: var(--navy);
-        font-size: clamp(32px, 4vw, 53px);
-        font-weight: 900;
-        letter-spacing: -2px;
-        line-height: 1.13;
-        margin-bottom: 20px;
-      }
-
-      .ai-page .section-title span {
-        background: linear-gradient(100deg, #1686b4, #5cc3e6);
-        background-clip: text;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
-
-      .ai-page .section-description {
-        color: var(--muted);
-        max-width: 690px;
-        font-size: 14px;
-        line-height: 1.9;
-      }
-
-      .ai-page .center-heading {
-        text-align: center;
-        margin: 0 auto 55px;
-      }
-
-      .ai-page .center-heading .section-description {
-        margin: auto;
-      }
-
-      .ai-page .primary-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        min-height: 51px;
-        padding: 14px 27px;
-        background: var(--gradient);
-        color: #fff;
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: 0.7px;
-        border: 0;
-        border-radius: 40px;
-        cursor: pointer;
-        box-shadow: 0 12px 28px rgba(22, 135, 184, 0.2);
-        transition: 0.3s;
-      }
-
-      .ai-page .primary-btn:hover {
-        transform: translateY(-4px);
-        background: linear-gradient(110deg, #1687b8, #5cc3e6);
-        box-shadow: 0 16px 35px rgba(22, 135, 184, 0.3);
-      }
-
-      .ai-page .secondary-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 51px;
-        padding: 14px 25px;
-        border: 1.5px solid rgba(16, 42, 67, 0.2);
-        border-radius: 40px;
-        background: rgba(255, 255, 255, 0.65);
-        color: var(--navy);
-        font-size: 12px;
-        font-weight: 800;
-        transition: 0.3s;
-      }
-
-      .ai-page .secondary-btn:hover {
-        border-color: var(--blue);
-        color: var(--blue);
-        transform: translateY(-3px);
-        background: #fff;
-      }
-
-      /* HERO */
-
-      .ai-page .ai-hero {
-        min-height: 780px;
-        padding: 145px 8% 100px;
-        display: grid;
-        grid-template-columns: 1.05fr 0.95fr;
-        align-items: center;
-        gap: 60px;
-        overflow: hidden;
-        background:
-          radial-gradient(
-            ellipse at 88% 18%,
-            rgba(135, 207, 235, 0.32),
-            transparent 38%
-          ),
-          radial-gradient(
-            ellipse at 6% 92%,
-            rgba(255, 255, 255, 0.9),
-            transparent 45%
-          ),
-          linear-gradient(135deg, #f5fbff 0%, #e5f4fa 50%, #f8fcff 100%);
-      }
-
-      .ai-page .ai-hero::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        opacity: 0.7;
-        background-image:
-          linear-gradient(rgba(22, 134, 180, 0.055) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(22, 134, 180, 0.055) 1px, transparent 1px);
-        background-size: 55px 55px;
-        mask-image: radial-gradient(ellipse at 75% 50%, #000, transparent 72%);
-      }
-
-      .ai-page .hero-content {
-        position: relative;
-        z-index: 2;
-      }
-
-      .ai-page .hero-tag {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 9px 17px;
-        border: 1px solid rgba(22, 134, 180, 0.22);
-        background: rgba(255, 255, 255, 0.72);
-        color: var(--blue);
-        border-radius: 30px;
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 2px;
-        margin-bottom: 25px;
-        box-shadow: 0 8px 22px rgba(16, 42, 67, 0.05);
-      }
-
-      .ai-page .hero-tag i {
-        width: 8px;
-        height: 8px;
-        background: var(--blue);
-        border-radius: 50%;
-        box-shadow: 0 0 0 5px rgba(22, 134, 180, 0.1);
-      }
-
-      .ai-page .hero-content h1 {
-        color: var(--navy);
-        font-size: clamp(43px, 5.4vw, 76px);
-        line-height: 1.05;
-        font-weight: 900;
-        letter-spacing: -4px;
-        margin-bottom: 25px;
-      }
-
-      .ai-page .hero-content h1 span {
-        display: block;
-        background: linear-gradient(100deg, #1686b4, #5cc3e6);
-        background-clip: text;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
-
-      .ai-page .hero-content > p {
-        color: #526b80;
-        font-size: 15px;
-        line-height: 1.9;
-        max-width: 560px;
-        margin-bottom: 30px;
-      }
-
-      .ai-page .hero-buttons {
-        display: flex;
-        gap: 13px;
-        flex-wrap: wrap;
-      }
-
-      .ai-page .hero-meta {
-        display: flex;
-        gap: 27px;
-        margin-top: 42px;
-        flex-wrap: wrap;
-      }
-
-      .ai-page .hero-meta div {
-        border-left: 2px solid var(--blue);
-        padding-left: 12px;
-      }
-
-      .ai-page .hero-meta strong {
-        display: block;
-        color: var(--navy);
-        font-size: 16px;
-        margin-bottom: 6px;
-      }
-
-      .ai-page .hero-meta small {
-        color: #71879a;
-        font-size: 10px;
-      }
-
-      /* DASHBOARD */
-
-      .ai-page .hero-visual {
-        position: relative;
-        min-width: 0;
-        perspective: 1000px;
-        z-index: 2;
-      }
-
-      .ai-page .dashboard {
-        position: relative;
-        padding: 23px;
-        border: 1px solid rgba(255, 255, 255, 0.95);
-        background: rgba(255, 255, 255, 0.78);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border-radius: 22px;
-        box-shadow: 0 35px 90px rgba(16, 42, 67, 0.14);
-        animation: aiDashboardFloat 6s ease-in-out infinite;
-      }
-
-      @keyframes aiDashboardFloat {
-        0%,
-        100% {
-          transform: translateY(0) rotateY(-3deg);
-        }
-        50% {
-          transform: translateY(-10px) rotateY(-1deg);
-        }
-      }
-
-      .ai-page .dashboard-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding-bottom: 17px;
-        border-bottom: 1px solid rgba(16, 42, 67, 0.1);
-      }
-
-      .ai-page .dashboard-brand {
-        font-size: 12px;
-        font-weight: 900;
-        color: var(--navy);
-      }
-
-      .ai-page .dashboard-status {
-        font-size: 9px;
-        color: #169c72;
-        background: rgba(50, 190, 140, 0.1);
-        padding: 7px 10px;
-        border-radius: 20px;
-        font-weight: 800;
-      }
-
-      .ai-page .dashboard-status::before {
-        content: "";
-        display: inline-block;
-        width: 6px;
-        height: 6px;
-        background: #32bd8d;
-        border-radius: 50%;
-        margin-right: 6px;
-      }
-
-      .ai-page .dashboard-heading {
-        margin: 23px 0 17px;
-      }
-
-      .ai-page .dashboard-heading small {
-        color: #7a91a5;
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: 1px;
-      }
-
-      .ai-page .dashboard-heading h3 {
-        color: var(--navy);
-        font-size: 21px;
-        margin-top: 7px;
-      }
-
-      .ai-page .dashboard-stats {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-      }
-
-      .ai-page .stat-card {
-        padding: 16px;
-        border-radius: 13px;
-        background: linear-gradient(145deg, #fff, #f0f9fd);
-        border: 1px solid rgba(22, 134, 180, 0.1);
-      }
-
-      .ai-page .stat-card small {
-        color: #71879a;
-        font-size: 9px;
-        font-weight: 700;
-      }
-
-      .ai-page .stat-card strong {
-        display: block;
-        color: var(--navy);
-        font-size: 21px;
-        margin-top: 8px;
-      }
-
-      .ai-page .stat-card span {
-        display: block;
-        color: #169c72;
-        font-size: 9px;
-        margin-top: 5px;
-      }
-
-      .ai-page .activity-box {
-        margin-top: 15px;
-        padding: 17px;
-        border: 1px solid rgba(22, 134, 180, 0.1);
-        border-radius: 13px;
-        background: rgba(239, 249, 253, 0.85);
-      }
-
-      .ai-page .activity-title {
-        display: flex;
-        justify-content: space-between;
-        color: var(--navy);
-        font-size: 11px;
-        font-weight: 800;
-        margin-bottom: 17px;
-      }
-
-      .ai-page .activity-title span {
-        color: var(--blue);
-        font-size: 9px;
-      }
-
-      .ai-page .activity-row {
-        display: flex;
-        align-items: center;
-        gap: 11px;
-        margin: 13px 0;
-      }
-
-      .ai-page .activity-icon {
-        width: 34px;
-        height: 34px;
-        flex-shrink: 0;
-        border-radius: 10px;
-        background: #e0f3fa;
-        display: grid;
-        place-items: center;
-        color: var(--blue);
-        font-size: 14px;
-      }
-
-      .ai-page .activity-text {
-        flex: 1;
-      }
-
-      .ai-page .activity-text strong {
-        display: block;
-        color: var(--navy);
-        font-size: 10px;
-      }
-
-      .ai-page .activity-text small {
-        color: #7a91a5;
-        font-size: 9px;
-      }
-
-      .ai-page .activity-check {
-        color: #169c72;
-        font-size: 13px;
-      }
-
-      .ai-page .floating-chip {
-        position: absolute;
-        padding: 13px 16px;
-        border: 1px solid rgba(255, 255, 255, 0.95);
-        background: rgba(255, 255, 255, 0.88);
-        backdrop-filter: blur(15px);
-        border-radius: 12px;
-        color: var(--blue);
-        font-size: 10px;
-        font-weight: 800;
-        box-shadow: 0 15px 35px rgba(16, 42, 67, 0.1);
-        animation: aiChipFloat 5s ease-in-out infinite;
-      }
-
-      .ai-page .chip-one {
-        top: 15%;
-        left: -30px;
-      }
-
-      .ai-page .chip-two {
-        bottom: 12%;
-        right: -25px;
-        color: #6c70c9;
-        animation-delay: -2s;
-      }
-
-      @keyframes aiChipFloat {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-10px);
-        }
-      }
-
-      /* ABOUT */
-
-      .ai-page .intro-section {
-        background: linear-gradient(180deg, #e5f4fa, #f8fcff 55%, #fff);
-      }
-
-      .ai-page .intro-grid {
-        display: grid;
-        grid-template-columns: 0.9fr 1.1fr;
-        gap: 70px;
-        align-items: center;
-      }
-
-      .ai-page .intro-visual {
-        min-height: 370px;
-        display: grid;
-        place-items: center;
-        position: relative;
-        border: 1px solid rgba(255, 255, 255, 0.95);
-        border-radius: 22px;
-        background:
-          radial-gradient(circle, rgba(93, 190, 225, 0.3), transparent 65%),
-          linear-gradient(135deg, #edf9fd, #dceff7);
-        box-shadow: var(--shadow);
-        overflow: hidden;
-      }
-
-      .ai-page .ai-orbit {
-        width: 190px;
-        height: 190px;
-        border: 1px solid rgba(22, 134, 180, 0.4);
-        border-radius: 50%;
-        display: grid;
-        place-items: center;
-        position: relative;
-      }
-
-      .ai-page .ai-orbit::before,
-      .ai-page .ai-orbit::after {
-        content: "";
-        position: absolute;
-        border: 1px solid rgba(22, 134, 180, 0.2);
-        border-radius: 50%;
-      }
-
-      .ai-page .ai-orbit::before {
-        width: 250px;
-        height: 250px;
-      }
-
-      .ai-page .ai-orbit::after {
-        width: 315px;
-        height: 315px;
-      }
-
-      .ai-page .ai-core {
-        width: 108px;
-        height: 108px;
-        border-radius: 28px;
-        background: linear-gradient(145deg, #1686b4, #5cc3e6);
-        color: #fff;
-        font-size: 31px;
-        font-weight: 900;
-        display: grid;
-        place-items: center;
-        box-shadow: 0 15px 45px rgba(22, 134, 180, 0.3);
-        z-index: 2;
-      }
-
-      .ai-page .intro-content p {
-        color: var(--muted);
-        line-height: 1.9;
-        font-size: 14px;
-        margin: 16px 0;
-      }
-
-      .ai-page .intro-points {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 17px;
-        margin-top: 27px;
-      }
-
-      .ai-page .intro-point {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        color: #34556d;
-        font-size: 11px;
-        font-weight: 700;
-      }
-
-      .ai-page .intro-point span {
-        color: var(--blue);
-        font-size: 17px;
-      }
-
-      /* SERVICES */
-
-      .ai-page .services-section {
-        background: linear-gradient(180deg, #f8fcff, #eaf6fb);
-      }
-
-      .ai-page .services-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 22px;
-      }
-
-      .ai-page .service-card {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 31px 27px;
-        min-height: 280px;
-        border: 1px solid rgba(255, 255, 255, 0.95);
-        background: rgba(255, 255, 255, 0.82);
-        border-radius: 18px;
-        box-shadow: 0 12px 35px rgba(16, 42, 67, 0.045);
-        transition: 0.35s;
-        overflow: hidden;
-      }
-
-      .ai-page .service-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 0;
-        height: 3px;
-        background: linear-gradient(90deg, #1686b4, #5cc3e6);
-        transition: 0.4s;
-      }
-
-      .ai-page .service-card:hover {
-        transform: translateY(-8px);
-        border-color: rgba(22, 134, 180, 0.3);
-        box-shadow: 0 22px 50px rgba(22, 134, 180, 0.12);
-      }
-
-      .ai-page .service-card:hover::before {
-        width: 100%;
-      }
-
-      .ai-page .service-icon {
-        width: 54px;
-        height: 54px;
-        display: grid;
-        place-items: center;
-        font-size: 23px;
-        border-radius: 15px;
-        background: linear-gradient(135deg, #e1f4fb, #f3fbff);
-        border: 1px solid rgba(22, 134, 180, 0.12);
-        margin-bottom: 23px;
-      }
-
-      .ai-page .service-card h3 {
-        color: var(--navy);
-        font-size: 16px;
-        margin-bottom: 12px;
-      }
-
-      .ai-page .service-card p {
-        flex: 1;
-        color: var(--muted);
-        font-size: 12px;
-        line-height: 1.85;
-      }
-
-      .ai-page .service-enquire {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        margin-top: 21px;
-        color: var(--blue);
-        font-size: 11px;
-        font-weight: 800;
-        transition: 0.3s;
-      }
-
-      .ai-page .service-enquire:hover {
-        gap: 14px;
-        color: var(--navy);
-      }
-
-      .ai-page .service-number {
-        position: absolute;
-        right: 22px;
-        top: 22px;
-        color: rgba(22, 134, 180, 0.13);
-        font-size: 25px;
-        font-weight: 900;
-      }
-
-      /* TECHNOLOGY */
-
-      .ai-page .technology-section {
-        background:
-          radial-gradient(
-            circle at 50% 50%,
-            rgba(135, 207, 235, 0.25),
-            transparent 55%
-          ),
-          #f5fbff;
-      }
-
-      .ai-page .technology-panel {
-        padding: 42px;
-        border-radius: 22px;
-        border: 1px solid rgba(255, 255, 255, 0.95);
-        background: rgba(255, 255, 255, 0.75);
-        box-shadow: var(--shadow);
-      }
-
-      .ai-page .technology-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 16px;
-      }
-
-      .ai-page .technology-item {
-        padding: 24px 15px;
-        text-align: center;
-        border-radius: 14px;
-        background: linear-gradient(145deg, #fff, #f1f9fc);
-        border: 1px solid rgba(22, 134, 180, 0.1);
-        transition: 0.3s;
-      }
-
-      .ai-page .technology-item:hover {
-        transform: translateY(-5px);
-        border-color: rgba(22, 134, 180, 0.35);
-        box-shadow: 0 12px 28px rgba(22, 134, 180, 0.1);
-      }
-
-      .ai-page .technology-item strong {
-        display: block;
-        color: var(--navy);
-        font-size: 12px;
-        margin-bottom: 7px;
-      }
-
-      .ai-page .technology-item small {
-        color: #7a91a5;
-        font-size: 9px;
-      }
-
-      /* PROCESS */
-
-      .ai-page .process-section {
-        background: linear-gradient(180deg, #eaf6fb, #f8fcff);
-      }
-
-      .ai-page .process-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 20px;
-      }
-
-      .ai-page .process-card {
-        padding: 29px 22px;
-        border: 1px solid rgba(255, 255, 255, 0.95);
-        border-top: 3px solid #1686b4;
-        background: rgba(255, 255, 255, 0.82);
-        border-radius: 0 0 15px 15px;
-        box-shadow: 0 12px 30px rgba(16, 42, 67, 0.05);
-        transition: 0.3s;
-      }
-
-      .ai-page .process-card:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 18px 38px rgba(22, 134, 180, 0.12);
-      }
-
-      .ai-page .process-number {
-        color: var(--blue);
-        font-size: 34px;
-        font-weight: 900;
-        margin-bottom: 22px;
-      }
-
-      .ai-page .process-card h3 {
-        color: var(--navy);
-        font-size: 14px;
-        margin-bottom: 12px;
-      }
-
-      .ai-page .process-card p {
-        color: var(--muted);
-        font-size: 11px;
-        line-height: 1.85;
-      }
-
-      /* FAQ */
-
-      .ai-page .faq-section {
-        background: linear-gradient(180deg, #f5fbff, #e9f6fb, #f5fbff);
-        overflow: hidden;
-      }
-
-      .ai-page .faq-container {
-        max-width: 900px;
-        margin: 0 auto;
-      }
-
-      .ai-page .faq-item {
-        position: relative;
-        margin-bottom: 15px;
-        padding: 22px 25px;
-        background: rgba(255, 255, 255, 0.82);
-        border: 1px solid rgba(22, 134, 180, 0.13);
-        border-radius: 15px;
-        box-shadow: 0 8px 25px rgba(16, 42, 67, 0.035);
-        transition: 0.3s;
-      }
-
-      .ai-page .faq-item:hover,
-      .ai-page .faq-item[open] {
-        border-color: rgba(22, 134, 180, 0.4);
-        box-shadow: 0 12px 30px rgba(22, 134, 180, 0.09);
-      }
-
-      .ai-page .faq-item summary {
-        position: relative;
-        padding-right: 40px;
-        color: var(--navy);
-        font-size: 13px;
-        font-weight: 700;
-        line-height: 1.7;
-        cursor: pointer;
-        list-style: none;
-      }
-
-      .ai-page .faq-item summary::-webkit-details-marker {
-        display: none;
-      }
-
-      .ai-page .faq-item summary::after {
-        content: "+";
-        position: absolute;
-        right: 0;
-        top: 50%;
-        transform: translateY(-50%);
-        color: var(--blue);
-        font-size: 24px;
-        font-weight: 400;
-      }
-
-      .ai-page .faq-item[open] summary::after {
-        content: "−";
-      }
-
-      .ai-page .faq-item p {
-        margin-top: 16px;
-        padding-top: 15px;
-        border-top: 1px solid rgba(22, 134, 180, 0.12);
-        color: var(--muted);
-        font-size: 12px;
-        line-height: 1.9;
-      }
-
-      /* CONTACT */
-
-      .ai-page .contact-section {
-        background:
-          radial-gradient(
-            circle at 10% 70%,
-            rgba(135, 207, 235, 0.25),
-            transparent 35%
-          ),
-          linear-gradient(135deg, #f5fbff, #e8f5fb);
-      }
-
-      .ai-page .contact-grid {
-        display: grid;
-        grid-template-columns: 0.85fr 1.15fr;
-        gap: 55px;
-        align-items: start;
-      }
-
-      .ai-page .contact-info {
-        padding-top: 15px;
-      }
-
-      .ai-page .contact-info > p {
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.9;
-        margin-bottom: 30px;
-      }
-
-      .ai-page .contact-detail {
-        display: flex;
-        align-items: center;
-        gap: 15px;
-        margin: 21px 0;
-      }
-
-      .ai-page .contact-icon {
-        width: 45px;
-        height: 45px;
-        flex-shrink: 0;
-        display: grid;
-        place-items: center;
-        border: 1px solid rgba(22, 134, 180, 0.14);
-        background: rgba(255, 255, 255, 0.8);
-        color: var(--blue);
-        border-radius: 13px;
-        font-size: 18px;
-      }
-
-      .ai-page .contact-detail small {
-        display: block;
-        color: #7a91a5;
-        font-size: 9px;
-        font-weight: 800;
-        letter-spacing: 1px;
-        margin-bottom: 6px;
-      }
-
-      .ai-page .contact-detail strong {
-        color: var(--navy);
-        font-size: 12px;
-        overflow-wrap: anywhere;
-      }
-
-      /* FORM */
-
-      .ai-page .enquiry-form {
-        padding: 35px;
-        border-radius: 20px;
-        border: 1px solid rgba(255, 255, 255, 0.95);
-        background: rgba(255, 255, 255, 0.86);
-        box-shadow: 0 22px 60px rgba(16, 42, 67, 0.09);
-      }
-
-      .ai-page .enquiry-form h3 {
-        color: var(--navy);
-        font-size: 22px;
-        margin-bottom: 9px;
-      }
-
-      .ai-page .enquiry-form > p {
-        color: var(--muted);
-        font-size: 11px;
-        margin-bottom: 25px;
-        line-height: 1.7;
-      }
-
-      .ai-page .form-group {
-        margin-bottom: 17px;
-      }
-
-      .ai-page .form-group label {
-        display: block;
-        color: #34556d;
-        font-size: 10px;
-        font-weight: 800;
-        margin-bottom: 9px;
-      }
-
-      .ai-page .form-group input,
-      .ai-page .form-group select,
-      .ai-page .form-group textarea {
-        width: 100%;
-        padding: 14px 15px;
-        border: 1px solid rgba(22, 134, 180, 0.16);
-        background: #f7fcfe;
-        color: var(--navy);
-        border-radius: 10px;
-        outline: none;
-        font-size: 11px;
-        transition: 0.3s;
-      }
-
-      .ai-page .form-group input:focus,
-      .ai-page .form-group select:focus,
-      .ai-page .form-group textarea:focus {
-        border-color: var(--blue);
-        background: #fff;
-        box-shadow: 0 0 0 3px rgba(22, 134, 180, 0.09);
-      }
-
-      .ai-page .form-group select option {
-        background: #fff;
-        color: var(--navy);
-      }
-
-      .ai-page .form-group textarea {
-        min-height: 120px;
-        resize: vertical;
-      }
-
-      .ai-page .submit-btn {
-        width: 100%;
-      }
-
-      .ai-page .submit-btn:disabled {
-        opacity: 0.65;
-        cursor: not-allowed;
-        transform: none;
-      }
-
-      .ai-page .whatsapp-consent {
-        margin: 14px 0 18px;
-      }
-
-      .ai-page .whatsapp-consent label {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        color: #526b80;
-        font-size: 10px;
-        line-height: 1.7;
-        cursor: pointer;
-      }
-
-      .ai-page .whatsapp-consent input {
-        width: 16px;
-        height: 16px;
-        margin-top: 2px;
-        flex-shrink: 0;
-        accent-color: #1686b4;
-      }
-
-      .ai-page .form-message {
-        display: none;
-        padding: 13px;
-        margin-top: 15px;
-        border-radius: 10px;
-        font-size: 11px;
-        line-height: 1.7;
-      }
-
-      .ai-page .form-message.success {
-        display: block;
-        color: #137d5b;
-        background: #e9fbf3;
-        border: 1px solid #bcebd6;
-      }
-
-      .ai-page .form-message.error {
-        display: block;
-        color: #b83d3d;
-        background: #fff0f0;
-        border: 1px solid #f2cccc;
-      }
-
-      /* FINAL CTA */
-
-      .ai-page .final-cta {
-        padding: 80px 8%;
-        text-align: center;
-        background:
-          radial-gradient(
-            circle at center,
-            rgba(135, 207, 235, 0.35),
-            transparent 60%
-          ),
-          linear-gradient(135deg, #e5f4fa, #f8fcff);
-        border-top: 1px solid rgba(22, 134, 180, 0.12);
-        border-bottom: 1px solid rgba(22, 134, 180, 0.12);
-      }
-
-      .ai-page .final-cta h2 {
-        color: var(--navy);
-        font-size: clamp(30px, 4vw, 48px);
-        font-weight: 900;
-        letter-spacing: -2px;
-        margin-bottom: 17px;
-      }
-
-      .ai-page .final-cta h2 span {
-        background: linear-gradient(100deg, #1686b4, #5cc3e6);
-        background-clip: text;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
-
-      .ai-page .final-cta p {
-        color: var(--muted);
-        font-size: 12px;
-        line-height: 1.8;
-        margin-bottom: 27px;
-      }
-
-      /* FOOTER */
-
-      .ai-page footer {
-        padding: 55px 8% 25px;
-        background: #102a43;
-        color: #fff;
-      }
-
-      .ai-page .footer-content {
-        display: grid;
-        grid-template-columns: 1.4fr 1fr 1fr;
-        gap: 50px;
-        padding-bottom: 40px;
-      }
-
-      .ai-page .footer-brand p {
-        color: #b9cedd;
-        font-size: 11px;
-        line-height: 1.9;
-        max-width: 350px;
-        margin-top: 17px;
-      }
-
-      .ai-page .footer-brand .logo {
-        color: #fff;
-      }
-
-      .ai-page .footer-brand .logo span {
-        color: #75d9f3;
-      }
-
-      .ai-page .footer-column h4 {
-        color: #fff;
-        font-size: 12px;
-        margin-bottom: 20px;
-      }
-
-      .ai-page .footer-column a {
-        display: block;
-        color: #b9cedd;
-        font-size: 11px;
-        margin: 13px 0;
-        transition: 0.3s;
-      }
-
-      .ai-page .footer-column a:hover {
-        color: #75d9f3;
-        transform: translateX(3px);
-      }
-
-      .ai-page .footer-bottom {
-        border-top: 1px solid rgba(255, 255, 255, 0.13);
-        padding-top: 22px;
-        display: flex;
-        justify-content: space-between;
-        gap: 15px;
-        flex-wrap: wrap;
-        color: #b9cedd;
-        font-size: 10px;
-      }
-
-      /* BACK TO TOP */
-
-      .ai-page .back-to-top {
-        position: fixed;
-        right: 25px;
-        bottom: 25px;
-        width: 43px;
-        height: 43px;
-        display: grid;
-        place-items: center;
-        background: var(--gradient);
-        color: #fff;
-        border-radius: 50%;
-        font-size: 20px;
-        font-weight: 900;
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(10px);
-        transition: 0.3s;
-        z-index: 900;
-        box-shadow: 0 8px 22px rgba(22, 134, 180, 0.22);
-      }
-
-      .ai-page .back-to-top.show {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0);
-      }
-
-      /* REVEAL */
-
-      .ai-page .reveal {
-        opacity: 0;
-        transform: translateY(28px);
-        transition:
-          opacity 0.8s ease,
-          transform 0.8s ease;
-      }
-
-      .ai-page .reveal.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      /* TABLET */
-
-      @media (max-width: 1050px) {
-        .ai-page .ai-hero {
-          gap: 35px;
-        }
-
-        .ai-page .services-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .ai-page .process-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-
-        .ai-page .technology-grid {
-          grid-template-columns: repeat(3, 1fr);
-        }
-
-        .ai-page .chip-one {
-          left: -10px;
-        }
-
-        .ai-page .chip-two {
-          right: -10px;
-        }
-      }
-
-      /* MOBILE NAVIGATION */
-
-      @media (max-width: 800px) {
-        .ai-page .navbar {
-          padding: 16px 5%;
-        }
-
-        .ai-page .menu-toggle {
-          display: block;
-        }
-
-        .ai-page .nav-links {
-          position: absolute;
-          top: 100%;
-          left: 0;
-          width: 100%;
-          padding: 22px 6%;
-          background: rgba(255, 255, 255, 0.97);
-          backdrop-filter: blur(20px);
-          display: none;
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 22px;
-          border-bottom: 1px solid var(--border);
-          box-shadow: 0 15px 30px rgba(16, 42, 67, 0.08);
-        }
-
-        .ai-page .nav-links.active {
-          display: flex;
-        }
-
-        .ai-page .ai-hero {
-          grid-template-columns: 1fr;
-          padding-top: 140px;
-          gap: 70px;
-        }
-
-        .ai-page .hero-content {
-          text-align: center;
-        }
-
-        .ai-page .hero-content > p {
-          margin-left: auto;
-          margin-right: auto;
-        }
-
-        .ai-page .hero-buttons,
-        .ai-page .hero-meta {
-          justify-content: center;
-        }
-
-        .ai-page .hero-visual {
-          width: min(100%, 570px);
-          margin: auto;
-        }
-
-        .ai-page .intro-grid,
-        .ai-page .contact-grid {
-          grid-template-columns: 1fr;
-          gap: 42px;
-        }
-
-        .ai-page .intro-visual {
-          min-height: 320px;
-        }
-
-        .ai-page .footer-content {
-          grid-template-columns: 1fr 1fr;
-        }
-
-        .ai-page .footer-brand {
-          grid-column: 1/-1;
-        }
-      }
-
-      /* SMALL MOBILE */
-
-      @media (max-width: 550px) {
-        .ai-page section {
-          padding: 78px 6%;
-        }
-
-        .ai-page .ai-hero {
-          min-height: auto;
-          padding: 125px 6% 80px;
-        }
-
-        .ai-page .hero-content h1 {
-          font-size: clamp(39px, 10vw, 54px);
-          letter-spacing: -2px;
-        }
-
-        .ai-page .hero-content > p {
-          font-size: 13px;
-        }
-
-        .ai-page .hero-meta {
-          gap: 17px;
-        }
-
-        .ai-page .hero-meta strong {
-          font-size: 14px;
-        }
-
-        .ai-page .dashboard {
-          padding: 15px;
-          animation: none;
-          transform: none;
-        }
-
-        .ai-page .dashboard-heading h3 {
-          font-size: 18px;
-        }
-
-        .ai-page .stat-card {
-          padding: 12px;
-        }
-
-        .ai-page .stat-card strong {
-          font-size: 18px;
-        }
-
-        .ai-page .chip-one {
-          left: -5px;
-          top: -35px;
-        }
-
-        .ai-page .chip-two {
-          right: -5px;
-          bottom: -35px;
-        }
-
-        .ai-page .services-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .ai-page .service-card {
-          min-height: 230px;
-        }
-
-        .ai-page .technology-panel {
-          padding: 18px;
-        }
-
-        .ai-page .technology-grid {
-          grid-template-columns: repeat(2, 1fr);
-          gap: 10px;
-        }
-
-        .ai-page .technology-item {
-          padding: 18px 8px;
-        }
-
-        .ai-page .process-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .ai-page .intro-points {
-          grid-template-columns: 1fr;
-        }
-
-        .ai-page .enquiry-form {
-          padding: 24px 18px;
-        }
-
-        .ai-page .faq-item {
-          padding: 18px 17px;
-        }
-
-        .ai-page .faq-item summary {
-          font-size: 12px;
-          padding-right: 30px;
-        }
-
-        .ai-page .faq-item p {
-          font-size: 11px;
-        }
-
-        .ai-page .footer-content {
-          grid-template-columns: 1fr;
-          gap: 25px;
-        }
-
-        .ai-page .footer-brand {
-          grid-column: auto;
-        }
-
-        .ai-page .footer-bottom {
-          flex-direction: column;
-        }
-
-        .ai-page .final-cta {
-          padding: 65px 6%;
-        }
-
-        .ai-page .hero-buttons {
-          flex-direction: column;
-          align-items: center;
-        }
-
-        .ai-page .hero-buttons a {
-          width: 100%;
-          max-width: 310px;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .ai-page *,
-        .ai-page *::before,
-        .ai-page *::after {
-          scroll-behavior: auto !important;
-          animation-duration: 0.01ms !important;
-          transition-duration: 0.01ms !important;
-        }
-
-        .ai-page .reveal {
-          opacity: 1;
-          transform: none;
-        }
-      }
-      /* PROCESS CAROUSEL */
-
-      .ai-page .process-section {
-        padding: 100px 7%;
-        overflow: hidden;
-        background: transparent;
-      }
-
-      .ai-page .process-heading {
-        text-align: center;
-        margin-bottom: 55px;
-      }
-
-      .ai-page .process-heading span {
-        color: #65eaff;
-        font-size: 12px;
-        letter-spacing: 4px;
-        font-weight: 700;
-      }
-
-      .ai-page .process-heading h2 {
-        color: #f4fbff;
-        font-size: clamp(30px, 4vw, 46px);
-        margin: 15px 0;
-      }
-
-      .ai-page .process-heading h2 strong {
-        color: #65eaff;
-      }
-
-      .ai-page .process-heading p {
-        color: #9aafc4;
-      }
-
-      .ai-page .process-carousel {
-        max-width: 1100px;
-        margin: auto;
-        overflow: hidden;
-      }
-
-      .ai-page .process-track {
-        display: flex;
-        gap: 22px;
-        transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
-        will-change: transform;
-      }
-
-      .ai-page .process-card {
-        flex: 0 0 calc((100% - 44px) / 3);
-        min-height: 285px;
-        padding: 32px 27px;
-        position: relative;
-        border: 1px solid rgba(101, 234, 255, 0.17);
-        border-radius: 20px;
-        background: linear-gradient(
-          145deg,
-          rgba(15, 39, 62, 0.95),
-          rgba(5, 17, 33, 0.95)
-        );
-        transition:
-          border-color 0.3s,
-          box-shadow 0.3s;
-      }
-
-      .ai-page .process-card:hover {
-        border-color: #65eaff;
-        box-shadow: 0 0 30px rgba(0, 217, 255, 0.13);
-      }
-
-      .ai-page .process-number {
-        position: absolute;
-        right: 25px;
-        top: 22px;
-        font-size: 35px;
-        font-weight: 800;
-        color: rgba(101, 234, 255, 0.16);
-      }
-
-      .ai-page .process-icon {
-        width: 55px;
-        height: 55px;
-        display: grid;
-        place-items: center;
-        border-radius: 15px;
-        color: #65eaff;
-        font-size: 30px;
-        background: rgba(0, 217, 255, 0.09);
-        border: 1px solid rgba(101, 234, 255, 0.2);
-        margin-bottom: 28px;
-      }
-
-      .ai-page .process-card h3 {
-        color: #f4fbff;
-        font-size: 19px;
-        margin-bottom: 13px;
-      }
-
-      .ai-page .process-card p {
-        color: #9aafc4;
-        font-size: 14px;
-        line-height: 1.8;
-      }
-
-      .ai-page .process-pagination {
-        display: flex;
-        justify-content: center;
-        gap: 9px;
-        margin-top: 35px;
-      }
-
-      .ai-page .process-pagination span {
-        width: 9px;
-        height: 9px;
-        border-radius: 20px;
-        background: #38516a;
-        transition: all 0.3s;
-      }
-
-      .ai-page .process-pagination span.active {
-        width: 30px;
-        background: #65eaff;
-        box-shadow: 0 0 12px rgba(101, 234, 255, 0.5);
-      }
-
-      @media (max-width: 800px) {
-        .ai-page .process-card {
-          flex-basis: calc((100% - 22px) / 2);
-        }
-      }
-
-      @media (max-width: 550px) {
-        .ai-page .process-section {
-          padding: 75px 6%;
-        }
-
-        .ai-page .process-card {
-          flex-basis: 100%;
-          min-height: 260px;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .ai-page .process-track {
-          transition: none;
-        }
-      }
-      /* PROCESS CARD COLOR */
-
-      .ai-page .process-card {
-        background: linear-gradient(
-          145deg,
-          rgba(10, 35, 58, 0.96),
-          rgba(7, 20, 42, 0.98)
-        ) !important;
-
-        border: 1px solid rgba(101, 234, 255, 0.25) !important;
-
-        border-radius: 20px;
-        box-shadow: 0 8px 30px rgba(0, 217, 255, 0.06);
-      }
-
-      .ai-page .process-card:hover {
-        background: linear-gradient(145deg, #103957, #091c36) !important;
-
-        border-color: #65eaff !important;
-        box-shadow: 0 0 25px rgba(0, 217, 255, 0.15);
-      }
-      /* PROCESS HEADING ALIGNMENT FIX */
-
-      .ai-page .process-section .process-heading {
-        display: block !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        margin: 0 auto 55px !important;
-        text-align: center !important;
-      }
-
-      .ai-page .process-section .process-heading span {
-        display: block !important;
-        width: 100% !important;
-        text-align: center !important;
-      }
-
-      .ai-page .process-section .process-heading h2 {
-        display: block !important;
-        width: 100% !important;
-        text-align: center !important;
-        margin: 15px auto !important;
-        padding: 0 !important;
-        float: none !important;
-        transform: none !important;
-      }
-
-      .ai-page .process-section .process-heading h2 strong {
-        display: inline !important;
-      }
-
-      .ai-page .process-section .process-heading p {
-        display: block !important;
-        width: 100% !important;
-        text-align: center !important;
-        margin: 0 auto !important;
-      }
-      .ai-page #process .process-heading h2 {
-        text-align: center !important;
-        width: 100% !important;
-        max-width: none !important;
-        margin: 15px 0 !important;
-        padding: 0 !important;
-        float: none !important;
-        inset: auto !important;
-        transform: none !important;
-        position: static !important;
-        direction: ltr !important;
-        align-self: stretch !important;
-      }
-      /* PROCESS TITLE COLOR FIX */
-
-      .ai-page .process-heading h2 {
-        color: #f4fbff !important;
-        opacity: 1 !important;
-        visibility: visible !important;
-      }
-
-      .ai-page .process-heading h2 strong {
-        color: #65eaff !important;
-        opacity: 1 !important;
-        visibility: visible !important;
-      }
-      .ai-page .process-heading h2 {
-        color: #ffffff !important;
-        -webkit-text-fill-color: #ffffff !important;
-        opacity: 1 !important;
-        text-shadow: 0 0 15px rgba(101, 234, 255, 0.15) !important;
-      }
-
-      .ai-page .process-heading h2 strong {
-        color: #65eaff !important;
-        -webkit-text-fill-color: #65eaff !important;
-      }
-      .ai-page .process-heading h2 {
-        background: linear-gradient(
-          90deg,
-          #65eaff,
-          #9bceff,
-          #8b9cff
-        ) !important;
-
-        -webkit-background-clip: text !important;
-        background-clip: text !important;
-        -webkit-text-fill-color: transparent !important;
-        color: transparent !important;
-      }
-
-      .ai-page .process-heading h2 strong {
-        background: linear-gradient(90deg, #65eaff, #8b9cff) !important;
-
-        -webkit-background-clip: text !important;
-        background-clip: text !important;
-        -webkit-text-fill-color: transparent !important;
-      }
-    </style>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="features.css" />
+    <link rel="stylesheet" href="theme.css" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Service",
-        "name": "AI and WhatsApp Automation Services",
-        "serviceType": "AI Automation and WhatsApp Automation",
-        "description": "AI TAGS INNOVATION provides AI chatbot development, WhatsApp automation and business workflow automation to help businesses manage customer communication and improve productivity.",
+        "name": "AI & Automation Services",
+        "serviceType": "AI Chatbot Development and WhatsApp Automation",
+        "description": "AI chatbot development, WhatsApp automation and intelligent business workflow solutions for businesses across Tamil Nadu.",
         "provider": {
           "@type": "Organization",
           "@id": "https://aitagsinnovation.netlify.app/#organization",
@@ -1834,221 +73,322 @@
         "url": "https://aitagsinnovation.netlify.app/ai-automation.html"
       }
     </script>
-    <link rel="stylesheet" href="features.css" />
   </head>
 
-  <body class="ai-page">
-    <div class="scroll-progress" id="scrollProgress"></div>
+  <body class="site-theme ai-page">
+    <div id="scrollProgress"></div>
 
     <!-- NAVBAR -->
-    <header class="navbar">
-      <a href="index.html" class="logo">AI TAGS <span>INNOVATION</span></a>
-
-      <button
-        class="menu-toggle"
-        id="menuToggle"
-        aria-label="Toggle navigation"
-        aria-expanded="false"
-      >
-        ☰
-      </button>
-
-      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="index.html#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#technology">Technology</a>
-        <a href="#process">Process</a>
-        <a href="#faq">FAQ</a>
-
-        <a
-          href="https://wa.me/917603898500"
-          class="nav-contact"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat on WhatsApp"
-        >
-          <svg viewBox="0 0 32 32" width="24" height="24" fill="currentColor">
-            <path
-              d="M16 3C8.83 3 3 8.83 3 16c0 2.28.6 4.42 1.65 6.28L3 29l6.9-1.6A12.94 12.94 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm0 23.7c-1.92 0-3.8-.52-5.44-1.5l-.39-.23-4.1.96 1-4-.25-.4A10.68 10.68 0 1 1 16 26.7zm5.86-8.01c-.32-.16-1.9-.94-2.2-1.05-.3-.1-.5-.16-.71.16-.2.32-.81 1.05-.99 1.26-.18.21-.36.24-.68.08-.32-.16-1.35-.5-2.57-1.6-.95-.85-1.6-1.9-1.79-2.22-.18-.32-.02-.5.14-.66.14-.14.32-.36.48-.53.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.97-2.34-.26-.61-.52-.53-.71-.54h-.6c-.21 0-.55.08-.84.4-.29.32-1.1 1.07-1.1 2.61s1.13 3.03 1.29 3.24c.16.21 2.22 3.39 5.37 4.75.75.32 1.33.52 1.79.66.75.24 1.43.2 1.97.12.6-.09 1.9-.78 2.16-1.53.26-.76.26-1.41.18-1.55-.08-.13-.29-.21-.6-.37z"
-            />
-          </svg>
+    <header class="header">
+      <div class="nav-container">
+        <a href="index.html" class="logo" aria-label="AI TAGS INNOVATION Home">
+          <span class="logo-mark">AI</span>
+          <span class="logo-name">AI TAGS <span>INNOVATION</span></span>
         </a>
-      </nav>
+
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="mainNavbar"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="navbar" id="mainNavbar" aria-label="Main navigation">
+          <a href="index.html#home">Home</a>
+          <a href="services.html">All Services</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#technology">Technology</a>
+          <a href="#process">Process</a>
+          <a href="#faq">FAQ</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="#contact">Contact</a>
+
+          <a
+            href="https://wa.me/917603898500"
+            class="nav-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Let's Talk
+          </a>
+        </nav>
+      </div>
     </header>
 
     <main>
       <!-- HERO -->
-      <section class="ai-hero">
-        <div class="hero-content reveal">
-          <div class="hero-tag">
-            <i></i>
-            INTELLIGENT BUSINESS SOLUTIONS
-          </div>
+      <section class="page-hero">
+        <div class="hero-bg" aria-hidden="true">
+          <span class="hero-blob blob-a"></span>
+          <span class="hero-blob blob-b"></span>
+          <span class="hero-blob blob-c"></span>
 
-          <h1>AUTOMATE <span>THE FUTURE.</span></h1>
+          <svg
+            class="hero-waves wave-back"
+            viewBox="0 0 2880 420"
+            preserveAspectRatio="none"
+            focusable="false"
+          >
+            <defs>
+              <linearGradient
+                id="waveGradBack"
+                gradientUnits="userSpaceOnUse"
+                x1="0"
+                y1="0"
+                x2="1440"
+                y2="0"
+                spreadMethod="reflect"
+              >
+                <stop offset="0" stop-color="#17dcd8" stop-opacity="0.55" />
+                <stop offset="0.55" stop-color="#4f8dff" stop-opacity="0.45" />
+                <stop offset="1" stop-color="#9b4dff" stop-opacity="0.5" />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#waveGradBack)"
+              d="M0 210 C262 90 458 90 720 210 S1178 330 1440 210 C1702 90 1898 90 2160 210 S2618 330 2880 210 V420 H0 Z"
+            />
+          </svg>
 
-          <p>
-            Transform the way your business works with intelligent AI solutions,
-            smart chatbots and powerful automation systems. Reduce repetitive
-            tasks, improve customer experiences and build a smarter business.
-          </p>
+          <svg
+            class="hero-waves wave-mid"
+            viewBox="0 0 2880 420"
+            preserveAspectRatio="none"
+            focusable="false"
+          >
+            <defs>
+              <linearGradient
+                id="waveGradMid"
+                gradientUnits="userSpaceOnUse"
+                x1="0"
+                y1="0"
+                x2="1440"
+                y2="0"
+                spreadMethod="reflect"
+              >
+                <stop offset="0" stop-color="#12d4d6" stop-opacity="0.8" />
+                <stop offset="0.5" stop-color="#3b82ff" stop-opacity="0.72" />
+                <stop offset="1" stop-color="#8a3ffc" stop-opacity="0.78" />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#waveGradMid)"
+              d="M0 250 C262 170 458 170 720 250 S1178 330 1440 250 C1702 170 1898 170 2160 250 S2618 330 2880 250 V420 H0 Z"
+            />
+          </svg>
 
-          <div class="hero-buttons">
-            <a href="#contact" class="primary-btn">Build Your AI Solution →</a>
-            <a href="#services" class="secondary-btn">Explore Services</a>
-          </div>
-
-          <div class="hero-meta">
-            <div>
-              <strong>AI Powered</strong>
-              <small>Intelligent Solutions</small>
-            </div>
-            <div>
-              <strong>24/7</strong>
-              <small>Automated Support</small>
-            </div>
-            <div>
-              <strong>Smart</strong>
-              <small>Business Workflows</small>
-            </div>
-          </div>
+          <svg
+            class="hero-waves wave-front"
+            viewBox="0 0 2880 420"
+            preserveAspectRatio="none"
+            focusable="false"
+          >
+            <path
+              fill="rgba(255,255,255,0.28)"
+              d="M0 300 C262 240 458 240 720 300 S1178 360 1440 300 C1702 240 1898 240 2160 300 S2618 360 2880 300 V420 H0 Z"
+            />
+          </svg>
         </div>
 
-        <div class="hero-visual reveal">
-          <div class="floating-chip chip-one">✦ AI ASSISTANT ACTIVE</div>
+        <div class="page-hero-container">
+          <div class="page-hero-content">
+            <span class="hero-eyebrow">INTELLIGENT BUSINESS SOLUTIONS</span>
 
-          <div class="dashboard">
-            <div class="dashboard-top">
-              <div class="dashboard-brand">AI BUSINESS CONTROL</div>
-              <div class="dashboard-status">SYSTEM ONLINE</div>
+            <h1>AUTOMATE <span>THE FUTURE.</span></h1>
+
+            <p>
+              Transform the way your business works with intelligent AI
+              solutions, smart chatbots and powerful automation systems. Reduce
+              repetitive tasks, improve customer experiences and build a smarter
+              business.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#contact" class="primary-btn">Build Your AI Solution</a>
+              <a href="services.html" class="primary-btn"> Explore Services </a>
             </div>
 
-            <div class="dashboard-heading">
-              <small>INTELLIGENT AUTOMATION</small>
-              <h3>Your Business, Smarter.</h3>
-            </div>
-
-            <div class="dashboard-stats">
-              <div class="stat-card">
-                <small>AI ASSISTANT</small>
-                <strong>Active</strong>
-                <span>● Running smoothly</span>
-              </div>
-              <div class="stat-card">
-                <small>WORKFLOW</small>
-                <strong>24/7</strong>
-                <span>● Automated</span>
-              </div>
-              <div class="stat-card">
-                <small>MESSAGING</small>
-                <strong>Smart</strong>
-                <span>● Connected</span>
-              </div>
-              <div class="stat-card">
-                <small>INTEGRATION</small>
-                <strong>Ready</strong>
-                <span>● Operational</span>
-              </div>
-            </div>
-
-            <div class="activity-box">
-              <div class="activity-title">
-                RECENT AUTOMATION
-                <span>LIVE ACTIVITY</span>
-              </div>
-
-              <div class="activity-row">
-                <div class="activity-icon">✦</div>
-                <div class="activity-text">
-                  <strong>AI Customer Assistant</strong>
-                  <small>Automated customer response</small>
-                </div>
-                <div class="activity-check">✓</div>
-              </div>
-
-              <div class="activity-row">
-                <div class="activity-icon">↗</div>
-                <div class="activity-text">
-                  <strong>WhatsApp Automation</strong>
-                  <small>Message workflow connected</small>
-                </div>
-                <div class="activity-check">✓</div>
-              </div>
-
-              <div class="activity-row">
-                <div class="activity-icon">⚙</div>
-                <div class="activity-text">
-                  <strong>Business Workflow</strong>
-                  <small>Process automation ready</small>
-                </div>
-                <div class="activity-check">✓</div>
-              </div>
+            <div class="hero-trust">
+              <span>AI Powered · Intelligent Solutions</span>
+              <span>24/7 · Automated Support</span>
+              <span>Smart · Business Workflows</span>
             </div>
           </div>
 
-          <div class="floating-chip chip-two">⚡ SMART WORKFLOW</div>
+          <div class="hero-panel-wrap">
+            <div class="hero-float-pill pill-top">
+              <span>✦</span>
+              <div>
+                <strong>AI ASSISTANT ACTIVE</strong>
+                <small>Instant enquiry handling</small>
+              </div>
+            </div>
+
+            <div class="hero-glass-panel">
+              <div class="hero-panel-top">
+                <span class="hero-panel-brand">AI BUSINESS CONTROL</span>
+                <span class="hero-panel-status">SYSTEM ONLINE</span>
+              </div>
+
+              <div class="hero-panel-heading">
+                <small>INTELLIGENT AUTOMATION</small>
+                <h3>Your Business, <span>Smarter.</span></h3>
+              </div>
+
+              <div class="hero-panel-stats">
+                <div class="hero-panel-stat">
+                  <small>AI ASSISTANT</small>
+                  <strong>Active</strong>
+                  <span>● Running smoothly</span>
+                </div>
+                <div class="hero-panel-stat">
+                  <small>WORKFLOW</small>
+                  <strong>24/7</strong>
+                  <span>● Automated</span>
+                </div>
+                <div class="hero-panel-stat">
+                  <small>MESSAGING</small>
+                  <strong>Smart</strong>
+                  <span>● Connected</span>
+                </div>
+                <div class="hero-panel-stat">
+                  <small>INTEGRATION</small>
+                  <strong>Ready</strong>
+                  <span>● Operational</span>
+                </div>
+              </div>
+
+              <div class="hero-panel-activity">
+                <div class="hero-panel-activity-head">
+                  RECENT AUTOMATION
+                  <span>LIVE ACTIVITY</span>
+                </div>
+
+                <div class="hero-activity-row">
+                  <div class="hero-activity-icon">✦</div>
+                  <div>
+                    <strong>AI Customer Assistant</strong>
+                    <small>Automated customer response</small>
+                  </div>
+                  <div class="hero-activity-check">✓</div>
+                </div>
+
+                <div class="hero-activity-row">
+                  <div class="hero-activity-icon">↗</div>
+                  <div>
+                    <strong>WhatsApp Automation</strong>
+                    <small>Message workflow connected</small>
+                  </div>
+                  <div class="hero-activity-check">✓</div>
+                </div>
+
+                <div class="hero-activity-row">
+                  <div class="hero-activity-icon">⚙</div>
+                  <div>
+                    <strong>Business Workflow</strong>
+                    <small>Process automation ready</small>
+                  </div>
+                  <div class="hero-activity-check">✓</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-float-pill pill-bottom">
+              <span>⚡</span>
+              <div>
+                <strong>SMART WORKFLOW</strong>
+                <small>Connected automation</small>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- ABOUT -->
-      <section class="intro-section" id="about">
-        <div class="intro-grid">
-          <div class="intro-visual reveal">
-            <div class="ai-orbit">
-              <div class="ai-core">AI</div>
-            </div>
-          </div>
-
-          <div class="intro-content reveal">
-            <div class="section-label">ABOUT AI & AUTOMATION</div>
-
-            <h2 class="section-title">
-              MAKE YOUR BUSINESS <span>WORK SMARTER.</span>
-            </h2>
-
+      <section class="section section-alt" id="about">
+        <div class="split-intro reverse reveal">
+          <div class="split-intro-copy">
+            <span class="section-tag">ABOUT AI &amp; AUTOMATION</span>
+            <h2>MAKE YOUR BUSINESS <span>WORK SMARTER.</span></h2>
             <p>
               At AI TAGS INNOVATION, we create intelligent automation solutions
               that help businesses simplify everyday operations and improve
               productivity.
             </p>
-
             <p>
               From AI-powered customer support to WhatsApp automation and
               connected business workflows, we help turn repetitive processes
               into efficient digital systems.
             </p>
 
-            <div class="intro-points">
-              <div class="intro-point">
+            <div class="check-pills">
+              <div class="check-pill">
                 <span>✦</span> Intelligent Automation
               </div>
-              <div class="intro-point">
+              <div class="check-pill">
                 <span>✦</span> Smart Customer Support
               </div>
-              <div class="intro-point"><span>✦</span> Connected Workflows</div>
-              <div class="intro-point"><span>✦</span> Business Efficiency</div>
+              <div class="check-pill"><span>✦</span> Connected Workflows</div>
+              <div class="check-pill"><span>✦</span> Business Efficiency</div>
+            </div>
+          </div>
+
+          <div class="ai-orbit-showcase">
+            <div class="ai-orbit-ring"></div>
+            <div class="ai-orbit-ring ai-ring-two"></div>
+
+            <div class="ai-orbit-core">
+              <span class="ai-core-glow"></span>
+              <strong>AI</strong>
+              <small>INTELLIGENCE</small>
+            </div>
+
+            <div class="ai-orbit-node ai-node-one">
+              <span>✦</span>
+              <small>CHATBOTS</small>
+            </div>
+
+            <div class="ai-orbit-node ai-node-two">
+              <span>⚙</span>
+              <small>WORKFLOWS</small>
+            </div>
+
+            <div class="ai-orbit-node ai-node-three">
+              <span>⌘</span>
+              <small>APIs</small>
+            </div>
+
+            <div class="ai-orbit-node ai-node-four">
+              <span>◎</span>
+              <small>AUTOMATION</small>
             </div>
           </div>
         </div>
       </section>
 
       <!-- SERVICES -->
-      <section class="services-section" id="services">
-        <div class="center-heading reveal">
-          <div class="section-label">WHAT WE BUILD</div>
-          <h2 class="section-title">AI & AUTOMATION <span>SOLUTIONS</span></h2>
-          <p class="section-description">
+      <section class="section" id="services">
+        <div class="section-heading reveal">
+          <span class="section-tag">WHAT WE BUILD</span>
+          <h2>AI &amp; AUTOMATION <span>SOLUTIONS</span></h2>
+          <p>
             Practical intelligent solutions designed to simplify your business
             operations, improve communication and create better customer
             experiences.
           </p>
         </div>
 
-        <div class="services-grid">
-          <article class="service-card reveal">
-            <span class="service-number">01</span>
-            <div class="service-icon">🤖</div>
+        <div class="cards-grid-3">
+          <article class="glass-card reveal">
+            <span class="card-num">01</span>
+            <div class="card-icon">🤖</div>
             <h3>AI Chatbots</h3>
             <p>
               Intelligent chat assistants that answer customer questions,
@@ -2056,15 +396,15 @@
             </p>
             <a
               href="#contact"
-              class="service-enquire"
+              class="card-action-link service-enquire"
               data-service="AI Chatbots"
               >Enquire Now →</a
             >
           </article>
 
-          <article class="service-card reveal">
-            <span class="service-number">02</span>
-            <div class="service-icon">💬</div>
+          <article class="glass-card reveal">
+            <span class="card-num">02</span>
+            <div class="card-icon">💬</div>
             <h3>WhatsApp Automation</h3>
             <p>
               Automated WhatsApp responses, customer enquiries and communication
@@ -2072,15 +412,15 @@
             </p>
             <a
               href="#contact"
-              class="service-enquire"
+              class="card-action-link service-enquire"
               data-service="WhatsApp Automation"
               >Enquire Now →</a
             >
           </article>
 
-          <article class="service-card reveal">
-            <span class="service-number">03</span>
-            <div class="service-icon">⚙️</div>
+          <article class="glass-card reveal">
+            <span class="card-num">03</span>
+            <div class="card-icon">⚙️</div>
             <h3>Business Process Automation</h3>
             <p>
               Simplify repetitive business tasks using connected systems and
@@ -2088,15 +428,15 @@
             </p>
             <a
               href="#contact"
-              class="service-enquire"
+              class="card-action-link service-enquire"
               data-service="Business Process Automation"
               >Enquire Now →</a
             >
           </article>
 
-          <article class="service-card reveal">
-            <span class="service-number">04</span>
-            <div class="service-icon">🧠</div>
+          <article class="glass-card reveal">
+            <span class="card-num">04</span>
+            <div class="card-icon">🧠</div>
             <h3>AI Business Solutions</h3>
             <p>
               Smart AI-powered solutions designed around your business
@@ -2104,116 +444,130 @@
             </p>
             <a
               href="#contact"
-              class="service-enquire"
+              class="card-action-link service-enquire"
               data-service="AI Business Solutions"
               >Enquire Now →</a
             >
           </article>
 
-          <article class="service-card reveal">
-            <span class="service-number">05</span>
-            <div class="service-icon">🔔</div>
+          <article class="glass-card reveal">
+            <span class="card-num">05</span>
+            <div class="card-icon">🔔</div>
             <h3>Automated Notifications</h3>
             <p>
               Automated alerts, updates and notification systems that help keep
               customers and teams informed.
             </p>
+            <a
+              href="#contact"
+              class="card-action-link service-enquire"
+              data-service="Automated Notifications"
+              >Enquire Now →</a
+            >
           </article>
 
-          <article class="service-card reveal">
-            <span class="service-number">06</span>
-            <div class="service-icon">🔗</div>
+          <article class="glass-card reveal">
+            <span class="card-num">06</span>
+            <div class="card-icon">🔗</div>
             <h3>System Integration</h3>
             <p>
               Connect business applications, APIs and digital tools to create a
               more connected working environment.
             </p>
+            <a
+              href="#contact"
+              class="card-action-link service-enquire"
+              data-service="System Integration"
+              >Enquire Now →</a
+            >
           </article>
         </div>
       </section>
 
       <!-- TECHNOLOGY -->
-      <section class="technology-section" id="technology">
-        <div class="center-heading reveal">
-          <div class="section-label">OUR TECHNOLOGY TOOLKIT</div>
-          <h2 class="section-title">
-            POWERED BY <span>SMART TECHNOLOGY</span>
-          </h2>
-          <p class="section-description">
+      <section class="section section-alt" id="technology">
+        <div class="section-heading reveal">
+          <span class="section-tag">OUR TECHNOLOGY TOOLKIT</span>
+          <h2>POWERED BY <span>SMART TECHNOLOGY</span></h2>
+          <p>
             We use modern AI platforms, automation tools and integration
             technologies to build reliable digital solutions.
           </p>
         </div>
 
-        <div class="technology-panel reveal">
-          <div class="technology-grid">
-            <div class="technology-item">
-              <strong>Artificial Intelligence</strong
-              ><small>AI-powered solutions</small>
+        <div class="tech-panel-wrap reveal">
+          <div class="tech-stack-grid">
+            <div class="tech-stack-card">
+              <strong>Artificial Intelligence</strong>
+              <small>AI-powered solutions</small>
             </div>
-            <div class="technology-item">
-              <strong>Chatbot Systems</strong
-              ><small>Conversational experiences</small>
+            <div class="tech-stack-card">
+              <strong>Chatbot Systems</strong>
+              <small>Conversational experiences</small>
             </div>
-            <div class="technology-item">
-              <strong>WhatsApp API</strong><small>Business messaging</small>
+            <div class="tech-stack-card">
+              <strong>WhatsApp API</strong>
+              <small>Business messaging</small>
             </div>
-            <div class="technology-item">
-              <strong>REST APIs</strong><small>System communication</small>
+            <div class="tech-stack-card">
+              <strong>REST APIs</strong>
+              <small>System communication</small>
             </div>
-            <div class="technology-item">
-              <strong>Workflow Tools</strong><small>Process automation</small>
+            <div class="tech-stack-card">
+              <strong>Workflow Tools</strong>
+              <small>Process automation</small>
             </div>
-            <div class="technology-item">
-              <strong>Cloud Platforms</strong
-              ><small>Digital infrastructure</small>
+            <div class="tech-stack-card">
+              <strong>Cloud Platforms</strong>
+              <small>Digital infrastructure</small>
             </div>
-            <div class="technology-item">
-              <strong>Java & Backend</strong
-              ><small>Application development</small>
+            <div class="tech-stack-card">
+              <strong>Java &amp; Backend</strong>
+              <small>Application development</small>
             </div>
-            <div class="technology-item">
-              <strong>Database Systems</strong><small>Data management</small>
+            <div class="tech-stack-card">
+              <strong>Database Systems</strong>
+              <small>Data management</small>
             </div>
           </div>
         </div>
       </section>
 
       <!-- PROCESS SECTION -->
-      <section class="process-section" id="process">
-        <div class="process-heading">
-          <span>HOW WE WORK</span>
-          <h2>Our Development <strong>Process</strong></h2>
+      <section class="section" id="process">
+        <div class="section-heading reveal">
+          <span class="section-tag">HOW WE WORK</span>
+          <h2>Our Development <span>Process</span></h2>
           <p>From your idea to a powerful digital solution.</p>
         </div>
 
         <div class="process-carousel">
           <div class="process-track" id="processTrack">
             <div class="process-card">
-              <span class="process-number">01</span>
-              <div class="process-icon">⌕</div>
+              <span class="step-badge">01</span>
+              <div class="step-icon">⌕</div>
               <h3>Understand Requirements</h3>
               <p>We understand your business needs, challenges and goals.</p>
             </div>
 
             <div class="process-card">
-              <span class="process-number">02</span>
-              <div class="process-icon">✧</div>
+              <span class="step-badge">02</span>
+              <div class="step-icon">✧</div>
               <h3>Plan The Solution</h3>
               <p>We create a smart strategy and plan the right solution.</p>
             </div>
 
             <div class="process-card">
-              <span class="process-number">03</span>
-              <div class="process-icon">⌘</div>
-              <h3>Develop & Integrate</h3>
+              <span class="step-badge">03</span>
+              <div class="step-icon">⌘</div>
+              <h3>Develop &amp; Integrate</h3>
               <p>We build and integrate the automation system.</p>
             </div>
 
             <div class="process-card">
-              <span class="process-number">04</span>
-              <div class="process-icon">✓</div>
-              <h3>Test & Deliver</h3>
+              <span class="step-badge">04</span>
+              <div class="step-icon">✓</div>
+              <h3>Test &amp; Deliver</h3>
               <p>We test everything and deliver a reliable solution.</p>
             </div>
           </div>
@@ -2228,18 +582,18 @@
       </section>
 
       <!-- FAQ -->
-      <section class="faq-section" id="faq">
-        <div class="center-heading reveal">
-          <div class="section-label">FREQUENTLY ASKED QUESTIONS</div>
-          <h2 class="section-title">AI AUTOMATION <span>FAQs</span></h2>
-          <p class="section-description">
+      <section class="section section-alt" id="faq">
+        <div class="section-heading reveal">
+          <span class="section-tag">FREQUENTLY ASKED QUESTIONS</span>
+          <h2>AI AUTOMATION <span>FAQs</span></h2>
+          <p>
             Find answers to common questions about AI chatbots, WhatsApp
             automation and intelligent business solutions.
           </p>
         </div>
 
-        <div class="faq-container">
-          <details class="faq-item">
+        <div class="faq-list">
+          <details class="faq-item reveal">
             <summary>What is AI automation?</summary>
             <p>
               AI automation uses artificial intelligence to simplify repetitive
@@ -2247,7 +601,7 @@
             </p>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item reveal">
             <summary>What is WhatsApp automation?</summary>
             <p>
               WhatsApp automation helps businesses send automated responses,
@@ -2256,7 +610,7 @@
             </p>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item reveal">
             <summary>Can AI chatbots answer customer questions 24/7?</summary>
             <p>
               Yes. AI chatbots can provide automated responses at any time,
@@ -2264,7 +618,7 @@
             </p>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item reveal">
             <summary>How can AI automation help my business?</summary>
             <p>
               AI automation can reduce repetitive work, improve response times,
@@ -2273,7 +627,7 @@
             </p>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item reveal">
             <summary>Can WhatsApp automation generate customer leads?</summary>
             <p>
               Yes. Automated WhatsApp conversations can collect customer
@@ -2282,7 +636,7 @@
             </p>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item reveal">
             <summary>
               Can AI automation integrate with existing systems?
             </summary>
@@ -2292,7 +646,7 @@
             </p>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item reveal">
             <summary>
               Do you provide AI automation services across Tamil Nadu?
             </summary>
@@ -2305,53 +659,59 @@
       </section>
 
       <!-- CONTACT -->
-      <section class="contact-section" id="contact">
-        <div class="contact-grid">
+      <section class="section contact-section" id="contact">
+        <div class="contact-layout">
           <div class="contact-info reveal">
-            <div class="section-label">LET'S BUILD SOMETHING SMART</div>
-            <h2 class="section-title">READY TO <span>AUTOMATE?</span></h2>
+            <span class="section-tag">LET'S BUILD SOMETHING SMART</span>
+            <h2>READY TO <span>AUTOMATE?</span></h2>
 
             <p>
               Tell us about your business requirements. Let's explore how AI and
               automation can simplify your everyday operations.
             </p>
 
-            <div class="contact-detail">
-              <div class="contact-icon">✉</div>
-              <div>
-                <small>EMAIL US</small>
-                <strong>aitagsinnovation@gmail.com</strong>
+            <div class="contact-detail-list">
+              <a
+                href="mailto:aitagsinnovation@gmail.com"
+                class="contact-detail-card"
+              >
+                <span class="contact-detail-icon">✉</span>
+                <div>
+                  <small>EMAIL US</small>
+                  <strong>aitagsinnovation@gmail.com</strong>
+                </div>
+              </a>
+
+              <a
+                href="https://wa.me/917603898500"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-detail-card"
+              >
+                <span class="contact-detail-icon">☎</span>
+                <div>
+                  <small>WHATSAPP</small>
+                  <strong>+91 76038 98500</strong>
+                </div>
+              </a>
+
+              <div class="contact-detail-card">
+                <span class="contact-detail-icon">⌖</span>
+                <div>
+                  <small>OUR LOCATIONS</small>
+                  <strong
+                    >Tamil Nadu, India | Services Available Across India</strong
+                  >
+                </div>
               </div>
             </div>
-
-            <div class="contact-detail">
-              <div class="contact-icon">☎</div>
-              <div>
-                <small>WHATSAPP</small>
-                <strong>+91 76038 98500</strong>
-              </div>
-            </div>
-
-            <div class="contact-detail">
-              <div class="contact-icon">⌖</div>
-              <div>
-                <small>OUR LOCATIONS</small>
-                <strong>Dharmapuri · Salem · Hosur</strong>
-              </div>
-            </div>
-
-            <a
-              href="https://wa.me/917603898500"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="secondary-btn"
-              style="margin-top: 15px"
-            >
-              Chat on WhatsApp →
-            </a>
           </div>
 
-          <form class="enquiry-form reveal" id="aiEnquiryForm">
+          <form
+            class="feature-enquiry-form reveal"
+            id="aiEnquiryForm"
+            data-inline-submit="true"
+          >
             <h3>Start Your Project</h3>
             <p>
               Share your requirements and our team will get in touch with you.
@@ -2379,6 +739,7 @@
                 required
               />
             </div>
+
             <div class="form-group">
               <label for="aiCustomerEmail">Email Address *</label>
               <input
@@ -2390,10 +751,13 @@
                 required
               />
             </div>
+
             <div class="form-group">
               <label for="aiServiceType">Select Service *</label>
               <select id="aiServiceType" name="serviceType" required>
-                <option value="AI & Automation">AI & Automation</option>
+                <option value="AI & Automation" selected>
+                  AI &amp; Automation
+                </option>
                 <option value="AI Chatbots">AI Chatbots</option>
                 <option value="WhatsApp Automation">WhatsApp Automation</option>
                 <option value="Business Process Automation">
@@ -2420,25 +784,19 @@
               ></textarea>
             </div>
 
-            <div class="whatsapp-consent">
-              <label for="aiWhatsappConsent">
-                <input
-                  type="checkbox"
-                  id="aiWhatsappConsent"
-                  name="whatsappConsent"
-                />
-                <span
-                  >I agree to receive WhatsApp updates about my enquiry from AI
-                  TAGS INNOVATION.</span
-                >
-              </label>
-            </div>
+            <label class="consent-label" for="aiWhatsappConsent">
+              <input
+                type="checkbox"
+                id="aiWhatsappConsent"
+                name="whatsappConsent"
+              />
+              <span>
+                I agree to receive WhatsApp updates about my enquiry from AI
+                TAGS INNOVATION.
+              </span>
+            </label>
 
-            <button
-              type="submit"
-              class="primary-btn submit-btn"
-              id="aiSubmitBtn"
-            >
+            <button type="submit" class="form-submit-btn" id="aiSubmitBtn">
               Send Enquiry →
             </button>
 
@@ -2453,21 +811,26 @@
       </section>
 
       <!-- FINAL CTA -->
-      <section class="final-cta reveal">
-        <h2>LET'S BUILD A <span>SMARTER FUTURE.</span></h2>
-        <p>
-          Bring your ideas to life with intelligent AI and automation solutions
-          from AI TAGS INNOVATION.
-        </p>
-        <a href="#contact" class="primary-btn">Discuss Your Project →</a>
+      <section class="final-cta-section">
+        <div class="final-cta-box reveal">
+          <h2>LET'S BUILD A <span>SMARTER FUTURE.</span></h2>
+          <p>
+            Bring your ideas to life with intelligent AI and automation
+            solutions from AI TAGS INNOVATION.
+          </p>
+          <a href="#contact" class="primary-btn">Discuss Your Project</a>
+        </div>
       </section>
     </main>
 
     <!-- FOOTER -->
-    <footer>
-      <div class="footer-content">
-        <div class="footer-brand">
-          <a href="index.html" class="logo">AI TAGS <span>INNOVATION</span></a>
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-column footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-mark">AI</span>
+            <span class="logo-name">AI TAGS <span>INNOVATION</span></span>
+          </a>
           <p>
             Building the future through technology, creativity and intelligent
             digital solutions. Helping businesses transform ideas into
@@ -2476,7 +839,7 @@
         </div>
 
         <div class="footer-column">
-          <h4>QUICK LINKS</h4>
+          <h3>Quick Links</h3>
           <a href="index.html#home">Home</a>
           <a href="#about">About Us</a>
           <a href="#services">Our Services</a>
@@ -2486,103 +849,45 @@
         </div>
 
         <div class="footer-column">
-          <h4>OUR SERVICES</h4>
-          <a href="#services">AI Chatbots</a>
-          <a href="#services">WhatsApp Automation</a>
-          <a href="#services">Business Automation</a>
-          <a href="#services">AI Solutions</a>
-          <a href="#services">System Integration</a>
+          <h3>Our Services</h3>
+          <a href="web-development.html">Web Development</a>
+          <a href="ai-automation.html">AI &amp; Automation</a>
+          <a href="digital-marketing.html">Digital Marketing</a>
+          <a href="software-development.html">Software Development</a>
+          <a href="ui-ux-design.html">UI/UX Design</a>
+        </div>
+
+        <div class="footer-column">
+          <h3>Contact</h3>
+          <a
+            href="https://wa.me/917603898500"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            +91 76038 98500
+          </a>
+          <a href="mailto:aitagsinnovation@gmail.com">
+            aitagsinnovation@gmail.com
+          </a>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>
+        <p>
           © <span id="currentYear"></span> AI TAGS INNOVATION. All Rights
           Reserved.
-        </span>
-        <span>INNOVATION · TECHNOLOGY · CREATIVITY</span>
+        </p>
       </div>
     </footer>
 
-    <a href="#" class="back-to-top" id="backToTop" aria-label="Back to top"
-      >↑</a
-    >
+    <button type="button" id="backToTop" aria-label="Back to top">↑</button>
 
+    <script type="module" src="script.js"></script>
     <script>
-      // MOBILE NAVIGATION
-
-      const menuToggle = document.getElementById("menuToggle");
-      const navLinks = document.getElementById("navLinks");
-
-      menuToggle.addEventListener("click", () => {
-        const isOpen = navLinks.classList.toggle("active");
-        menuToggle.textContent = isOpen ? "✕" : "☰";
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-      });
-
-      document.querySelectorAll(".nav-links a").forEach((link) => {
-        link.addEventListener("click", () => {
-          navLinks.classList.remove("active");
-          menuToggle.textContent = "☰";
-          menuToggle.setAttribute("aria-expanded", "false");
-        });
-      });
-
-      // SCROLL PROGRESS + BACK TO TOP
-
-      const scrollProgress = document.getElementById("scrollProgress");
-      const backToTop = document.getElementById("backToTop");
-
-      window.addEventListener(
-        "scroll",
-        () => {
-          const scrollTop = window.scrollY;
-          const scrollHeight =
-            document.documentElement.scrollHeight - window.innerHeight;
-
-          const progress =
-            scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
-
-          scrollProgress.style.width = progress + "%";
-          backToTop.classList.toggle("show", scrollTop > 400);
-        },
-        { passive: true },
-      );
-
-      backToTop.addEventListener("click", (event) => {
-        event.preventDefault();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-
-      // REVEAL ANIMATIONS
-
-      const revealElements = document.querySelectorAll(".reveal");
-
-      if ("IntersectionObserver" in window) {
-        const revealObserver = new IntersectionObserver(
-          (entries, observer) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.12 },
-        );
-
-        revealElements.forEach((element) => revealObserver.observe(element));
-      } else {
-        revealElements.forEach((element) => element.classList.add("visible"));
-      }
-
-      // CURRENT YEAR
-
       document.getElementById("currentYear").textContent =
         new Date().getFullYear();
 
       // SERVICE CARD ENQUIRY
-
       document.querySelectorAll(".service-enquire").forEach((link) => {
         link.addEventListener("click", () => {
           const selectedService = link.dataset.service;
@@ -2599,7 +904,6 @@
       });
 
       // ENQUIRY FORM
-
       const aiEnquiryForm = document.getElementById("aiEnquiryForm");
       const aiSubmitBtn = document.getElementById("aiSubmitBtn");
       const aiEnquiryMessage = document.getElementById("aiEnquiryMessage");
@@ -2660,7 +964,6 @@
           aiEnquiryMessage.textContent = `Thank you! Your enquiry has been submitted successfully. Your Enquiry ID is ${savedEnquiry.id}. Please save it for tracking.`;
           aiEnquiryForm.reset();
 
-          // Reset to the correct default option
           document.getElementById("aiServiceType").value = "AI & Automation";
         } catch (error) {
           console.error("Enquiry Error:", error);
@@ -2673,8 +976,8 @@
           aiSubmitBtn.textContent = "Send Enquiry →";
         }
       });
-      // PROCESS AUTO CAROUSEL
 
+      // PROCESS AUTO CAROUSEL
       const processTrack = document.getElementById("processTrack");
       const processPagination = document.getElementById("processPagination");
 
@@ -2686,8 +989,8 @@
         let processTimer;
 
         function getVisibleCards() {
-          if (window.innerWidth <= 550) return 1;
-          if (window.innerWidth <= 800) return 2;
+          if (window.innerWidth <= 680) return 1;
+          if (window.innerWidth <= 1120) return 2;
           return 3;
         }
 
@@ -2721,6 +1024,14 @@
           clearInterval(processTimer);
           processTimer = setInterval(nextProcess, 3000);
         }
+
+        dots.forEach((dot, index) => {
+          dot.addEventListener("click", () => {
+            currentProcess = index;
+            updateProcess();
+            startProcessSlider();
+          });
+        });
 
         const carousel = document.querySelector(".process-carousel");
 

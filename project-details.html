@@ -13,7 +13,7 @@
 
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="AI TAGS INNOVATION" />
-    <meta name="theme-color" content="#030914" />
+    <meta name="theme-color" content="#071827" />
 
     <link
       rel="canonical"
@@ -40,654 +40,64 @@
       content="Explore our latest digital projects and innovative solutions."
     />
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="features.css" />
+    <link rel="stylesheet" href="theme.css" />
 
     <style>
-      .project-details {
-        min-height: 100vh;
-        padding: 130px 8%;
-        background:
-          radial-gradient(circle at 80% 20%, #073044 0%, transparent 35%),
-          linear-gradient(135deg, #050912, #101b2a);
-        color: #fff;
+      .project-details-section {
+        padding: 48px max(5%, 24px) 96px;
       }
 
-      .back-link {
-        color: #00eaff;
-        text-decoration: none;
-        font-size: 14px;
-        letter-spacing: 1px;
+      .project-overview-box {
+        margin-top: 48px;
+        padding: clamp(24px, 4vw, 44px);
       }
 
-      .project-details-content {
-        max-width: 850px;
-        margin-top: 100px;
+      .project-overview-box h2 {
+        margin-top: 8px;
+        color: var(--ink);
+        font-size: clamp(24px, 3vw, 34px);
       }
 
-      .project-details-content small {
-        color: #00eaff;
-        letter-spacing: 4px;
-      }
-
-      .project-details-content h1 {
-        font-size: clamp(42px, 7vw, 85px);
-        margin: 25px 0;
-        background: linear-gradient(90deg, #fff, #00eaff);
-        -webkit-background-clip: text;
-        background: linear-gradient(90deg, #fff, #00eaff);
-        background-clip: text;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        -webkit-text-fill-color: transparent;
-      }
-
-      .project-details-content p {
-        max-width: 650px;
-        color: #b8c5d5;
-        font-size: 18px;
+      .project-overview-box p {
+        margin-top: 14px;
+        color: var(--ink-soft);
+        font-size: 16px;
         line-height: 1.8;
       }
 
-      #projectCategory {
-        display: inline-block;
-        margin-top: 25px;
-        padding: 12px 22px;
-        border: 1px solid #00eaff;
-        border-radius: 30px;
-        color: #00eaff;
-      }
-
-      .project-preview {
-        margin: 55px auto 0;
-        width: 100%;
-        max-width: 1100px;
-        height: 520px;
-        overflow: hidden;
-        position: relative;
-        border-radius: 24px;
-        border: 1px solid rgba(0, 234, 255, 0.35);
-        background: #07111d;
-        box-shadow:
-          0 0 25px rgba(0, 234, 255, 0.12),
-          0 25px 70px rgba(0, 0, 0, 0.5);
-        transition:
-          box-shadow 0.4s ease,
-          transform 0.4s ease;
-      }
-
-      .project-preview:hover {
-        transform: translateY(-5px);
-        box-shadow:
-          0 0 35px rgba(0, 234, 255, 0.22),
-          0 30px 80px rgba(0, 0, 0, 0.55);
-      }
-
-      .project-preview img,
-      .project-preview video {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-        transition: transform 0.7s ease;
-      }
-
-      .project-preview:hover img,
-      .project-preview:hover video {
-        transform: scale(1.025);
-      }
-
-      @media (max-width: 700px) {
-        .project-preview {
-          height: 280px;
-          margin-top: 30px;
-          border-radius: 16px;
-        }
-      }
-
-      @media (max-width: 420px) {
-        .project-preview {
-          height: 220px;
-        }
-      }
-
-      /* ===== PROJECT OVERVIEW ===== */
-      .project-overview {
-        max-width: 900px;
-        margin-top: 80px;
-        padding: 45px;
-        background: rgba(255, 255, 255, 0.035);
-        border: 1px solid rgba(0, 234, 255, 0.15);
-        border-radius: 20px;
-      }
-
-      .project-overview small {
-        color: #00eaff;
-        letter-spacing: 3px;
-      }
-
-      .project-overview h2 {
-        color: #fff;
-        font-size: 32px;
-        margin: 18px 0;
-      }
-
-      .project-overview p {
-        color: #b8c5d5;
-        line-height: 1.9;
-      }
-
-      @media (max-width: 700px) {
-        .project-overview {
-          padding: 25px;
-        }
-      }
-      /* ===== PROJECT FEATURES ===== */
-      .project-features {
-        max-width: 1000px;
-        margin-top: 70px;
-      }
-
-      .project-features small {
-        color: #00eaff;
-        letter-spacing: 3px;
-      }
-
-      .project-features h2 {
-        color: #fff;
-        font-size: 32px;
-        margin: 18px 0 30px;
-      }
-
-      .features-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
-      }
-
-      .feature-item {
-        padding: 25px;
-        border: 1px solid rgba(0, 234, 255, 0.2);
-        border-radius: 14px;
-        color: #dceaf5;
-        background: rgba(255, 255, 255, 0.04);
-        transition: 0.3s ease;
-      }
-
-      .feature-item:hover {
-        border-color: #00eaff;
-        transform: translateY(-5px);
-        box-shadow: 0 10px 30px rgba(0, 234, 255, 0.12);
-      }
-
-      @media (max-width: 600px) {
-        .features-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      .project-contact a {
-        display: inline-block;
-        padding: 16px 32px;
-        border-radius: 30px;
-        background: linear-gradient(135deg, #00eaff, #00bcd4);
-        color: #07111d;
-        text-decoration: none;
-        font-weight: 800;
-        letter-spacing: 1px;
-        border: 1px solid #00eaff;
-        box-shadow: 0 0 18px rgba(0, 234, 255, 0.25);
-        transition: all 0.35s ease;
-        animation: whatsappGlow 2.5s infinite;
-      }
-
-      .project-contact a:hover {
-        transform: translateY(-5px) scale(1.04);
-        box-shadow:
-          0 0 20px rgba(0, 234, 255, 0.6),
-          0 0 45px rgba(0, 234, 255, 0.3);
-      }
-
-      @keyframes whatsappGlow {
-        0%,
-        100% {
-          box-shadow: 0 0 15px rgba(0, 234, 255, 0.2);
-        }
-        50% {
-          box-shadow: 0 0 28px rgba(0, 234, 255, 0.5);
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .project-contact a {
-          animation: none;
-        }
-      }
-
-      /* ===== CINEMATIC PROJECT DETAILS ===== */
-
-      .project-details {
-        position: relative;
-        overflow: hidden;
-      }
-
-      .project-details-content {
-        animation: projectIntro 1s ease both;
-      }
-
-      @keyframes projectIntro {
-        from {
-          opacity: 0;
-          transform: translateY(45px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      .project-preview {
-        position: relative;
-        border: 1px solid #00d9ff66;
-        box-shadow: 0 0 45px #00d9ff18;
-        transition: 0.5s ease;
-      }
-
-      .project-preview:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 0 65px #00d9ff35;
-      }
-
-      .project-preview img {
-        transition: transform 1s ease;
-      }
-
-      .project-preview:hover img {
-        transform: scale(1.06);
-      }
-
-      .project-overview,
-      .feature-item {
-        backdrop-filter: blur(15px);
-        transition: 0.4s ease;
-      }
-
-      .feature-item:hover {
-        background: #00d9ff12;
-      }
-
-      /* RELATED PROJECTS */
-
+      .project-features,
       .related-projects {
-        margin-top: 100px;
-        max-width: 1100px;
+        margin-top: 52px;
       }
 
-      .related-projects > small {
-        color: #00eaff;
-        letter-spacing: 4px;
-      }
-
-      .related-projects h2 {
-        color: white;
-        font-size: 36px;
-        margin: 18px 0 30px;
-      }
-
-      .related-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 25px;
-      }
-
-      .related-card {
-        overflow: hidden;
-        position: relative;
-        border: 1px solid rgba(0, 217, 255, 0.22);
-        border-radius: 20px;
-        background: linear-gradient(145deg, #0c1d2d, #07111d);
-        text-decoration: none;
-        transition:
-          transform 0.45s ease,
-          border-color 0.45s ease,
-          box-shadow 0.45s ease;
-      }
-
-      .related-card:hover {
-        transform: translateY(-10px);
-        border-color: #00d9ff;
-        box-shadow:
-          0 15px 40px rgba(0, 217, 255, 0.16),
-          0 0 20px rgba(0, 217, 255, 0.08);
-      }
-
-      .related-card img,
-      .related-card video {
-        width: 100%;
-        height: 220px;
-        object-fit: cover;
-        display: block;
-        transition: transform 0.7s ease;
-      }
-
-      .related-card:hover img,
-      .related-card:hover video {
-        transform: scale(1.07);
-      }
-
-      .related-card-content {
-        padding: 22px;
-      }
-
-      .related-card-content small {
-        color: #00d9ff;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-      }
-
-      .related-card-content h3 {
-        color: white;
-        margin-top: 12px;
-        font-size: 20px;
-        transition: color 0.3s ease;
-      }
-
-      .related-card:hover .related-card-content h3 {
-        color: #00d9ff;
-      }
-
-      .all-projects-link {
-        display: inline-block;
-        margin-top: 35px;
-        padding: 14px 25px;
-        border: 1px solid #00d9ff;
-        border-radius: 30px;
-        color: #00d9ff;
-        text-decoration: none;
-        transition: 0.3s ease;
-      }
-
-      .all-projects-link:hover {
-        background: #00d9ff;
-        color: #06101b;
-        box-shadow: 0 0 22px rgba(0, 217, 255, 0.3);
-        transform: translateY(-3px);
-      }
-
-      @media (max-width: 650px) {
-        .related-grid {
-          grid-template-columns: 1fr;
-          gap: 20px;
-        }
-
-        .related-card img,
-        .related-card video {
-          height: 210px;
-        }
-
-        .related-card-content {
-          padding: 18px;
-        }
-
-        .related-projects h2 {
-          font-size: 28px;
-        }
-      }
-
-      /* Scroll Reveal Animation */
-      .scroll-reveal {
-        opacity: 0;
-        transform: translateY(55px);
-        filter: blur(5px);
-        transition:
-          opacity 0.9s ease,
-          transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
-          filter 0.9s ease;
-      }
-
-      .scroll-reveal.revealed {
-        opacity: 1;
-        transform: translateY(0);
-        filter: blur(0);
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .scroll-reveal {
-          opacity: 1;
-          transform: none;
-          filter: none;
-          transition: none;
-        }
-      }
-
-      /* PROJECT LOADER */
-      #projectLoader {
-        position: fixed;
-        inset: 0;
-        z-index: 99999;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 18px;
-        background: #050d18;
-        color: #00eaff;
-        transition:
-          opacity 0.5s ease,
-          visibility 0.5s ease;
-      }
-
-      #projectLoader.hidden {
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-      }
-
-      .loader-spinner {
-        width: 55px;
-        height: 55px;
-        border: 4px solid rgba(0, 234, 255, 0.15);
-        border-top-color: #00eaff;
-        border-radius: 50%;
-        animation: loaderSpin 0.8s linear infinite;
-      }
-
-      #projectLoader p {
-        font-size: 14px;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-      }
-
-      @keyframes loaderSpin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-
-      /* =====================================
-   PROJECT DETAILS - WEB PAGE THEME
-===================================== */
-
-      :root {
-        --navy: #102a43;
-        --blue: #1686b4;
-        --cyan: #5cc3e6;
-        --light-blue: #e5f4fa;
-        --background: #f5fbff;
-        --text: #263b50;
-        --muted: #6d8295;
-        --white: #ffffff;
-        --shadow: 0 15px 45px rgba(24, 90, 125, 0.1);
-      }
-
-      body {
-        background: var(--background);
-        color: var(--text);
-      }
-
-      .project-details {
-        background: var(--background);
-        color: var(--text);
-      }
-
-      .back-link {
-        color: var(--blue);
-        font-weight: 700;
-      }
-
-      .back-link:hover {
-        color: var(--cyan);
-      }
-
-      .project-details-content small,
-      .project-overview small,
-      .project-features small,
-      .related-projects > small {
-        color: var(--blue);
-      }
-
-      .project-details-content h1 {
-        background: linear-gradient(90deg, var(--navy), var(--blue));
-        background-clip: text;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
-
-      .project-details-content p,
-      .project-overview p {
-        color: var(--muted);
-      }
-
-      #projectCategory {
-        color: var(--blue);
-        border-color: var(--cyan);
-        background: var(--light-blue);
-      }
-
-      .project-preview {
-        background: var(--white);
-        border: 1px solid rgba(22, 134, 180, 0.18);
-        box-shadow: var(--shadow);
-      }
-
-      .project-preview:hover {
-        box-shadow: 0 20px 55px rgba(24, 90, 125, 0.16);
-      }
-
-      .project-overview {
-        background: var(--white);
-        border: 1px solid rgba(22, 134, 180, 0.12);
-        box-shadow: var(--shadow);
-      }
-
-      .project-overview h2,
       .project-features h2,
       .related-projects h2 {
-        color: var(--navy);
-      }
-
-      .feature-item {
-        background: var(--white);
-        color: var(--text);
-        border: 1px solid rgba(22, 134, 180, 0.15);
-        box-shadow: 0 8px 25px rgba(24, 90, 125, 0.06);
-      }
-
-      .feature-item:hover {
-        background: var(--light-blue);
-        border-color: var(--blue);
-        box-shadow: var(--shadow);
-      }
-
-      .project-contact h2 {
-        color: var(--navy);
-      }
-
-      .project-contact p {
-        color: var(--muted);
-      }
-
-      .project-contact a {
-        background: linear-gradient(135deg, var(--blue), var(--cyan));
-        color: var(--white);
-        border-color: var(--blue);
-        box-shadow: 0 8px 25px rgba(22, 134, 180, 0.2);
-      }
-
-      .project-contact a:hover {
-        box-shadow: 0 12px 35px rgba(22, 134, 180, 0.3);
-      }
-
-      .related-card {
-        background: var(--white);
-        border: 1px solid rgba(22, 134, 180, 0.14);
-        box-shadow: var(--shadow);
-      }
-
-      .related-card:hover {
-        border-color: var(--blue);
-        box-shadow: 0 15px 40px rgba(24, 90, 125, 0.14);
-      }
-
-      .related-card-content small {
-        color: var(--blue);
-      }
-
-      .related-card-content h3 {
-        color: var(--navy);
-      }
-
-      .related-card:hover .related-card-content h3 {
-        color: var(--blue);
+        margin-top: 8px;
+        color: var(--ink);
+        font-size: clamp(24px, 3vw, 34px);
       }
 
       .all-projects-link {
-        color: var(--blue);
-        border-color: var(--blue);
-      }
-
-      .all-projects-link:hover {
-        background: var(--blue);
-        color: var(--white);
-        box-shadow: 0 8px 25px rgba(22, 134, 180, 0.2);
+        margin-top: 28px;
       }
 
       .related-empty {
-        color: var(--muted);
-      }
-
-      #projectLoader {
-        background: var(--background);
-        color: var(--blue);
-      }
-
-      .loader-spinner {
-        border-color: rgba(22, 134, 180, 0.15);
-        border-top-color: var(--blue);
-      }
-
-      #projectLoader p {
-        color: var(--navy);
-      }
-
-      /* Remove old dark theme glow effects */
-      .project-details::before,
-      .project-details::after {
-        display: none;
-      }
-
-      @media (max-width: 700px) {
-        .project-details {
-          padding: 110px 6% 70px;
-        }
-
-        .project-details-content {
-          margin-top: 65px;
-        }
+        color: var(--muted-ink);
+        font-size: 15px;
       }
     </style>
-      <link rel="stylesheet" href="features.css" />
   </head>
-  <body>
+
+  <body class="site-theme project-details-page">
     <div id="projectLoader">
       <div class="loader-spinner"></div>
       <p>Loading Project...</p>
@@ -695,63 +105,229 @@
 
     <div id="scrollProgress"></div>
 
-    <button id="backToTop" aria-label="Back to top">↑</button>
-    <section class="project-details">
-      <a
-        href="portfolio.html"
-        class="back-link"
-        aria-label="Go back to AI TAGS INNOVATION portfolio"
-      >
-        ← Back to Portfolio
-      </a>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="nav-container">
+        <a href="index.html" class="logo" aria-label="AI TAGS INNOVATION Home">
+          <span class="logo-mark">AI</span>
+          <span class="logo-name">AI TAGS <span>INNOVATION</span></span>
+        </a>
 
-      <div class="project-details-content">
-        <small>AI TAGS INNOVATION · PORTFOLIO</small>
-        <h1 id="projectTitle">Project Details</h1>
-        <p id="projectDescription" aria-live="polite">
-          Explore our project and services.
-        </p>
-        <div id="projectCategory"></div>
-        <div class="project-preview" id="projectMediaContainer"></div>
-        <section class="project-overview">
-          <small>PROJECT OVERVIEW</small>
-          <h2>About This Project</h2>
-          <p id="projectOverview">
-            Discover the concept, design and solutions behind this project.
-          </p>
-        </section>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="mainNavbar"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
 
-        <section class="project-features">
-          <small>WHAT WE DELIVER</small>
-          <h2>Key Features</h2>
-
-          <div class="features-grid" id="featuresGrid"></div>
-        </section>
-        <section class="project-contact">
-          <h2>Have a Similar Project in Mind?</h2>
-          <p>Let's discuss your ideas and bring them to life.</p>
+        <nav class="navbar" id="mainNavbar" aria-label="Main navigation">
+          <a href="index.html#home">Home</a>
+          <a href="services.html">Services</a>
+          <a href="portfolio.html" class="active">Portfolio</a>
+          <a href="index.html#contact">Contact</a>
 
           <a
             href="https://wa.me/917603898500"
-            id="projectWhatsAppBtn"
+            class="nav-cta"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Discuss your project with AI TAGS INNOVATION on WhatsApp"
           >
-            DISCUSS YOUR PROJECT ↗
+            Let's Talk
           </a>
-        </section>
-        <section class="related-projects">
-          <small>EXPLORE MORE</small>
-          <h2>Related Projects</h2>
-          <div class="related-grid" id="relatedProjects"></div>
-          <a href="portfolio.html" class="all-projects-link">
-            VIEW ALL PROJECTS ↗
-          </a>
-        </section>
+        </nav>
       </div>
-    </section>
+    </header>
 
+    <main>
+      <section class="page-hero page-hero-centered">
+        <div class="hero-bg" aria-hidden="true">
+          <span class="hero-blob blob-a"></span>
+          <span class="hero-blob blob-b"></span>
+          <span class="hero-blob blob-c"></span>
+
+          <svg
+            class="hero-waves wave-back"
+            viewBox="0 0 2880 420"
+            preserveAspectRatio="none"
+            focusable="false"
+          >
+            <defs>
+              <linearGradient
+                id="waveGradBack"
+                gradientUnits="userSpaceOnUse"
+                x1="0"
+                y1="0"
+                x2="1440"
+                y2="0"
+                spreadMethod="reflect"
+              >
+                <stop offset="0" stop-color="#17dcd8" stop-opacity="0.55" />
+                <stop offset="0.55" stop-color="#4f8dff" stop-opacity="0.45" />
+                <stop offset="1" stop-color="#9b4dff" stop-opacity="0.5" />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#waveGradBack)"
+              d="M0 210 C262 90 458 90 720 210 S1178 330 1440 210 C1702 90 1898 90 2160 210 S2618 330 2880 210 V420 H0 Z"
+            />
+          </svg>
+
+          <svg
+            class="hero-waves wave-mid"
+            viewBox="0 0 2880 420"
+            preserveAspectRatio="none"
+            focusable="false"
+          >
+            <defs>
+              <linearGradient
+                id="waveGradMid"
+                gradientUnits="userSpaceOnUse"
+                x1="0"
+                y1="0"
+                x2="1440"
+                y2="0"
+                spreadMethod="reflect"
+              >
+                <stop offset="0" stop-color="#12d4d6" stop-opacity="0.8" />
+                <stop offset="0.5" stop-color="#3b82ff" stop-opacity="0.72" />
+                <stop offset="1" stop-color="#8a3ffc" stop-opacity="0.78" />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#waveGradMid)"
+              d="M0 250 C262 170 458 170 720 250 S1178 330 1440 250 C1702 170 1898 170 2160 250 S2618 330 2880 250 V420 H0 Z"
+            />
+          </svg>
+        </div>
+
+        <div class="page-hero-container">
+          <div class="page-hero-content">
+            <a
+              href="portfolio.html"
+              class="back-link"
+              aria-label="Go back to AI TAGS INNOVATION portfolio"
+            >
+              ← Back to Portfolio
+            </a>
+            <div style="margin-top: 22px">
+              <span class="hero-eyebrow">AI TAGS INNOVATION · PORTFOLIO</span>
+            </div>
+            <h1 id="projectTitle">Project Details</h1>
+            <p id="projectDescription" aria-live="polite">
+              Explore our project and services.
+            </p>
+            <div id="projectCategory"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section project-details-section">
+        <div class="project-details-shell">
+          <div class="project-preview" id="projectMediaContainer"></div>
+
+          <section class="glass-card project-overview project-overview-box reveal">
+            <span class="section-tag">PROJECT OVERVIEW</span>
+            <h2>About This Project</h2>
+            <p id="projectOverview">
+              Discover the concept, design and solutions behind this project.
+            </p>
+          </section>
+
+          <section class="project-features reveal">
+            <span class="section-tag">WHAT WE DELIVER</span>
+            <h2>Key Features</h2>
+            <div class="features-grid" id="featuresGrid"></div>
+          </section>
+
+          <section class="final-cta-section project-contact" style="padding-inline: 0">
+            <div class="final-cta-box reveal">
+              <h2>Have a Similar Project <span>in Mind?</span></h2>
+              <p>Let's discuss your ideas and bring them to life.</p>
+              <a
+                href="https://wa.me/917603898500"
+                id="projectWhatsAppBtn"
+                class="primary-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Discuss your project with AI TAGS INNOVATION on WhatsApp"
+              >
+                Discuss Your Project
+              </a>
+            </div>
+          </section>
+
+          <section class="related-projects reveal">
+            <span class="section-tag">EXPLORE MORE</span>
+            <h2>Related Projects</h2>
+            <div class="related-grid" id="relatedProjects"></div>
+            <a href="portfolio.html" class="primary-btn all-projects-link">
+              View All Projects
+            </a>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-column footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-mark">AI</span>
+            <span class="logo-name">AI TAGS <span>INNOVATION</span></span>
+          </a>
+          <p>
+            Building digital experiences through innovation, technology and
+            creativity.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <a href="index.html#home">Home</a>
+          <a href="services.html">Services</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
+
+        <div class="footer-column">
+          <h3>Our Services</h3>
+          <a href="web-development.html">Web Development</a>
+          <a href="ai-automation.html">AI &amp; Automation</a>
+          <a href="digital-marketing.html">Digital Marketing</a>
+          <a href="software-development.html">Software Development</a>
+          <a href="ui-ux-design.html">UI/UX Design</a>
+        </div>
+
+        <div class="footer-column">
+          <h3>Contact</h3>
+          <a
+            href="https://wa.me/917603898500"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            +91 76038 98500
+          </a>
+          <a href="mailto:aitagsinnovation@gmail.com">
+            aitagsinnovation@gmail.com
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 AI TAGS INNOVATION. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+    <button type="button" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script type="module" src="script.js"></script>
     <script>
       const API_BASE = "https://ai-tags-backend.onrender.com";
 
@@ -777,6 +353,7 @@
         document.title = "Project Not Found | AI TAGS INNOVATION";
         if (mediaContainer) {
           mediaContainer.replaceChildren();
+          mediaContainer.style.display = "none";
         }
 
         if (featuresSection) {
@@ -817,14 +394,12 @@
             "Explore this project by AI TAGS INNOVATION.";
           categoryElement.textContent = project.category || "";
 
-          // DYNAMIC SEO
           const projectTitle = project.title || "Project Details";
           const projectDescription =
             project.description ||
             "Explore digital projects by AI TAGS INNOVATION.";
 
           const pageTitle = `${projectTitle} | AI TAGS INNOVATION`;
-
           document.title = pageTitle;
 
           function updateMeta(selector, attribute, value) {
@@ -848,7 +423,6 @@
             projectDescription,
           );
 
-          // DYNAMIC CANONICAL URL
           const canonicalUrl =
             window.location.origin +
             window.location.pathname +
@@ -864,19 +438,12 @@
 
           updateMeta('meta[property="og:url"]', "content", canonicalUrl);
 
-          // DYNAMIC PROJECT STRUCTURED DATA
-
           const existingSchema = document.getElementById("projectSchema");
-
-          if (existingSchema) {
-            existingSchema.remove();
-          }
+          if (existingSchema) existingSchema.remove();
 
           const projectSchema = document.createElement("script");
-
           projectSchema.id = "projectSchema";
           projectSchema.type = "application/ld+json";
-
           projectSchema.textContent = JSON.stringify({
             "@context": "https://schema.org",
             "@type": "CreativeWork",
@@ -892,16 +459,12 @@
 
           document.head.appendChild(projectSchema);
 
-          // WhatsApp enquiry
           const whatsappBtn = document.getElementById("projectWhatsAppBtn");
-
           if (whatsappBtn) {
             const message = `Hi AI TAGS INNOVATION, I am interested in a project similar to "${projectTitle}". Please share more details.`;
-
             whatsappBtn.href = `https://wa.me/917603898500?text=${encodeURIComponent(message)}`;
           }
 
-          // Display project image or video
           mediaContainer.replaceChildren();
 
           if ((project.mediaType || "IMAGE").toUpperCase() === "VIDEO") {
@@ -922,7 +485,6 @@
             mediaContainer.appendChild(img);
           }
 
-          // Features are not currently stored in the backend
           if (featuresSection) {
             featuresSection.style.display = "none";
           }
@@ -938,14 +500,12 @@
 
       async function loadRelatedProjects(currentProjectId) {
         const relatedContainer = document.getElementById("relatedProjects");
-
         if (!relatedContainer) return;
 
         relatedContainer.replaceChildren();
 
         try {
           const response = await fetch(`${API_BASE}/api/projects`);
-
           if (!response.ok) {
             throw new Error("Unable to load related projects");
           }
@@ -1000,6 +560,7 @@
               card.appendChild(content);
               relatedContainer.appendChild(card);
             });
+
           if (!relatedContainer.children.length) {
             const emptyMessage = document.createElement("p");
             emptyMessage.className = "related-empty";
@@ -1014,35 +575,6 @@
 
       loadProjectDetails();
     </script>
-
-    <script>
-      const revealSections = document.querySelectorAll(
-        ".project-overview, .project-features, .related-projects, .project-contact",
-      );
-
-      revealSections.forEach((section) => {
-        section.classList.add("scroll-reveal");
-      });
-
-      const revealObserver = new IntersectionObserver(
-        (entries, observer) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("revealed");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        {
-          threshold: 0.15,
-          rootMargin: "0px 0px -40px 0px",
-        },
-      );
-
-      revealSections.forEach((section) => {
-        revealObserver.observe(section);
-      });
-    </script>
-      <script src="site-enhancements.js" defer></script>
+    <script src="site-enhancements.js" defer></script>
   </body>
 </html>

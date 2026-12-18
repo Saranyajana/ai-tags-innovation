@@ -11,7 +11,7 @@
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="AI TAGS INNOVATION" />
-    <meta name="theme-color" content="#f5fbff" />
+    <meta name="theme-color" content="#071827" />
 
     <link
       rel="canonical"
@@ -65,2284 +65,804 @@
       }
     </script>
 
-    <link rel="stylesheet" href="style.css" />
-
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
-    <style>
-      :root {
-        --navy: #102a43;
-        --blue: #1686b4;
-        --cyan: #5cc3e6;
-        --light-blue: #e5f4fa;
-        --background: #f5fbff;
-        --text: #263b50;
-        --muted: #6d8295;
-        --white: #ffffff;
-        --shadow: 0 15px 45px rgba(24, 90, 125, 0.1);
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-        scroll-padding-top: 90px;
-      }
-
-      body.web-page {
-        margin: 0;
-        background: var(--background);
-        color: var(--navy);
-        font-family: "Inter", sans-serif;
-        overflow-x: hidden;
-      }
-
-      .web-page a {
-        text-decoration: none;
-      }
-
-      #scrollProgress {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 0;
-        height: 3px;
-        background: linear-gradient(90deg, var(--blue), var(--cyan));
-        z-index: 2000;
-      }
-
-      /* NAVBAR - DIGITAL MARKETING STYLE */
-
-      .web-header {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        z-index: 1000;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 17px 7%;
-        background: rgba(255, 255, 255, 0.88);
-        backdrop-filter: blur(18px);
-        border-bottom: 1px solid rgba(22, 134, 180, 0.1);
-        transition: 0.3s;
-      }
-
-      .web-brand {
-        color: #102a43 !important;
-        font-size: 20px;
-        font-weight: 900;
-        letter-spacing: -0.7px;
-        white-space: nowrap;
-      }
-
-      .web-brand span {
-        color: #1686b4 !important;
-      }
-
-      .web-nav {
-        display: flex;
-        align-items: center;
-        gap: 29px;
-      }
-
-      .web-nav > a:not(.web-whatsapp) {
-        color: #405a70 !important;
-        font-size: 13px;
-        font-weight: 700;
-        transition: 0.3s;
-      }
-
-      .web-nav > a:not(.web-whatsapp):hover {
-        color: #1686b4 !important;
-      }
-
-      .web-whatsapp {
-        width: 39px;
-        height: 39px;
-        border-radius: 50%;
-        display: grid;
-        place-items: center;
-        color: #159b57 !important;
-        background: #e8f8ef;
-      }
-
-      .web-menu-toggle {
-        display: none;
-        background: none;
-        border: 0;
-        font-size: 27px;
-        color: #102a43 !important;
-        cursor: pointer;
-      }
-
-      @media (max-width: 800px) {
-        .web-menu-toggle {
-          display: block;
-        }
-
-        .web-nav {
-          position: absolute;
-          top: 100%;
-          left: 0;
-          width: 100%;
-          padding: 22px 5%;
-          display: none;
-          flex-direction: column;
-          align-items: stretch;
-          gap: 0;
-          background: rgba(255, 255, 255, 0.98);
-          border-bottom: 1px solid #e2eef4;
-        }
-
-        .web-nav.open {
-          display: flex;
-        }
-
-        .web-nav > a:not(.web-whatsapp) {
-          padding: 13px 0;
-        }
-
-        .web-whatsapp {
-          margin-top: 12px;
-        }
-      }
-
-      /* COMMON */
-
-      .web-section {
-        padding: 100px 8%;
-      }
-
-      .web-section-label {
-        display: inline-block;
-        color: var(--blue);
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 2.5px;
-        text-transform: uppercase;
-      }
-
-      .web-gradient-text {
-        background: linear-gradient(100deg, #1686b4, #55c4e6);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-      }
-
-      .web-section-heading {
-        max-width: 760px;
-        margin: 0 auto 55px;
-        text-align: center;
-      }
-
-      .web-section-heading h2 {
-        margin: 15px 0;
-        font-size: clamp(30px, 4vw, 48px);
-        line-height: 1.2;
-        font-weight: 900;
-        color: var(--navy);
-      }
-
-      .web-section-heading p {
-        color: var(--muted);
-        font-size: 14px;
-        line-height: 1.9;
-      }
-
-      .web-primary-btn,
-      .web-outline-btn {
-        display: inline-flex;
-        justify-content: center;
-        align-items: center;
-        gap: 9px;
-        padding: 15px 23px;
-        border-radius: 8px;
-        font-size: 12px;
-        font-weight: 800;
-        transition: 0.3s;
-      }
-
-      .web-primary-btn {
-        color: white;
-        background: linear-gradient(110deg, var(--blue), #38afd6);
-        box-shadow: 0 9px 22px rgba(22, 134, 180, 0.2);
-      }
-
-      .web-primary-btn:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 13px 28px rgba(22, 134, 180, 0.3);
-      }
-
-      .web-outline-btn {
-        color: var(--navy);
-        border: 1px solid #c8dfeb;
-        background: rgba(255, 255, 255, 0.75);
-      }
-
-      .web-outline-btn:hover {
-        color: var(--blue);
-        border-color: var(--blue);
-        transform: translateY(-3px);
-      }
-
-      /* HERO */
-
-      .web-hero {
-        min-height: 760px;
-        padding: 145px 8% 85px;
-        display: grid;
-        grid-template-columns: 1.05fr 0.95fr;
-        align-items: center;
-        gap: 55px;
-        position: relative;
-        overflow: hidden;
-        background:
-          radial-gradient(
-            circle at 80% 40%,
-            rgba(92, 195, 230, 0.19),
-            transparent 35%
-          ),
-          linear-gradient(130deg, #f8fcff, #eaf7fc 55%, #f5fbff);
-      }
-
-      .web-hero::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        opacity: 0.35;
-        background-image:
-          linear-gradient(rgba(22, 134, 180, 0.07) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(22, 134, 180, 0.07) 1px, transparent 1px);
-        background-size: 42px 42px;
-        mask-image: linear-gradient(to right, transparent, black);
-      }
-
-      .web-hero-content {
-        position: relative;
-        z-index: 2;
-        max-width: 610px;
-      }
-
-      .web-hero-tag {
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        padding: 10px 15px;
-        border: 1px solid #c5e8f5;
-        border-radius: 30px;
-        background: rgba(255, 255, 255, 0.75);
-        color: var(--blue);
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 1.5px;
-      }
-
-      .web-hero-tag::before {
-        content: "";
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: #36b7d8;
-        box-shadow: 0 0 10px #36b7d8;
-      }
-
-      .web-hero h1 {
-        margin: 27px 0 18px;
-        color: var(--navy);
-        font-size: clamp(48px, 6vw, 78px);
-        font-weight: 900;
-        letter-spacing: -3.5px;
-        line-height: 1.04;
-      }
-
-      .web-hero-subtitle {
-        color: var(--blue);
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: 3px;
-      }
-
-      .web-hero-description {
-        max-width: 490px;
-        margin: 25px 0 30px;
-        color: #637b90;
-        font-size: 15px;
-        line-height: 1.9;
-      }
-
-      .web-hero-actions {
-        display: flex;
-        gap: 13px;
-        flex-wrap: wrap;
-      }
-
-      .web-hero-points {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 20px;
-        margin-top: 45px;
-      }
-
-      .web-hero-points span {
-        color: #60798e;
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 0.5px;
-      }
-
-      .web-hero-points span::before {
-        content: "✓";
-        color: var(--blue);
-        margin-right: 7px;
-      }
-
-      /* HERO DASHBOARD */
-
-      .web-hero-visual {
-        position: relative;
-        min-width: 0;
-        min-height: 510px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .web-visual-glow {
-        position: absolute;
-        width: 360px;
-        height: 360px;
-        border-radius: 50%;
-        background: #8bd9ef;
-        filter: blur(90px);
-        opacity: 0.35;
-      }
-
-      .web-dashboard {
-        position: relative;
-        z-index: 2;
-        width: 100%;
-        max-width: 490px;
-        padding: 15px;
-        border: 1px solid rgba(255, 255, 255, 0.95);
-        border-radius: 20px;
-        background: rgba(255, 255, 255, 0.75);
-        backdrop-filter: blur(20px);
-        box-shadow: 0 30px 80px rgba(36, 105, 139, 0.17);
-        animation: webDashboardFloat 5s ease-in-out infinite;
-      }
-
-      @keyframes webDashboardFloat {
-        0%,
-        100% {
-          transform: translateY(0) rotate(0);
-        }
-        50% {
-          transform: translateY(-12px) rotate(0.5deg);
-        }
-      }
-
-      .web-dashboard-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 9px 7px 16px;
-      }
-
-      .web-dashboard-brand {
-        color: var(--navy);
-        font-size: 13px;
-        font-weight: 900;
-      }
-
-      .web-dashboard-dots {
-        display: flex;
-        gap: 5px;
-      }
-
-      .web-dashboard-dots i {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #b5d9e7;
-      }
-
-      .web-dashboard-main {
-        padding: 28px;
-        border-radius: 14px;
-        background: linear-gradient(140deg, #e8f7fc, #f8fcff);
-      }
-
-      .web-dashboard-small {
-        color: var(--blue);
-        font-size: 9px;
-        font-weight: 800;
-        letter-spacing: 2px;
-      }
-
-      .web-dashboard-main h3 {
-        margin: 13px 0;
-        max-width: 290px;
-        color: var(--navy);
-        font-size: 29px;
-        line-height: 1.2;
-        font-weight: 900;
-      }
-
-      .web-dashboard-main h3 span {
-        color: var(--blue);
-      }
-
-      .web-dashboard-main p {
-        color: #7890a3;
-        font-size: 10px;
-        line-height: 1.7;
-        max-width: 260px;
-      }
-
-      .web-dashboard-button {
-        width: 105px;
-        height: 28px;
-        margin-top: 17px;
-        border-radius: 6px;
-        background: linear-gradient(90deg, var(--blue), var(--cyan));
-      }
-
-      .web-dashboard-stats {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-        margin-top: 17px;
-      }
-
-      .web-stat-card {
-        padding: 16px 10px;
-        border-radius: 10px;
-        background: white;
-        border: 1px solid #e2f0f6;
-        text-align: center;
-      }
-
-      .web-stat-card strong {
-        display: block;
-        color: var(--blue);
-        font-size: 19px;
-        font-weight: 900;
-      }
-
-      .web-stat-card small {
-        display: block;
-        margin-top: 5px;
-        color: #8096a8;
-        font-size: 8px;
-        font-weight: 700;
-      }
-
-      .web-floating-chip {
-        position: absolute;
-        z-index: 3;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 13px 16px;
-        border-radius: 12px;
-        background: rgba(255, 255, 255, 0.95);
-        border: 1px solid #e1f0f6;
-        box-shadow: 0 12px 35px rgba(37, 105, 140, 0.12);
-        animation: webChipFloat 4s ease-in-out infinite;
-      }
-
-      .web-floating-chip span {
-        font-size: 22px;
-      }
-
-      .web-floating-chip strong {
-        display: block;
-        color: var(--navy);
-        font-size: 10px;
-      }
-
-      .web-floating-chip small {
-        color: #8298a9;
-        font-size: 9px;
-      }
-
-      .web-chip-one {
-        top: 55px;
-        right: -15px;
-      }
-
-      .web-chip-two {
-        bottom: 40px;
-        left: -20px;
-        animation-delay: 1s;
-      }
-
-      @keyframes webChipFloat {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-8px);
-        }
-      }
-
-      /* INTRO */
-
-      .web-intro {
-        padding: 90px 9%;
-        display: grid;
-        grid-template-columns: 1.1fr 0.9fr;
-        gap: 60px;
-        align-items: center;
-        background: white;
-      }
-
-      .web-intro h2 {
-        margin: 17px 0;
-        color: var(--navy);
-        font-size: clamp(34px, 4vw, 52px);
-        line-height: 1.17;
-        font-weight: 900;
-      }
-
-      .web-intro-text {
-        color: var(--muted);
-        font-size: 14px;
-        line-height: 2;
-      }
-
-      .web-intro-visual {
-        min-height: 260px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        position: relative;
-        border-radius: 22px;
-        background: linear-gradient(135deg, #e9f8fd, #f8fcff);
-        overflow: hidden;
-      }
-
-      .web-intro-visual::before,
-      .web-intro-visual::after {
-        content: "";
-        position: absolute;
-        border: 1px solid #bde4f1;
-        border-radius: 50%;
-      }
-
-      .web-intro-visual::before {
-        width: 220px;
-        height: 220px;
-      }
-
-      .web-intro-visual::after {
-        width: 165px;
-        height: 165px;
-      }
-
-      .web-intro-icon {
-        position: relative;
-        z-index: 1;
-        width: 100px;
-        height: 100px;
-        display: grid;
-        place-items: center;
-        border-radius: 25px;
-        color: white;
-        font-size: 43px;
-        background: linear-gradient(135deg, var(--blue), var(--cyan));
-        box-shadow: 0 18px 40px #1686b444;
-      }
-
-      /* SERVICES */
-
-      .web-services {
-        background: #f2f9fd;
-      }
-
-      .web-services-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 20px;
-      }
-
-      .web-service-card {
-        position: relative;
-        padding: 30px 25px;
-        min-height: 290px;
-        overflow: hidden;
-        border: 1px solid #e1edf3;
-        border-radius: 16px;
-        background: white;
-        box-shadow: 0 8px 30px rgba(32, 94, 125, 0.045);
-        transition: 0.35s;
-      }
-
-      .web-service-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 4px;
-        background: linear-gradient(90deg, var(--blue), var(--cyan));
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: 0.35s;
-      }
-
-      .web-service-card:hover {
-        transform: translateY(-10px);
-        border-color: #b8e2f0;
-        box-shadow: var(--shadow);
-      }
-
-      .web-service-card:hover::before {
-        transform: scaleX(1);
-      }
-
-      .web-service-number {
-        position: absolute;
-        top: 25px;
-        right: 25px;
-        color: #b3cbd8;
-        font-size: 12px;
-        font-weight: 800;
-      }
-
-      .web-service-icon {
-        width: 58px;
-        height: 58px;
-        display: grid;
-        place-items: center;
-        margin-bottom: 24px;
-        border-radius: 15px;
-        background: #e9f7fc;
-        font-size: 27px;
-      }
-
-      .web-service-card h3 {
-        margin: 0 0 13px;
-        color: var(--navy);
-        font-size: 17px;
-      }
-
-      .web-service-card p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 12px;
-        line-height: 1.9;
-      }
-
-      .web-service-card a {
-        display: inline-block;
-        margin-top: 20px;
-        color: var(--blue);
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 1px;
-      }
-
-      /* TECHNOLOGY */
-
-      .web-technology {
-        background: white;
-      }
-
-      .web-technology-panel {
-        padding: 35px;
-        border: 1px solid #e1eff5;
-        border-radius: 20px;
-        background: linear-gradient(135deg, #f0f9fd, #ffffff);
-      }
-
-      .web-technology-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 17px;
-      }
-
-      .web-tech-card {
-        min-height: 160px;
-        padding: 25px 15px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        border: 1px solid #e1edf3;
-        border-radius: 13px;
-        background: white;
-        transition: 0.3s;
-      }
-
-      .web-tech-card:hover {
-        transform: translateY(-6px);
-        border-color: #a9dceb;
-        box-shadow: var(--shadow);
-      }
-
-      .web-tech-card span {
-        margin-bottom: 13px;
-        font-size: 32px;
-      }
-
-      .web-tech-card h3 {
-        margin: 0;
-        color: var(--navy);
-        font-size: 15px;
-      }
-
-      .web-tech-card small {
-        margin-top: 9px;
-        color: #8298a9;
-        font-size: 9px;
-        font-weight: 700;
-        letter-spacing: 0.7px;
-      }
-
-      /* PROCESS SECTION - DIGITAL MARKETING DESIGN */
-
-      .web-process {
-        padding: 100px 7%;
-        overflow: hidden;
-        position: relative;
-        background: transparent;
-      }
-
-      .web-process .container {
-        max-width: 1200px;
-        margin: auto;
-      }
-
-      .web-process .section-heading {
-        text-align: center;
-        margin-bottom: 55px;
-        position: relative;
-      }
-
-      .web-process .section-label {
-        color: #65eaff;
-        font-size: 12px;
-        letter-spacing: 4px;
-        font-weight: 700;
-      }
-
-      .web-process .section-heading h2 {
-        color: #65eaff;
-        font-size: clamp(30px, 4vw, 46px);
-        margin: 15px 0;
-        background: linear-gradient(90deg, #65eaff, #9bceff, #8b9cff);
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
-
-      .web-process .section-heading p {
-        color: #9aafc4;
-        line-height: 1.8;
-      }
-
-      /* WEB DEVELOPMENT PROCESS - DIGITAL MARKETING STYLE */
-
-      .web-process {
-        padding: 100px 7%;
-        background: transparent;
-      }
-
-      .web-process .web-section-heading {
-        text-align: center;
-        max-width: 750px;
-        margin: 0 auto 55px;
-      }
-
-      .web-process .web-section-label {
-        color: #1686b4;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 2px;
-      }
-
-      .web-process .web-section-heading h2 {
-        color: #102a43;
-        font-size: clamp(30px, 4vw, 46px);
-        margin: 15px 0;
-      }
-
-      .web-process .web-section-heading p {
-        color: #6d8295;
-        line-height: 1.7;
-      }
-
-      .web-process-slider {
-        overflow: hidden;
-        width: 100%;
-      }
-
-      .web-process-track {
-        display: flex;
-        transition: transform 0.6s ease;
-        width: 100%;
-      }
-
-      .web-process-slide {
-        min-width: 100%;
-        flex: 0 0 100%;
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 22px;
-        padding: 10px 5px 25px;
-      }
-
-      .web-process-card {
-        position: relative;
-        min-height: 245px;
-        padding: 30px 24px;
-        border-radius: 20px;
-        border: 1px solid rgba(92, 195, 230, 0.3);
-        background: linear-gradient(145deg, #102a43, #071a2c);
-        transition: 0.35s ease;
-      }
-
-      .web-process-card:hover {
-        transform: translateY(-8px);
-        border-color: #5cc3e6;
-        box-shadow: 0 15px 35px rgba(22, 134, 180, 0.25);
-      }
-
-      .web-process-card > span {
-        position: absolute;
-        top: 20px;
-        right: 22px;
-        color: #5cc3e6;
-        font-size: 15px;
-        font-weight: 700;
-      }
-
-      .web-process-card h3 {
-        color: #ffffff;
-        font-size: 19px;
-        margin: 55px 0 13px;
-      }
-
-      .web-process-card p {
-        color: #b5c9d9;
-        font-size: 14px;
-        line-height: 1.7;
-      }
-
-      .web-process-controls {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 10px;
-        margin-top: 25px;
-      }
-
-      .web-process-dot {
-        width: 9px;
-        height: 9px;
-        padding: 0;
-        border: none;
-        border-radius: 20px;
-        background: #b8d4e2;
-        cursor: pointer;
-        transition: 0.3s ease;
-      }
-
-      .web-process-dot.active {
-        width: 28px;
-        background: #1686b4;
-      }
-
-      @media (max-width: 1000px) {
-        .web-process-slide {
-          grid-template-columns: repeat(2, 1fr);
-        }
-      }
-
-      @media (max-width: 600px) {
-        .web-process {
-          padding: 70px 5%;
-        }
-
-        .web-process-slide {
-          grid-template-columns: 1fr;
-          gap: 15px;
-        }
-
-        .web-process-card {
-          min-height: 190px;
-          padding: 25px;
-        }
-
-        .web-process-card h3 {
-          margin-top: 45px;
-        }
-      }
-
-      /* STEP NUMBER */
-
-      .web-process .step-number {
-        position: absolute;
-        right: 25px;
-        top: 22px;
-        font-size: 14px;
-        font-weight: 800;
-        letter-spacing: 2px;
-        color: rgba(101, 234, 255, 0.5);
-      }
-
-      /* ICON */
-
-      .web-process .step-icon {
-        width: 55px;
-        height: 55px;
-        display: grid;
-        place-items: center;
-        border-radius: 15px;
-        color: #65eaff;
-        font-size: 27px;
-        background: rgba(0, 217, 255, 0.09);
-        border: 1px solid rgba(101, 234, 255, 0.2);
-        margin-bottom: 28px;
-      }
-
-      .web-process .process-card h3 {
-        color: #f4fbff;
-        font-size: 19px;
-        margin-bottom: 13px;
-      }
-
-      .web-process .process-card p {
-        color: #9aafc4;
-        font-size: 14px;
-        line-height: 1.8;
-      }
-
-      /* PAGINATION */
-
-      .web-process .process-pagination {
-        display: flex;
-        justify-content: center;
-        gap: 9px;
-        margin-top: 35px;
-      }
-
-      .web-process .process-pagination button,
-      .web-process .process-pagination span {
-        width: 9px;
-        height: 9px;
-        padding: 0;
-        border: none;
-        border-radius: 20px;
-        background: #38516a;
-        cursor: pointer;
-        transition: all 0.3s;
-      }
-
-      .web-process .process-pagination button.active,
-      .web-process .process-pagination span.active {
-        width: 30px;
-        background: #65eaff;
-        box-shadow: 0 0 12px rgba(101, 234, 255, 0.5);
-      }
-
-      /* RESPONSIVE */
-
-      @media (max-width: 1000px) {
-        .web-process .process-card {
-          flex-basis: calc((100% - 22px) / 2);
-        }
-      }
-
-      @media (max-width: 800px) {
-        .web-process {
-          padding: 75px 6%;
-        }
-
-        .web-process .process-card {
-          flex-basis: 100%;
-          min-height: 260px;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .web-process .process-track {
-          transition: none;
-        }
-      }
-      /* FAQ */
-
-      .web-faq {
-        background: #f4fafe;
-      }
-
-      .web-faq-container {
-        max-width: 850px;
-        margin: auto;
-      }
-
-      .web-faq-item {
-        margin-bottom: 13px;
-        padding: 21px 24px;
-        border: 1px solid #e1edf3;
-        border-radius: 12px;
-        background: white;
-        transition: 0.3s;
-      }
-
-      .web-faq-item[open] {
-        border-color: #a9ddec;
-        box-shadow: 0 10px 30px rgba(30, 105, 140, 0.07);
-      }
-
-      .web-faq-item summary {
-        position: relative;
-        padding-right: 30px;
-        color: var(--navy);
-        font-size: 14px;
-        font-weight: 700;
-        line-height: 1.6;
-        list-style: none;
-        cursor: pointer;
-      }
-
-      .web-faq-item summary::-webkit-details-marker {
-        display: none;
-      }
-
-      .web-faq-item summary::after {
-        content: "+";
-        position: absolute;
-        top: -3px;
-        right: 0;
-        color: var(--blue);
-        font-size: 23px;
-      }
-
-      .web-faq-item[open] summary::after {
-        content: "−";
-      }
-
-      .web-faq-item p {
-        margin: 16px 0 0;
-        padding-top: 15px;
-        border-top: 1px solid #e8f0f4;
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.9;
-      }
-
-      .web-faq-item p a {
-        color: var(--blue);
-        font-weight: 700;
-      }
-
-      /* CONTACT */
-
-      .web-contact {
-        padding: 100px 8%;
-        background: white;
-      }
-
-      .web-contact-grid {
-        display: grid;
-        grid-template-columns: 0.9fr 1.1fr;
-        gap: 55px;
-        align-items: center;
-      }
-
-      .web-contact-content h2 {
-        margin: 18px 0;
-        color: var(--navy);
-        font-size: clamp(38px, 5vw, 58px);
-        line-height: 1.12;
-        font-weight: 900;
-      }
-
-      .web-contact-content > p {
-        color: var(--muted);
-        font-size: 14px;
-        line-height: 1.9;
-      }
-
-      .web-contact-location {
-        margin-top: 25px;
-        color: var(--blue) !important;
-        font-size: 11px !important;
-        font-weight: 800;
-        letter-spacing: 1.5px;
-      }
-
-      .web-contact-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-top: 25px;
-      }
-
-      .web-contact-links a {
-        padding: 13px 17px;
-        border-radius: 8px;
-        border: 1px solid #d8eaf2;
-        color: var(--navy);
-        font-size: 12px;
-        font-weight: 700;
-        transition: 0.3s;
-      }
-
-      .web-contact-links a:hover {
-        color: white;
-        border-color: var(--blue);
-        background: var(--blue);
-      }
-
-      /* FORM */
-
-      .web-contact-form {
-        width: 100%;
-        padding: 35px;
-        border: 1px solid #e2eef4;
-        border-radius: 18px;
-        background: #f9fcfe;
-        box-shadow: 0 15px 50px rgba(32, 94, 125, 0.08);
-      }
-
-      .web-contact-form h3 {
-        margin: 0 0 8px;
-        color: var(--navy);
-        font-size: 22px;
-      }
-
-      .web-form-description {
-        margin: 0 0 20px;
-        color: var(--muted);
-        font-size: 12px;
-        line-height: 1.7;
-      }
-
-      .web-contact-form label {
-        display: block;
-        margin: 15px 0 8px;
-        color: #405c72;
-        font-size: 12px;
-        font-weight: 700;
-      }
-
-      .web-contact-form input,
-      .web-contact-form select,
-      .web-contact-form textarea {
-        display: block;
-        width: 100%;
-        padding: 14px;
-        border: 1px solid #dce9ef;
-        border-radius: 8px;
-        outline: none;
-        color: var(--navy);
-        background: white;
-        font: inherit;
-        font-size: 13px;
-        transition: 0.3s;
-      }
-
-      .web-contact-form input:focus,
-      .web-contact-form select:focus,
-      .web-contact-form textarea:focus {
-        border-color: var(--blue);
-        box-shadow: 0 0 0 3px rgba(22, 134, 180, 0.09);
-      }
-
-      .web-contact-form textarea {
-        min-height: 115px;
-        resize: vertical;
-      }
-
-      .web-contact-form .whatsapp-consent {
-        margin: 17px 0;
-      }
-
-      .web-contact-form .whatsapp-consent label {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        margin: 0;
-        color: #637b90;
-        font-size: 11px;
-        line-height: 1.7;
-        cursor: pointer;
-      }
-
-      .web-contact-form .whatsapp-consent input {
-        width: 16px;
-        height: 16px;
-        flex-shrink: 0;
-        margin-top: 2px;
-        accent-color: var(--blue);
-      }
-
-      .web-contact-form button {
-        width: 100%;
-        padding: 16px;
-        border: 0;
-        border-radius: 8px;
-        color: white;
-        background: linear-gradient(110deg, var(--blue), #39b4d8);
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: 1px;
-        cursor: pointer;
-        transition: 0.3s;
-      }
-
-      .web-contact-form button:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 10px 25px rgba(22, 134, 180, 0.2);
-      }
-
-      .web-contact-form button:disabled {
-        opacity: 0.6;
-        cursor: not-allowed;
-        transform: none;
-      }
-
-      #enquiryMessage {
-        display: none;
-        margin: 15px 0;
-        padding: 13px;
-        border-radius: 8px;
-        text-align: center;
-        font-size: 12px;
-        line-height: 1.7;
-      }
-
-      #enquiryMessage.success {
-        display: block;
-        color: #167a4c;
-        border: 1px solid #bcebd3;
-        background: #edfff5;
-      }
-
-      #enquiryMessage.error {
-        display: block;
-        color: #c03939;
-        border: 1px solid #f1cccc;
-        background: #fff2f2;
-      }
-
-      /* CTA */
-
-      .web-final-cta {
-        padding: 65px 8%;
-        text-align: center;
-        background: linear-gradient(110deg, #dff3fb, #effaff);
-      }
-
-      .web-final-cta h2 {
-        margin: 0 0 12px;
-        color: var(--navy);
-        font-size: clamp(28px, 4vw, 40px);
-        font-weight: 900;
-      }
-
-      .web-final-cta p {
-        margin: 0 0 25px;
-        color: #668095;
-        font-size: 13px;
-      }
-
-      /* FOOTER */
-
-      .web-footer {
-        padding: 65px 8% 22px;
-        color: white;
-        background: #102a43;
-      }
-
-      .web-footer-grid {
-        display: grid;
-        grid-template-columns: 1.5fr 1fr 1fr 1fr;
-        gap: 35px;
-      }
-
-      .web-footer h2 {
-        margin: 0 0 17px;
-        color: white;
-        font-size: 20px;
-        letter-spacing: 1px;
-      }
-
-      .web-footer h2 span {
-        color: #72d2ec;
-      }
-
-      .web-footer h3 {
-        margin: 0 0 20px;
-        color: #76d3ed;
-        font-size: 12px;
-        letter-spacing: 1px;
-      }
-
-      .web-footer p {
-        color: #b5c8d7;
-        font-size: 12px;
-        line-height: 1.9;
-      }
-
-      .web-footer-links a {
-        display: block;
-        margin: 12px 0;
-        color: #b5c8d7;
-        font-size: 12px;
-        transition: 0.3s;
-      }
-
-      .web-footer-links a:hover {
-        color: #79d8f0;
-        transform: translateX(4px);
-      }
-
-      .web-footer-bottom {
-        display: flex;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 15px;
-        margin-top: 45px;
-        padding-top: 22px;
-        border-top: 1px solid rgba(255, 255, 255, 0.15);
-        color: #a9bdcd;
-        font-size: 11px;
-      }
-
-      .web-footer-bottom a {
-        color: #79d8f0;
-      }
-
-      /* BACK TO TOP */
-
-      #backToTop {
-        position: fixed;
-        right: 25px;
-        bottom: 25px;
-        z-index: 900;
-        width: 44px;
-        height: 44px;
-        border: 0;
-        border-radius: 12px;
-        color: white;
-        background: var(--blue);
-        font-size: 22px;
-        cursor: pointer;
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(10px);
-        transition: 0.3s;
-        box-shadow: 0 7px 20px rgba(22, 134, 180, 0.25);
-      }
-
-      #backToTop.visible {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0);
-      }
-
-      /* REVEAL */
-
-      .web-reveal {
-        opacity: 0;
-        transform: translateY(25px);
-        transition:
-          opacity 0.7s ease,
-          transform 0.7s ease;
-      }
-
-      .web-reveal.web-visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      /* RESPONSIVE */
-
-      @media (max-width: 1100px) {
-        .web-hero {
-          gap: 25px;
-        }
-
-        .web-services-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-      }
-
-      @media (max-width: 800px) {
-        .web-header {
-          padding: 14px 5%;
-        }
-
-        .web-menu-toggle {
-          display: block;
-        }
-
-        .web-nav {
-          position: absolute;
-          top: 100%;
-          left: 0;
-          width: 100%;
-          display: none;
-          align-items: stretch;
-          flex-direction: column;
-          gap: 0;
-          padding: 12px 5% 20px;
-          background: rgba(255, 255, 255, 0.98);
-          backdrop-filter: blur(15px);
-          border-bottom: 1px solid #e2eef4;
-          box-shadow: 0 15px 25px rgba(30, 80, 110, 0.08);
-        }
-
-        .web-nav.open {
-          display: flex;
-        }
-
-        .web-nav > a:not(.web-whatsapp) {
-          display: block;
-          padding: 14px 5px;
-          border-bottom: 1px solid #edf3f6;
-        }
-
-        .web-whatsapp {
-          margin-top: 12px;
-        }
-
-        .web-hero {
-          grid-template-columns: 1fr;
-          padding: 130px 7% 75px;
-          text-align: center;
-        }
-
-        .web-hero-content {
-          margin: auto;
-        }
-
-        .web-hero-description {
-          margin-left: auto;
-          margin-right: auto;
-        }
-
-        .web-hero-actions,
-        .web-hero-points {
-          justify-content: center;
-        }
-
-        .web-hero-visual {
-          min-height: 430px;
-          width: 100%;
-          max-width: 550px;
-          margin: auto;
-        }
-
-        .web-intro,
-        .web-contact-grid {
-          grid-template-columns: 1fr;
-          gap: 35px;
-        }
-
-        .web-intro-visual {
-          min-height: 230px;
-        }
-
-        .web-technology-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-
-        .web-footer-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-      }
-
-      @media (max-width: 550px) {
-        .web-section {
-          padding: 70px 6%;
-        }
-
-        .web-hero {
-          padding: 115px 6% 60px;
-        }
-
-        .web-hero h1 {
-          font-size: clamp(42px, 11vw, 60px);
-          letter-spacing: -2.5px;
-        }
-
-        .web-hero-description {
-          font-size: 13px;
-        }
-
-        .web-hero-actions {
-          flex-direction: column;
-        }
-
-        .web-hero-actions a {
-          width: 100%;
-        }
-
-        .web-hero-points {
-          gap: 12px;
-        }
-
-        .web-hero-points span {
-          font-size: 9px;
-        }
-
-        .web-hero-visual {
-          min-height: 330px;
-        }
-
-        .web-dashboard {
-          padding: 10px;
-        }
-
-        .web-dashboard-main {
-          padding: 20px;
-        }
-
-        .web-dashboard-main h3 {
-          font-size: 23px;
-        }
-
-        .web-dashboard-stats {
-          gap: 6px;
-        }
-
-        .web-stat-card {
-          padding: 12px 5px;
-        }
-
-        .web-stat-card strong {
-          font-size: 16px;
-        }
-
-        .web-chip-one {
-          right: -5px;
-          top: 5px;
-        }
-
-        .web-chip-two {
-          left: -5px;
-          bottom: 0;
-        }
-
-        .web-floating-chip {
-          padding: 9px 11px;
-        }
-
-        .web-floating-chip span {
-          font-size: 17px;
-        }
-
-        .web-floating-chip strong {
-          font-size: 8px;
-        }
-
-        .web-floating-chip small {
-          font-size: 8px;
-        }
-
-        .web-intro {
-          padding: 70px 7%;
-        }
-
-        .web-services-grid,
-        .web-technology-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .web-service-card {
-          min-height: 250px;
-        }
-
-        .web-technology-panel {
-          padding: 15px;
-        }
-
-        .web-faq-item {
-          padding: 18px;
-        }
-
-        .web-faq-item summary {
-          font-size: 13px;
-        }
-
-        .web-contact {
-          padding: 70px 6%;
-        }
-
-        .web-contact-form {
-          padding: 23px 18px;
-        }
-
-        .web-footer {
-          padding: 55px 7% 20px;
-        }
-
-        .web-footer-grid {
-          grid-template-columns: 1fr;
-          gap: 25px;
-        }
-
-        .web-footer-bottom {
-          flex-direction: column;
-        }
-
-        #backToTop {
-          right: 15px;
-          bottom: 15px;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .web-page *,
-        .web-page *::before,
-        .web-page *::after {
-          animation-duration: 0.01ms !important;
-          transition-duration: 0.01ms !important;
-          scroll-behavior: auto !important;
-        }
-
-        .web-reveal {
-          opacity: 1;
-          transform: none;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="features.css" />
+    <link rel="stylesheet" href="theme.css" />
   </head>
 
-  <body class="web-page">
+  <body class="site-theme web-page">
     <div id="scrollProgress"></div>
 
     <!-- NAVBAR -->
-    <header class="web-header">
-      <a href="index.html" class="web-brand">
-        AI TAGS <span>INNOVATION</span>
-      </a>
-
-      <button
-        class="web-menu-toggle"
-        id="webMenuToggle"
-        aria-label="Toggle navigation"
-        aria-expanded="false"
-      >
-        ☰
-      </button>
-
-      <nav class="web-nav" id="webNav" aria-label="Main navigation">
-        <a href="index.html#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#technology">Technology</a>
-        <a href="#process">Process</a>
-        <a href="#faq">FAQ</a>
-
-        <a
-          href="https://wa.me/917603898500"
-          class="web-whatsapp"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat on WhatsApp"
-        >
-          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-            <path
-              d="M16 3C8.83 3 3 8.83 3 16c0 2.28.6 4.42 1.65 6.28L3 29l6.9-1.6A12.94 12.94 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm0 23.7c-1.92 0-3.8-.52-5.44-1.5l-.39-.23-4.1.96 1-4-.25-.4A10.68 10.68 0 1 1 16 26.7zm5.86-8.01c-.32-.16-1.9-.94-2.2-1.05-.3-.1-.5-.16-.71.16-.2.32-.81 1.05-.99 1.26-.18.21-.36.24-.68.08-.32-.16-1.35-.5-2.57-1.6-.95-.85-1.6-1.9-1.79-2.22-.18-.32-.02-.5.14-.66.14-.14.32-.36.48-.53.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.97-2.34-.26-.61-.52-.53-.71-.54h-.6c-.21 0-.55.08-.84.4-.29.32-1.1 1.07-1.1 2.61s1.13 3.03 1.29 3.24c.16.21 2.22 3.39 5.37 4.75.75.32 1.33.52 1.79.66.75.24 1.43.2 1.97.12.6-.09 1.9-.78 2.16-1.53.26-.76.26-1.41.18-1.55-.08-.13-.29-.21-.6-.37z"
-            />
-          </svg>
+    <header class="header">
+      <div class="nav-container">
+        <a href="index.html" class="logo" aria-label="AI TAGS INNOVATION Home">
+          <span class="logo-mark">AI</span>
+          <span class="logo-name">AI TAGS <span>INNOVATION</span></span>
         </a>
-      </nav>
+
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="mainNavbar"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="navbar" id="mainNavbar" aria-label="Main navigation">
+          <a href="index.html#home">Home</a>
+          <a href="services.html">All Services</a>
+          <a href="#services">Services</a>
+          <a href="#technology">Technology</a>
+          <a href="#process">Process</a>
+          <a href="#faq">FAQ</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="#contact">Contact</a>
+
+          <a
+            href="https://wa.me/917603898500"
+            class="nav-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Let's Talk
+          </a>
+        </nav>
+      </div>
     </header>
 
-    <!-- HERO -->
-    <section class="web-hero">
-      <div class="web-hero-content">
-        <span class="web-hero-tag">AI TAGS INNOVATION · DIGITAL SOLUTIONS</span>
+    <main>
+      <!-- HERO -->
+      <section class="page-hero">
+        <div class="hero-bg" aria-hidden="true">
+          <span class="hero-blob blob-a"></span>
+          <span class="hero-blob blob-b"></span>
+          <span class="hero-blob blob-c"></span>
 
-        <h1>
-          WE BUILD<br />
-          <span class="web-gradient-text">DIGITAL</span><br />
-          EXPERIENCES.
-        </h1>
+          <svg
+            class="hero-waves wave-back"
+            viewBox="0 0 2880 420"
+            preserveAspectRatio="none"
+            focusable="false"
+          >
+            <defs>
+              <linearGradient
+                id="waveGradBack"
+                gradientUnits="userSpaceOnUse"
+                x1="0"
+                y1="0"
+                x2="1440"
+                y2="0"
+                spreadMethod="reflect"
+              >
+                <stop offset="0" stop-color="#17dcd8" stop-opacity="0.55" />
+                <stop offset="0.55" stop-color="#4f8dff" stop-opacity="0.45" />
+                <stop offset="1" stop-color="#9b4dff" stop-opacity="0.5" />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#waveGradBack)"
+              d="M0 210 C262 90 458 90 720 210 S1178 330 1440 210 C1702 90 1898 90 2160 210 S2618 330 2880 210 V420 H0 Z"
+            />
+          </svg>
 
-        <div class="web-hero-subtitle">DESIGN · DEVELOP · DEPLOY</div>
+          <svg
+            class="hero-waves wave-mid"
+            viewBox="0 0 2880 420"
+            preserveAspectRatio="none"
+            focusable="false"
+          >
+            <defs>
+              <linearGradient
+                id="waveGradMid"
+                gradientUnits="userSpaceOnUse"
+                x1="0"
+                y1="0"
+                x2="1440"
+                y2="0"
+                spreadMethod="reflect"
+              >
+                <stop offset="0" stop-color="#12d4d6" stop-opacity="0.8" />
+                <stop offset="0.5" stop-color="#3b82ff" stop-opacity="0.72" />
+                <stop offset="1" stop-color="#8a3ffc" stop-opacity="0.78" />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#waveGradMid)"
+              d="M0 250 C262 170 458 170 720 250 S1178 330 1440 250 C1702 170 1898 170 2160 250 S2618 330 2880 250 V420 H0 Z"
+            />
+          </svg>
 
-        <p class="web-hero-description">
-          Transform your ideas into powerful digital experiences. We create
-          modern business websites, e-commerce platforms and custom web
-          applications designed for performance and growth.
-        </p>
-
-        <div class="web-hero-actions">
-          <a href="#contact" class="web-primary-btn">START YOUR PROJECT →</a>
-          <a href="#services" class="web-outline-btn">EXPLORE SERVICES</a>
+          <svg
+            class="hero-waves wave-front"
+            viewBox="0 0 2880 420"
+            preserveAspectRatio="none"
+            focusable="false"
+          >
+            <path
+              fill="rgba(255,255,255,0.28)"
+              d="M0 300 C262 240 458 240 720 300 S1178 360 1440 300 C1702 240 1898 240 2160 300 S2618 360 2880 300 V420 H0 Z"
+            />
+          </svg>
         </div>
 
-        <div class="web-hero-points">
-          <span>Responsive Design</span>
-          <span>Modern Technology</span>
-          <span>Performance Focused</span>
-        </div>
-      </div>
+        <div class="page-hero-container">
+          <div class="page-hero-content">
+            <span class="hero-eyebrow">
+              AI TAGS INNOVATION · DIGITAL SOLUTIONS
+            </span>
 
-      <div class="web-hero-visual">
-        <div class="web-visual-glow"></div>
+            <h1>
+              WE BUILD
+              <span>DIGITAL EXPERIENCES.</span>
+            </h1>
 
-        <div class="web-dashboard">
-          <div class="web-dashboard-top">
-            <div class="web-dashboard-brand">YOUR BRAND.</div>
-            <div class="web-dashboard-dots"><i></i><i></i><i></i></div>
-          </div>
+            <div class="hero-subtitle">DESIGN · DEVELOP · DEPLOY</div>
 
-          <div class="web-dashboard-main">
-            <div class="web-dashboard-small">
-              YOUR DIGITAL PRESENCE STARTS HERE
-            </div>
-            <h3>Build Your <span>Online Future.</span></h3>
             <p>
-              Modern websites designed to connect your business with the world.
+              Transform your ideas into powerful digital experiences. We create
+              modern business websites, e-commerce platforms and custom web
+              applications designed for performance and growth.
             </p>
-            <div class="web-dashboard-button"></div>
 
-            <div class="web-dashboard-stats">
-              <div class="web-stat-card">
-                <strong>01</strong>
-                <small>DESIGN</small>
+            <div class="hero-actions">
+              <a href="#contact" class="primary-btn">Start Your Project</a>
+              <a href="services.html" class="primary-btn"> Explore Services </a>
+            </div>
+
+            <div class="hero-trust">
+              <span>Responsive Design</span>
+              <span>Modern Technology</span>
+              <span>Performance Focused</span>
+            </div>
+          </div>
+
+          <div class="hero-panel-wrap">
+            <div class="hero-float-pill pill-top">
+              <span>💻</span>
+              <div>
+                <strong>Modern Websites</strong>
+                <small>Built for your business</small>
               </div>
-              <div class="web-stat-card">
-                <strong>02</strong>
-                <small>DEVELOP</small>
+            </div>
+
+            <div class="hero-glass-panel">
+              <div class="hero-panel-top">
+                <span class="hero-panel-brand">YOUR BRAND.</span>
+                <span class="hero-panel-status">LIVE BUILD</span>
               </div>
-              <div class="web-stat-card">
-                <strong>03</strong>
-                <small>LAUNCH</small>
+
+              <div class="hero-panel-heading">
+                <small>YOUR DIGITAL PRESENCE STARTS HERE</small>
+                <h3>Build Your <span>Online Future.</span></h3>
+              </div>
+
+              <p class="hero-panel-sub">
+                Modern websites designed to connect your business with the
+                world.
+              </p>
+
+              <div class="hero-panel-stats cols-3">
+                <div class="hero-panel-stat">
+                  <small>STEP 01</small>
+                  <strong>01</strong>
+                  <span>DESIGN</span>
+                </div>
+                <div class="hero-panel-stat">
+                  <small>STEP 02</small>
+                  <strong>02</strong>
+                  <span>DEVELOP</span>
+                </div>
+                <div class="hero-panel-stat">
+                  <small>STEP 03</small>
+                  <strong>03</strong>
+                  <span>LAUNCH</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-float-pill pill-bottom">
+              <span>📱</span>
+              <div>
+                <strong>Responsive Design</strong>
+                <small>Every screen, every device</small>
               </div>
             </div>
           </div>
         </div>
+      </section>
 
-        <div class="web-floating-chip web-chip-one">
-          <span>💻</span>
-          <div>
-            <strong>Modern Websites</strong>
-            <small>Built for your business</small>
-          </div>
-        </div>
-
-        <div class="web-floating-chip web-chip-two">
-          <span>📱</span>
-          <div>
-            <strong>Responsive Design</strong>
-            <small>Every screen, every device</small>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- INTRO -->
-    <section class="web-intro">
-      <div>
-        <span class="web-section-label">01 / WHO WE ARE</span>
-        <h2>
-          YOUR IDEAS.<br />
-          OUR <span class="web-gradient-text">TECHNOLOGY.</span><br />
-          ONE DIGITAL FUTURE.
-        </h2>
-        <p class="web-intro-text">
-          AI TAGS INNOVATION helps businesses build a strong online presence
-          through professional website development. From business websites to
-          custom web applications, we combine modern design, reliable technology
-          and user-friendly experiences to bring your ideas to life.
-        </p>
-        <a href="#services" class="web-primary-btn">DISCOVER OUR SERVICES →</a>
-      </div>
-
-      <div class="web-intro-visual">
-        <div class="web-intro-icon">🌐</div>
-      </div>
-    </section>
-
-    <!-- SERVICES -->
-    <section class="web-section web-services" id="services">
-      <div class="web-section-heading">
-        <span class="web-section-label">02 / WHAT WE BUILD</span>
-        <h2>
-          OUR WEB <span class="web-gradient-text">DEVELOPMENT</span> SERVICES
-        </h2>
-        <p>
-          Digital solutions built around your business goals, your audience and
-          your requirements.
-        </p>
-      </div>
-
-      <div class="web-services-grid">
-        <div class="web-service-card">
-          <span class="web-service-number">01</span>
-          <div class="web-service-icon">🌐</div>
-          <h3>Business Websites</h3>
-          <p>
-            Professional websites that showcase your services, build trust and
-            strengthen your online presence.
-          </p>
-          <a href="#contact">BUILD YOUR WEBSITE ↗</a>
-        </div>
-
-        <div class="web-service-card">
-          <span class="web-service-number">02</span>
-          <div class="web-service-icon">🛒</div>
-          <h3>E-Commerce Websites</h3>
-          <p>
-            Online stores with product catalogs, shopping carts and
-            customer-friendly shopping experiences.
-          </p>
-          <a href="#contact">BUILD YOUR STORE ↗</a>
-        </div>
-
-        <div class="web-service-card">
-          <span class="web-service-number">03</span>
-          <div class="web-service-icon">⚙️</div>
-          <h3>Web Applications</h3>
-          <p>
-            Custom web applications, dashboards and business systems designed
-            around your requirements.
-          </p>
-          <a href="#contact">CREATE YOUR APP ↗</a>
-        </div>
-
-        <div class="web-service-card">
-          <span class="web-service-number">04</span>
-          <div class="web-service-icon">📱</div>
-          <h3>Responsive Design</h3>
-          <p>
-            Seamless digital experiences across smartphones, tablets, laptops
-            and desktop screens.
-          </p>
-          <a href="#contact">GO RESPONSIVE ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- TECHNOLOGY -->
-    <section class="web-section web-technology" id="technology">
-      <div class="web-section-heading">
-        <span class="web-section-label">03 / OUR TECHNOLOGY</span>
-        <h2>
-          POWERED BY <span class="web-gradient-text">MODERN TECHNOLOGY</span>
-        </h2>
-        <p>Reliable technologies for building modern digital experiences.</p>
-      </div>
-
-      <div class="web-technology-panel">
-        <div class="web-technology-grid">
-          <div class="web-tech-card">
-            <span>🎨</span>
-            <h3>Frontend Development</h3>
-            <small>HTML · CSS · JAVASCRIPT · REACT</small>
+      <!-- INTRO -->
+      <section class="section section-alt">
+        <div class="split-intro reveal">
+          <div class="split-intro-copy">
+            <span class="section-tag">01 / WHO WE ARE</span>
+            <h2>
+              YOUR IDEAS. OUR <span>TECHNOLOGY.</span> ONE DIGITAL FUTURE.
+            </h2>
+            <p>
+              AI TAGS INNOVATION helps businesses build a strong online presence
+              through professional website development. From business websites
+              to custom web applications, we combine modern design, reliable
+              technology and user-friendly experiences to bring your ideas to
+              life.
+            </p>
+            <a href="#services" class="primary-btn">Discover Our Services</a>
           </div>
 
-          <div class="web-tech-card">
-            <span>⚙️</span>
-            <h3>Backend Development</h3>
-            <small>JAVA · SPRING BOOT · REST API</small>
-          </div>
+          <div class="orbit-showcase">
+            <div class="orbit-glow"></div>
 
-          <div class="web-tech-card">
-            <span>🗄️</span>
-            <h3>Database Systems</h3>
-            <small>MYSQL · MONGODB</small>
-          </div>
-
-          <div class="web-tech-card">
-            <span>☁️</span>
-            <h3>Cloud & Deployment</h3>
-            <small>MODERN CLOUD PLATFORMS</small>
-          </div>
-
-          <div class="web-tech-card">
-            <span>🔗</span>
-            <h3>API Integration</h3>
-            <small>REST API · THIRD-PARTY SERVICES</small>
-          </div>
-
-          <div class="web-tech-card">
-            <span>🔒</span>
-            <h3>Security & Performance</h3>
-            <small>SECURE · OPTIMIZED · RELIABLE</small>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROCESS CAROUSEL -->
-    <section class="web-section web-process" id="process">
-      <div class="web-section-heading">
-        <span class="web-section-label">04 / HOW WE WORK</span>
-        <h2>FROM IDEA TO <span class="web-gradient-text">LAUNCH</span></h2>
-        <p>
-          A structured process to turn your ideas into working digital products.
-        </p>
-      </div>
-
-      <div class="web-process-slider">
-        <div class="web-process-track" id="webProcessTrack">
-          <div class="web-process-slide">
-            <div class="web-process-card">
-              <span>01</span>
-              <h3>Discovery</h3>
-              <p>
-                We understand your business, goals, audience and project
-                requirements.
-              </p>
+            <div class="orbit-label orbit-label-top">
+              <span class="orbit-dot"></span>
+              DIGITAL EXPERIENCE
             </div>
 
-            <div class="web-process-card">
-              <span>02</span>
-              <h3>Design</h3>
-              <p>
-                We plan the structure and create a modern, user-friendly website
-                experience.
-              </p>
+            <div class="orbit-ring orbit-ring-one"></div>
+            <div class="orbit-ring orbit-ring-two"></div>
+            <div class="orbit-ring orbit-ring-three"></div>
+
+            <div class="orbit-core">
+              <div class="orbit-core-inner">
+                <span class="orbit-core-icon">&lt;/&gt;</span>
+                <strong>WEB</strong>
+                <small>DEVELOPMENT</small>
+              </div>
             </div>
 
-            <div class="web-process-card">
-              <span>03</span>
-              <h3>Development</h3>
-              <p>
-                We develop, integrate and test the features required for your
-                project.
-              </p>
+            <span class="orbit-particle particle-one"></span>
+            <span class="orbit-particle particle-two"></span>
+            <span class="orbit-particle particle-three"></span>
+
+            <div class="orbit-tech orbit-tech-left">
+              <span>01</span> RESPONSIVE
             </div>
 
-            <div class="web-process-card">
-              <span>04</span>
-              <h3>Launch</h3>
-              <p>
-                We deploy your website and help you move forward with your
-                digital presence.
-              </p>
-            </div>
-          </div>
-
-          <div class="web-process-slide">
-            <div class="web-process-card">
-              <span>05</span>
-              <h3>Responsive Testing</h3>
-              <p>
-                We check the website experience across mobile, tablet and
-                desktop screens.
-              </p>
+            <div class="orbit-tech orbit-tech-right">
+              <span>02</span> SCALABLE
             </div>
 
-            <div class="web-process-card">
-              <span>06</span>
-              <h3>Performance</h3>
-              <p>
-                We focus on loading speed, usability and a smooth browsing
-                experience.
-              </p>
-            </div>
-
-            <div class="web-process-card">
-              <span>07</span>
-              <h3>Integration</h3>
-              <p>
-                We connect the required forms, APIs and business tools for your
-                project.
-              </p>
-            </div>
-
-            <div class="web-process-card">
-              <span>08</span>
-              <h3>Go Live</h3>
-              <p>
-                Your website is deployed and ready to reach your audience
-                online.
-              </p>
+            <div class="orbit-label orbit-label-bottom">
+              FAST · MODERN · INNOVATIVE
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="web-process-controls" aria-label="Process slides">
-        <button
-          class="web-process-dot active"
-          type="button"
-          aria-label="Show process slide 1"
-        ></button>
-        <button
-          class="web-process-dot"
-          type="button"
-          aria-label="Show process slide 2"
-        ></button>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="web-section web-faq" id="faq">
-      <div class="web-section-heading">
-        <span class="web-section-label">05 / FREQUENTLY ASKED QUESTIONS</span>
-        <h2>WEB DEVELOPMENT <span class="web-gradient-text">FAQs</span></h2>
-        <p>
-          Find answers to common questions about our website development
-          services.
-        </p>
-      </div>
-
-      <div class="web-faq-container">
-        <details class="web-faq-item">
-          <summary>What types of websites do you develop?</summary>
+      <!-- SERVICES -->
+      <section class="section" id="services">
+        <div class="section-heading reveal">
+          <span class="section-tag">02 / WHAT WE BUILD</span>
+          <h2>OUR WEB <span>DEVELOPMENT</span> SERVICES</h2>
           <p>
-            We develop business websites, e-commerce websites, portfolio
-            websites and custom web applications based on your business
-            requirements.
+            Digital solutions built around your business goals, your audience
+            and your requirements.
           </p>
-        </details>
+        </div>
 
-        <details class="web-faq-item">
-          <summary>Are your websites mobile-friendly?</summary>
-          <p>
-            Yes. We create responsive websites that adapt to smartphones,
-            tablets, laptops and desktop screens.
-          </p>
-        </details>
-
-        <details class="web-faq-item">
-          <summary>How much does website development cost?</summary>
-          <p>
-            The cost depends on the website type, design, features and project
-            requirements. Contact us to discuss a suitable solution.
-          </p>
-        </details>
-
-        <details class="web-faq-item">
-          <summary>How long does it take to develop a website?</summary>
-          <p>
-            The development time depends on the complexity, number of pages and
-            required features. We discuss the expected timeline before starting
-            the project.
-          </p>
-        </details>
-
-        <details class="web-faq-item">
-          <summary>
-            Do you provide website development services across Tamil Nadu?
-          </summary>
-          <p>
-            Yes. AI TAGS INNOVATION serves businesses across Tamil Nadu,
-            including Dharmapuri, Salem, Hosur and other locations.
-          </p>
-        </details>
-
-        <details class="web-faq-item">
-          <summary>Can you develop e-commerce websites?</summary>
-          <p>
-            Yes. We develop e-commerce websites with product catalogs, shopping
-            cart functionality and other features based on your business needs.
-          </p>
-        </details>
-
-        <details class="web-faq-item">
-          <summary>How can I start a website development project?</summary>
-          <p>
-            You can submit the <a href="#contact">enquiry form</a> on this page
-            or contact us through WhatsApp. Share your project requirements and
-            our team will connect with you.
-          </p>
-        </details>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="web-contact" id="contact">
-      <div class="web-contact-grid">
-        <div class="web-contact-content">
-          <span class="web-section-label">06 / START A PROJECT</span>
-
-          <h2>
-            LET'S BUILD<br />
-            SOMETHING <span class="web-gradient-text">GREAT.</span>
-          </h2>
-
-          <p>
-            Have an idea for a website or web application? Tell us about your
-            project. Our team will connect with you to discuss the next steps.
-          </p>
-
-          <p class="web-contact-location">DHARMAPURI · SALEM · HOSUR</p>
-
-          <div class="web-contact-links">
-            <a href="mailto:aitagsinnovation@gmail.com">✉ Email Us</a>
+        <div class="cards-grid-2">
+          <article class="glass-card reveal">
+            <span class="card-num">01</span>
+            <div class="card-icon">🌐</div>
+            <h3>Business Websites</h3>
+            <p>
+              Professional websites that showcase your services, build trust and
+              strengthen your online presence.
+            </p>
             <a
-              href="https://wa.me/917603898500"
-              target="_blank"
-              rel="noopener noreferrer"
-              >WhatsApp Us ↗</a
+              href="#contact"
+              class="card-action-link"
+              data-service="Business Website"
+              >Build Your Website ↗</a
             >
+          </article>
+
+          <article class="glass-card reveal">
+            <span class="card-num">02</span>
+            <div class="card-icon">🛒</div>
+            <h3>E-Commerce Websites</h3>
+            <p>
+              Online stores with product catalogs, shopping carts and
+              customer-friendly shopping experiences.
+            </p>
+            <a
+              href="#contact"
+              class="card-action-link"
+              data-service="E-Commerce Website"
+              >Build Your Store ↗</a
+            >
+          </article>
+
+          <article class="glass-card reveal">
+            <span class="card-num">03</span>
+            <div class="card-icon">⚙️</div>
+            <h3>Web Applications</h3>
+            <p>
+              Custom web applications, dashboards and business systems designed
+              around your requirements.
+            </p>
+            <a
+              href="#contact"
+              class="card-action-link"
+              data-service="Web Application"
+              >Create Your App ↗</a
+            >
+          </article>
+
+          <article class="glass-card reveal">
+            <span class="card-num">04</span>
+            <div class="card-icon">📱</div>
+            <h3>Responsive Design</h3>
+            <p>
+              Seamless digital experiences across smartphones, tablets, laptops
+              and desktop screens.
+            </p>
+            <a
+              href="#contact"
+              class="card-action-link"
+              data-service="Web Development"
+              >Go Responsive ↗</a
+            >
+          </article>
+        </div>
+      </section>
+
+      <!-- TECHNOLOGY -->
+      <section class="section section-alt" id="technology">
+        <div class="section-heading reveal">
+          <span class="section-tag">03 / OUR TECHNOLOGY</span>
+          <h2>POWERED BY <span>MODERN TECHNOLOGY</span></h2>
+          <p>Reliable technologies for building modern digital experiences.</p>
+        </div>
+
+        <div class="tech-panel-wrap reveal">
+          <div class="tech-stack-grid cols-3">
+            <div class="tech-stack-card">
+              <span>🎨</span>
+              <h3>Frontend Development</h3>
+              <small>HTML · CSS · JavaScript · React</small>
+            </div>
+
+            <div class="tech-stack-card">
+              <span>⚙️</span>
+              <h3>Backend Development</h3>
+              <small>Java · Spring Boot · REST API</small>
+            </div>
+
+            <div class="tech-stack-card">
+              <span>🗄️</span>
+              <h3>Database Systems</h3>
+              <small>MySQL · MongoDB</small>
+            </div>
+
+            <div class="tech-stack-card">
+              <span>☁️</span>
+              <h3>Cloud &amp; Deployment</h3>
+              <small>Modern Cloud Platforms</small>
+            </div>
+
+            <div class="tech-stack-card">
+              <span>🔗</span>
+              <h3>API Integration</h3>
+              <small>REST API · Third-Party Services</small>
+            </div>
+
+            <div class="tech-stack-card">
+              <span>🔒</span>
+              <h3>Security &amp; Performance</h3>
+              <small>Secure · Optimized · Reliable</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESS CAROUSEL -->
+      <section class="section" id="process">
+        <div class="section-heading reveal">
+          <span class="section-tag">04 / HOW WE WORK</span>
+          <h2>FROM IDEA TO <span>LAUNCH</span></h2>
+          <p>
+            A structured process to turn your ideas into working digital
+            products.
+          </p>
+        </div>
+
+        <div class="web-process-slider">
+          <div class="web-process-track" id="webProcessTrack">
+            <div class="web-process-slide">
+              <div class="web-process-card">
+                <span class="step-badge">01</span>
+                <h3>Discovery</h3>
+                <p>
+                  We understand your business, goals, audience and project
+                  requirements.
+                </p>
+              </div>
+
+              <div class="web-process-card">
+                <span class="step-badge">02</span>
+                <h3>Design</h3>
+                <p>
+                  We plan the structure and create a modern, user-friendly
+                  website experience.
+                </p>
+              </div>
+
+              <div class="web-process-card">
+                <span class="step-badge">03</span>
+                <h3>Development</h3>
+                <p>
+                  We develop, integrate and test the features required for your
+                  project.
+                </p>
+              </div>
+
+              <div class="web-process-card">
+                <span class="step-badge">04</span>
+                <h3>Launch</h3>
+                <p>
+                  We deploy your website and help you move forward with your
+                  digital presence.
+                </p>
+              </div>
+            </div>
+
+            <div class="web-process-slide">
+              <div class="web-process-card">
+                <span class="step-badge">05</span>
+                <h3>Responsive Testing</h3>
+                <p>
+                  We check the website experience across mobile, tablet and
+                  desktop screens.
+                </p>
+              </div>
+
+              <div class="web-process-card">
+                <span class="step-badge">06</span>
+                <h3>Performance</h3>
+                <p>
+                  We focus on loading speed, usability and a smooth browsing
+                  experience.
+                </p>
+              </div>
+
+              <div class="web-process-card">
+                <span class="step-badge">07</span>
+                <h3>Integration</h3>
+                <p>
+                  We connect the required forms, APIs and business tools for
+                  your project.
+                </p>
+              </div>
+
+              <div class="web-process-card">
+                <span class="step-badge">08</span>
+                <h3>Go Live</h3>
+                <p>
+                  Your website is deployed and ready to reach your audience
+                  online.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- EXISTING BACKEND FORM -->
-        <form id="enquiryForm" class="web-contact-form">
-          <h3>Tell Us About Your Project</h3>
-          <p class="web-form-description">
-            Fill in your details and we'll get back to you.
+        <div class="web-process-controls" aria-label="Process slides">
+          <button
+            class="web-process-dot active"
+            type="button"
+            aria-label="Show process slide 1"
+          ></button>
+          <button
+            class="web-process-dot"
+            type="button"
+            aria-label="Show process slide 2"
+          ></button>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section section-alt" id="faq">
+        <div class="section-heading reveal">
+          <span class="section-tag">05 / FREQUENTLY ASKED QUESTIONS</span>
+          <h2>WEB DEVELOPMENT <span>FAQs</span></h2>
+          <p>
+            Find answers to common questions about our website development
+            services.
           </p>
+        </div>
 
-          <label for="customerName">Full Name *</label>
-          <input
-            type="text"
-            id="customerName"
-            placeholder="Enter your full name"
-            required
-            maxlength="100"
-          />
+        <div class="faq-list">
+          <details class="faq-item reveal">
+            <summary>What types of websites do you develop?</summary>
+            <p>
+              We develop business websites, e-commerce websites, portfolio
+              websites and custom web applications based on your business
+              requirements.
+            </p>
+          </details>
 
-          <label for="phoneNumber">Phone Number *</label>
-          <input
-            type="tel"
-            id="phoneNumber"
-            placeholder="Enter your phone number"
-            required
-            maxlength="15"
-            pattern="[+]?[0-9]{10,15}"
-            title="Enter a valid phone number"
-          />
-          <label for="customerEmail">Email Address *</label>
-          <input
-            type="email"
-            id="customerEmail"
-            name="customerEmail"
-            placeholder="Enter your email address"
-            required
-            maxlength="150"
-          />
-          <label for="serviceType">Service Required</label>
-          <select id="serviceType" required>
-            <option value="Web Development" selected>Web Development</option>
-            <option value="Business Website">Business Website</option>
-            <option value="E-Commerce Website">E-Commerce Website</option>
-            <option value="Web Application">Web Application</option>
-            <option value="Other">Other</option>
-          </select>
+          <details class="faq-item reveal">
+            <summary>Are your websites mobile-friendly?</summary>
+            <p>
+              Yes. We create responsive websites that adapt to smartphones,
+              tablets, laptops and desktop screens.
+            </p>
+          </details>
 
-          <label for="projectDetails">Project Details *</label>
-          <textarea
-            id="projectDetails"
-            placeholder="Tell us about your project requirements..."
-            required
-            maxlength="2000"
-          ></textarea>
+          <details class="faq-item reveal">
+            <summary>How much does website development cost?</summary>
+            <p>
+              The cost depends on the website type, design, features and project
+              requirements. Contact us to discuss a suitable solution.
+            </p>
+          </details>
 
-          <div class="whatsapp-consent">
-            <label for="whatsappConsent">
+          <details class="faq-item reveal">
+            <summary>How long does it take to develop a website?</summary>
+            <p>
+              The development time depends on the complexity, number of pages
+              and required features. We discuss the expected timeline before
+              starting the project.
+            </p>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              Do you provide website development services across Tamil Nadu?
+            </summary>
+            <p>
+              Yes. AI TAGS INNOVATION serves businesses across Tamil Nadu,
+              including Dharmapuri, Salem, Hosur and other locations.
+            </p>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>Can you develop e-commerce websites?</summary>
+            <p>
+              Yes. We develop e-commerce websites with product catalogs,
+              shopping cart functionality and other features based on your
+              business needs.
+            </p>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>How can I start a website development project?</summary>
+            <p>
+              You can submit the <a href="#contact">enquiry form</a> on this
+              page or contact us through WhatsApp. Share your project
+              requirements and our team will connect with you.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section contact-section" id="contact">
+        <div class="contact-layout">
+          <div class="contact-info reveal">
+            <span class="section-tag">06 / START A PROJECT</span>
+
+            <h2>
+              LET'S BUILD SOMETHING
+              <span>GREAT.</span>
+            </h2>
+
+            <p>
+              Have an idea for a website or web application? Tell us about your
+              project. Our team will connect with you to discuss the next steps.
+            </p>
+
+            <div class="contact-detail-list">
+              <a
+                href="mailto:aitagsinnovation@gmail.com"
+                class="contact-detail-card"
+              >
+                <span class="contact-detail-icon">✉</span>
+                <div>
+                  <small>EMAIL US</small>
+                  <strong>aitagsinnovation@gmail.com</strong>
+                </div>
+              </a>
+
+              <a
+                href="https://wa.me/917603898500"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-detail-card"
+              >
+                <span class="contact-detail-icon">💬</span>
+                <div>
+                  <small>WHATSAPP US</small>
+                  <strong>+91 76038 98500</strong>
+                </div>
+              </a>
+            </div>
+
+            <span class="contact-location-pill">
+              Tamil Nadu, India | Services Available Across India
+            </span>
+          </div>
+
+          <!-- EXISTING BACKEND FORM -->
+          <form
+            id="enquiryForm"
+            class="feature-enquiry-form reveal"
+            data-inline-submit="true"
+          >
+            <h3>Tell Us About Your Project</h3>
+            <p>Fill in your details and we'll get back to you.</p>
+
+            <div class="form-group">
+              <label for="customerName">Full Name *</label>
+              <input
+                type="text"
+                id="customerName"
+                placeholder="Enter your full name"
+                required
+                maxlength="100"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="phoneNumber">Phone Number *</label>
+              <input
+                type="tel"
+                id="phoneNumber"
+                placeholder="Enter your phone number"
+                required
+                maxlength="15"
+                pattern="[+]?[0-9]{10,15}"
+                title="Enter a valid phone number"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="customerEmail">Email Address *</label>
+              <input
+                type="email"
+                id="customerEmail"
+                name="customerEmail"
+                placeholder="Enter your email address"
+                required
+                maxlength="150"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="serviceType">Service Required *</label>
+              <select id="serviceType" required>
+                <option value="Web Development" selected>
+                  Web Development
+                </option>
+                <option value="Business Website">Business Website</option>
+                <option value="E-Commerce Website">E-Commerce Website</option>
+                <option value="Web Application">Web Application</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="projectDetails">Project Details *</label>
+              <textarea
+                id="projectDetails"
+                placeholder="Tell us about your project requirements..."
+                required
+                maxlength="2000"
+              ></textarea>
+            </div>
+
+            <label class="consent-label" for="whatsappConsent">
               <input
                 type="checkbox"
                 id="whatsappConsent"
                 name="whatsappConsent"
               />
-              <span
-                >I agree to receive WhatsApp updates about my enquiry from AI
-                TAGS INNOVATION.</span
-              >
+              <span>
+                I agree to receive WhatsApp updates about my enquiry from AI
+                TAGS INNOVATION.
+              </span>
             </label>
-          </div>
 
-          <div id="enquiryMessage" role="status" aria-live="polite"></div>
+            <button type="submit" id="submitEnquiry">SUBMIT ENQUIRY →</button>
 
-          <button type="submit" id="submitEnquiry">SUBMIT ENQUIRY →</button>
-        </form>
-      </div>
-    </section>
+            <div id="enquiryMessage" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
 
-    <!-- FINAL CTA -->
-    <section class="web-final-cta">
-      <h2>READY TO BUILD YOUR DIGITAL PRESENCE?</h2>
-      <p>Let's turn your idea into a professional website.</p>
-      <a href="#contact" class="web-primary-btn">LET'S GET STARTED →</a>
-    </section>
+      <!-- FINAL CTA -->
+      <section class="final-cta-section">
+        <div class="final-cta-box reveal">
+          <h2>READY TO BUILD YOUR <span>DIGITAL PRESENCE?</span></h2>
+          <p>Let's turn your idea into a professional website.</p>
+          <a href="#contact" class="primary-btn">Let's Get Started</a>
+        </div>
+      </section>
+    </main>
 
     <!-- FOOTER -->
-    <footer class="web-footer">
-      <div class="web-footer-grid">
-        <div>
-          <h2>AI TAGS <span>INNOVATION</span></h2>
-          <p>Innovation · Technology · Creativity</p>
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-column footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-mark">AI</span>
+            <span class="logo-name">AI TAGS <span>INNOVATION</span></span>
+          </a>
           <p>
             Building meaningful digital experiences and smart solutions for
             businesses.
           </p>
         </div>
 
-        <div class="web-footer-links">
-          <h3>QUICK LINKS</h3>
+        <div class="footer-column">
+          <h3>Quick Links</h3>
           <a href="index.html#home">Home</a>
-          <a href="index.html#services">Our Services</a>
+          <a href="services.html">Services</a>
           <a href="#technology">Technology</a>
-          <a href="#faq">FAQs</a>
           <a href="#process">Our Process</a>
+          <a href="#faq">FAQs</a>
         </div>
 
-        <div class="web-footer-links">
-          <h3>OUR SERVICES</h3>
+        <div class="footer-column">
+          <h3>Our Services</h3>
           <a href="web-development.html">Web Development</a>
+          <a href="ai-automation.html">AI &amp; Automation</a>
           <a href="digital-marketing.html">Digital Marketing</a>
-          <a href="ai-automation.html">AI & Automation</a>
+          <a href="software-development.html">Software Development</a>
           <a href="ui-ux-design.html">UI/UX Design</a>
         </div>
 
-        <div class="web-footer-links">
-          <h3>CONTACT</h3>
-          <a href="mailto:aitagsinnovation@gmail.com">Email Us</a>
-          <a href="https://wa.me/917603898500">WhatsApp</a>
-          <a href="#contact">Start a Project</a>
+        <div class="footer-column">
+          <h3>Contact</h3>
+          <a
+            href="https://wa.me/917603898500"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            +91 76038 98500
+          </a>
+          <a href="mailto:aitagsinnovation@gmail.com">
+            aitagsinnovation@gmail.com
+          </a>
         </div>
       </div>
 
-      <div class="web-footer-bottom">
-        <span>© 2026 AI TAGS INNOVATION. All Rights Reserved.</span>
-        <a href="index.html">BACK TO HOME ↑</a>
+      <div class="footer-bottom">
+        <p>© 2026 AI TAGS INNOVATION. All Rights Reserved.</p>
       </div>
     </footer>
 
-    <button id="backToTop" aria-label="Back to top">↑</button>
+    <button type="button" id="backToTop" aria-label="Back to top">↑</button>
 
-    <!-- JAVASCRIPT -->
+    <script type="module" src="script.js"></script>
     <script>
-      /* MOBILE NAVIGATION */
-
-      const webMenuToggle = document.getElementById("webMenuToggle");
-      const webNav = document.getElementById("webNav");
-
-      webMenuToggle.addEventListener("click", function () {
-        const isOpen = webNav.classList.toggle("open");
-        webMenuToggle.setAttribute("aria-expanded", isOpen);
-        webMenuToggle.textContent = isOpen ? "✕" : "☰";
-      });
-
-      webNav.querySelectorAll("a").forEach(function (link) {
-        link.addEventListener("click", function () {
-          webNav.classList.remove("open");
-          webMenuToggle.setAttribute("aria-expanded", "false");
-          webMenuToggle.textContent = "☰";
+      /* SERVICE PREFILL */
+      document
+        .querySelectorAll(".card-action-link[data-service]")
+        .forEach(function (link) {
+          link.addEventListener("click", function () {
+            const select = document.getElementById("serviceType");
+            const val = link.dataset.service;
+            if (select && [...select.options].some((o) => o.value === val)) {
+              select.value = val;
+            }
+          });
         });
-      });
 
       /* ENQUIRY FORM */
-
       const enquiryForm = document.getElementById("enquiryForm");
       const submitButton = document.getElementById("submitEnquiry");
       const enquiryMessage = document.getElementById("enquiryMessage");
@@ -2368,15 +888,15 @@
           !enquiryData.serviceType ||
           !enquiryData.projectDetails
         ) {
-          enquiryMessage.className = "error";
+          enquiryMessage.className = "form-message error";
           enquiryMessage.textContent = "Please fill in all required fields.";
           return;
         }
 
         submitButton.disabled = true;
         submitButton.textContent = "SUBMITTING...";
-        enquiryMessage.className = "";
-        enquiryMessage.style.display = "none";
+        enquiryMessage.className = "form-message";
+        enquiryMessage.textContent = "";
 
         try {
           const response = await fetch(
@@ -2394,7 +914,7 @@
             throw new Error("Unable to submit enquiry.");
           }
           const savedEnquiry = await response.json();
-          enquiryMessage.className = "success";
+          enquiryMessage.className = "form-message success";
           enquiryMessage.textContent = `Thank you! Your enquiry has been submitted successfully. Your Enquiry ID is ${savedEnquiry.id}. Please save it for tracking.`;
 
           enquiryMessage.scrollIntoView({
@@ -2405,7 +925,7 @@
           enquiryForm.reset();
           document.getElementById("serviceType").value = "Web Development";
         } catch (error) {
-          enquiryMessage.className = "error";
+          enquiryMessage.className = "form-message error";
           enquiryMessage.textContent =
             "Submission failed. Please try again or contact us through WhatsApp.";
         } finally {
@@ -2414,36 +934,7 @@
         }
       });
 
-      /* SCROLL PROGRESS + BACK TO TOP */
-
-      const progressBar = document.getElementById("scrollProgress");
-      const backToTop = document.getElementById("backToTop");
-
-      window.addEventListener("scroll", function () {
-        const scrollable =
-          document.documentElement.scrollHeight - window.innerHeight;
-
-        const progress =
-          scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-
-        progressBar.style.width = progress + "%";
-
-        if (window.scrollY > 400) {
-          backToTop.classList.add("visible");
-        } else {
-          backToTop.classList.remove("visible");
-        }
-      });
-
-      backToTop.addEventListener("click", function () {
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth",
-        });
-      });
-
       /* PROCESS CAROUSEL */
-
       const processTrack = document.getElementById("webProcessTrack");
       const processDots = document.querySelectorAll(".web-process-dot");
 
@@ -2476,33 +967,6 @@
       });
 
       startProcessCarousel();
-
-      /* SCROLL REVEAL */
-
-      const revealElements = document.querySelectorAll(
-        ".web-service-card, .web-tech-card, .web-process-card, .web-intro, .web-section-heading, .web-faq-item, .web-contact-grid",
-      );
-
-      if ("IntersectionObserver" in window) {
-        const revealObserver = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("web-visible");
-                revealObserver.unobserve(entry.target);
-              }
-            });
-          },
-          {
-            threshold: 0.12,
-          },
-        );
-
-        revealElements.forEach(function (element) {
-          element.classList.add("web-reveal");
-          revealObserver.observe(element);
-        });
-      }
     </script>
     <script src="site-enhancements.js" defer></script>
   </body>

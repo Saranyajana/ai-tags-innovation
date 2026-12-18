@@ -11,7 +11,7 @@
     />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="AI TAGS INNOVATION" />
-    <meta name="theme-color" content="#f5fbff" />
+    <meta name="theme-color" content="#071827" />
     <link
       rel="canonical"
       href="https://aitagsinnovation.netlify.app/ui-ux-design.html"
@@ -32,9 +32,31 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="features.css" />
+    <link rel="stylesheet" href="theme.css" />
+
+    <style>
+      .ux-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .ux-form-grid .full {
+        grid-column: 1 / -1;
+      }
+
+      @media (max-width: 600px) {
+        .ux-form-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
 
     <script type="application/ld+json">
       {
@@ -54,1699 +76,240 @@
         "url": "https://aitagsinnovation.netlify.app/ui-ux-design.html"
       }
     </script>
-
-    <style>
-      :root {
-        --navy: #102a43;
-        --blue: #1686b4;
-        --cyan: #5cc3e6;
-        --light-blue: #e5f4fa;
-        --background: #f5fbff;
-        --white: #ffffff;
-        --text: #263b50;
-        --muted: #6d8295;
-        --border: rgba(22, 134, 180, 0.16);
-        --gradient: linear-gradient(110deg, #102a43, #1687b8);
-        --shadow: 0 15px 45px rgba(24, 90, 125, 0.1);
-      }
-
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-        scroll-padding-top: 90px;
-      }
-
-      body.ux-page {
-        width: 100%;
-        max-width: 100%;
-        overflow-x: hidden;
-        font-family: "Inter", sans-serif;
-        background: var(--background);
-        color: var(--navy);
-      }
-
-      .ux-page a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      .ux-page button,
-      .ux-page input,
-      .ux-page select,
-      .ux-page textarea {
-        font: inherit;
-      }
-
-      .ux-page img,
-      .ux-page video,
-      .ux-page iframe {
-        max-width: 100%;
-      }
-
-      .ux-page ::selection {
-        background: var(--cyan);
-        color: var(--navy);
-      }
-
-      .ux-page .container {
-        width: min(1180px, 90%);
-        margin-inline: auto;
-      }
-
-      .ux-page .section-padding {
-        padding: 95px 0;
-      }
-
-      .ux-page .section-heading {
-        max-width: 720px;
-        margin: 0 auto 50px;
-        text-align: center;
-      }
-
-      .ux-page .section-label {
-        display: inline-block;
-        margin-bottom: 15px;
-        color: var(--blue);
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-      }
-
-      .ux-page .section-heading h2 {
-        font-size: clamp(30px, 4vw, 46px);
-        line-height: 1.2;
-        font-weight: 900;
-        letter-spacing: -1.5px;
-      }
-
-      .ux-page .section-heading h2 span,
-      .ux-page .gradient-text {
-        background: linear-gradient(100deg, #1686b4, #5cc3e6);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-      }
-
-      .ux-page .section-heading p {
-        margin-top: 16px;
-        color: var(--muted);
-        font-size: 15px;
-        line-height: 1.8;
-      }
-
-      /* NAVBAR */
-
-      .ux-page .navbar {
-        position: fixed;
-        z-index: 1000;
-        top: 0;
-        left: 0;
-        width: 100%;
-        padding: 15px 0;
-        background: rgba(255, 255, 255, 0.96);
-        backdrop-filter: blur(18px);
-        border-bottom: 1px solid var(--border);
-      }
-
-      .ux-page .nav-inner {
-        position: relative;
-        width: min(1250px, 92%);
-        margin: auto;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 25px;
-      }
-
-      .ux-page .brand {
-        flex-shrink: 0;
-        font-size: 20px;
-        font-weight: 900;
-        letter-spacing: -0.7px;
-        white-space: nowrap;
-      }
-
-      .ux-page .brand span {
-        color: var(--blue);
-      }
-
-      .ux-page .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 25px;
-      }
-
-      .ux-page .nav-links a {
-        color: #405a70;
-        font-size: 13px;
-        font-weight: 700;
-        transition: color 0.3s;
-      }
-
-      .ux-page .nav-links a:hover {
-        color: var(--blue);
-      }
-
-      .ux-page .nav-whatsapp {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex: 0 0 42px;
-        width: 42px;
-        height: 42px;
-        border-radius: 50%;
-        background: #25d366;
-        color: white !important;
-      }
-
-      .ux-page .nav-whatsapp svg {
-        display: block;
-        width: 24px;
-        height: 24px;
-        fill: currentColor;
-      }
-
-      .ux-page .menu-toggle {
-        display: none;
-        border: 0;
-        background: transparent;
-        color: var(--navy);
-        font-size: 27px;
-        cursor: pointer;
-      }
-
-      /* HERO */
-
-      .ux-page .hero {
-        position: relative;
-        min-height: 700px;
-        padding: 145px 0 90px;
-        overflow: hidden;
-        background:
-          radial-gradient(
-            circle at 80% 35%,
-            rgba(92, 195, 230, 0.2),
-            transparent 32%
-          ),
-          radial-gradient(
-            circle at 5% 85%,
-            rgba(22, 134, 180, 0.09),
-            transparent 30%
-          ),
-          linear-gradient(135deg, #f7fcff, #eaf7fc);
-      }
-
-      .ux-page .hero::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        opacity: 0.22;
-        pointer-events: none;
-        background-image:
-          linear-gradient(rgba(22, 134, 180, 0.1) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(22, 134, 180, 0.1) 1px, transparent 1px);
-        background-size: 55px 55px;
-        mask-image: linear-gradient(to bottom, black, transparent);
-      }
-
-      .ux-page .hero-inner {
-        position: relative;
-        z-index: 1;
-        display: grid;
-        grid-template-columns: 1.05fr 0.95fr;
-        align-items: center;
-        gap: 55px;
-      }
-
-      .ux-page .hero-content,
-      .ux-page .design-wrap {
-        min-width: 0;
-      }
-
-      .ux-page .hero-label {
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        padding: 10px 16px;
-        margin-bottom: 25px;
-        border: 1px solid var(--border);
-        border-radius: 50px;
-        background: rgba(255, 255, 255, 0.75);
-        color: var(--blue);
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 1.5px;
-      }
-
-      .ux-page .hero-label i {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #35bd83;
-        box-shadow: 0 0 12px #35bd83;
-      }
-
-      .ux-page .hero h1 {
-        color: var(--navy);
-        font-size: clamp(43px, 5.5vw, 70px);
-        line-height: 1.08;
-        letter-spacing: -3px;
-        font-weight: 900;
-      }
-
-      .ux-page .hero-subtitle {
-        margin-top: 22px;
-        color: var(--blue);
-        font-size: 13px;
-        letter-spacing: 3px;
-        font-weight: 800;
-      }
-
-      .ux-page .hero-description {
-        max-width: 540px;
-        margin-top: 22px;
-        color: var(--muted);
-        font-size: 15px;
-        line-height: 1.9;
-      }
-
-      .ux-page .hero-buttons {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 14px;
-        margin-top: 32px;
-      }
-
-      .ux-page .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 9px;
-        padding: 15px 23px;
-        border: 1px solid transparent;
-        border-radius: 9px;
-        font-size: 13px;
-        font-weight: 800;
-        cursor: pointer;
-        transition: 0.3s;
-      }
-
-      .ux-page .btn-primary {
-        background: var(--gradient);
-        color: white;
-        box-shadow: 0 10px 25px rgba(22, 134, 180, 0.22);
-      }
-
-      .ux-page .btn-primary:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 15px 30px rgba(22, 134, 180, 0.3);
-      }
-
-      .ux-page .btn-outline {
-        border-color: var(--border);
-        background: rgba(255, 255, 255, 0.8);
-        color: var(--navy);
-      }
-
-      .ux-page .btn-outline:hover {
-        border-color: var(--blue);
-        color: var(--blue);
-        transform: translateY(-3px);
-      }
-
-      .ux-page .hero-metrics {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 30px;
-        margin-top: 42px;
-      }
-
-      .ux-page .metric strong {
-        display: block;
-        font-size: 15px;
-        font-weight: 900;
-      }
-
-      .ux-page .metric span {
-        display: block;
-        margin-top: 5px;
-        color: var(--muted);
-        font-size: 11px;
-      }
-
-      /* DESIGN PREVIEW */
-
-      .ux-page .design-wrap {
-        position: relative;
-        width: 100%;
-        padding: 20px;
-      }
-
-      .ux-page .design-board {
-        position: relative;
-        padding: 26px;
-        border: 1px solid white;
-        border-radius: 24px;
-        background: rgba(255, 255, 255, 0.9);
-        backdrop-filter: blur(20px);
-        box-shadow: 0 30px 80px rgba(16, 42, 67, 0.13);
-      }
-
-      .ux-page .design-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding-bottom: 19px;
-        border-bottom: 1px solid var(--border);
-      }
-
-      .ux-page .design-brand {
-        font-size: 11px;
-        font-weight: 900;
-        letter-spacing: 1.4px;
-      }
-
-      .ux-page .design-status {
-        color: #149b66;
-        font-size: 10px;
-        font-weight: 800;
-        white-space: nowrap;
-      }
-
-      .ux-page .design-status::before {
-        content: "";
-        display: inline-block;
-        width: 7px;
-        height: 7px;
-        margin-right: 6px;
-        border-radius: 50%;
-        background: #35bd83;
-      }
-
-      .ux-page .design-board h3 {
-        margin-top: 23px;
-        font-size: 23px;
-        letter-spacing: -0.8px;
-      }
-
-      .ux-page .design-sub {
-        margin-top: 8px;
-        color: var(--muted);
-        font-size: 12px;
-      }
-
-      .ux-page .mockup-window {
-        margin-top: 22px;
-        padding: 13px;
-        border: 1px solid var(--border);
-        border-radius: 15px;
-        background: #f5fbff;
-      }
-
-      .ux-page .mockup-browser {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        padding: 8px 10px;
-        border-radius: 8px 8px 0 0;
-        background: white;
-      }
-
-      .ux-page .mockup-browser i {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: #b8d9e8;
-      }
-
-      .ux-page .mockup-content {
-        min-height: 175px;
-        padding: 19px;
-        border-radius: 0 0 8px 8px;
-        background: linear-gradient(135deg, #e5f5fb, #fff);
-      }
-
-      .ux-page .mockup-nav {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        color: var(--navy);
-        font-size: 9px;
-        font-weight: 900;
-      }
-
-      .ux-page .mockup-nav span:last-child {
-        padding: 6px 10px;
-        border-radius: 5px;
-        background: var(--blue);
-        color: white;
-      }
-
-      .ux-page .mockup-title {
-        max-width: 190px;
-        margin-top: 25px;
-        font-size: 21px;
-        line-height: 1.15;
-        font-weight: 900;
-      }
-
-      .ux-page .mockup-title span {
-        color: var(--blue);
-      }
-
-      .ux-page .mockup-line {
-        width: 75%;
-        height: 5px;
-        margin-top: 10px;
-        border-radius: 5px;
-        background: #c8e4ef;
-      }
-
-      .ux-page .mockup-line.short {
-        width: 48%;
-      }
-
-      .ux-page .mockup-button {
-        display: inline-block;
-        width: 75px;
-        height: 20px;
-        margin-top: 15px;
-        border-radius: 5px;
-        background: var(--gradient);
-      }
-
-      .ux-page .design-stats {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 10px;
-        margin-top: 17px;
-      }
-
-      .ux-page .design-stat {
-        padding: 12px 8px;
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        background: white;
-        text-align: center;
-      }
-
-      .ux-page .design-stat span {
-        display: block;
-        font-size: 18px;
-      }
-
-      .ux-page .design-stat strong {
-        display: block;
-        margin-top: 5px;
-        font-size: 9px;
-      }
-
-      .ux-page .float-chip {
-        position: absolute;
-        z-index: 2;
-        padding: 13px 17px;
-        border: 1px solid white;
-        border-radius: 12px;
-        background: rgba(255, 255, 255, 0.96);
-        box-shadow: var(--shadow);
-        color: var(--blue);
-        font-size: 10px;
-        font-weight: 900;
-        animation: uxFloat 4s ease-in-out infinite;
-      }
-
-      .ux-page .chip-one {
-        top: 2px;
-        right: -8px;
-      }
-
-      .ux-page .chip-two {
-        bottom: 4px;
-        left: -12px;
-        animation-delay: 1.5s;
-      }
-
-      @keyframes uxFloat {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-10px);
-        }
-      }
-
-      /* ABOUT */
-
-      .ux-page .about-grid {
-        display: grid;
-        grid-template-columns: 0.9fr 1.1fr;
-        align-items: center;
-        gap: 65px;
-      }
-
-      .ux-page .about-visual {
-        position: relative;
-        display: grid;
-        place-items: center;
-        min-height: 390px;
-        overflow: hidden;
-        border-radius: 25px;
-        background:
-          radial-gradient(circle, rgba(92, 195, 230, 0.25), transparent 55%),
-          linear-gradient(140deg, #e8f7fc, #f8fcff);
-      }
-
-      .ux-page .orbit {
-        position: absolute;
-        width: 290px;
-        height: 290px;
-        border: 1px solid rgba(22, 134, 180, 0.25);
-        border-radius: 50%;
-      }
-
-      .ux-page .orbit-two {
-        width: 220px;
-        height: 220px;
-        border-style: dashed;
-        animation: uxSpin 25s linear infinite;
-      }
-
-      .ux-page .orbit-three {
-        width: 150px;
-        height: 150px;
-        border-color: rgba(22, 134, 180, 0.4);
-      }
-
-      @keyframes uxSpin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-
-      .ux-page .about-core {
-        position: relative;
-        z-index: 1;
-        display: grid;
-        place-items: center;
-        width: 115px;
-        height: 115px;
-        border-radius: 30px;
-        background: var(--gradient);
-        color: white;
-        font-size: 25px;
-        font-weight: 900;
-        box-shadow: 0 20px 50px rgba(22, 134, 180, 0.3);
-      }
-
-      .ux-page .orbit-dot {
-        position: absolute;
-        width: 15px;
-        height: 15px;
-        border-radius: 50%;
-        background: var(--cyan);
-        box-shadow: 0 0 20px var(--cyan);
-      }
-
-      .ux-page .dot-one {
-        top: 52px;
-        left: 50%;
-      }
-      .ux-page .dot-two {
-        right: 43px;
-        bottom: 90px;
-      }
-      .ux-page .dot-three {
-        left: 45px;
-        bottom: 115px;
-      }
-
-      .ux-page .about-content h2 {
-        font-size: clamp(30px, 4vw, 43px);
-        line-height: 1.2;
-        font-weight: 900;
-        letter-spacing: -1.5px;
-      }
-
-      .ux-page .about-content p {
-        margin-top: 20px;
-        color: var(--muted);
-        font-size: 14px;
-        line-height: 1.9;
-      }
-
-      .ux-page .about-points {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 17px;
-        margin-top: 27px;
-      }
-
-      .ux-page .about-point {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-size: 12px;
-        font-weight: 800;
-      }
-
-      .ux-page .about-point span {
-        display: grid;
-        place-items: center;
-        flex-shrink: 0;
-        width: 25px;
-        height: 25px;
-        border-radius: 50%;
-        background: #e1f5fc;
-        color: var(--blue);
-      }
-
-      /* SERVICES */
-
-      .ux-page .services-section {
-        background: linear-gradient(180deg, #f0f9fd, #f8fcff);
-      }
-
-      .ux-page .services-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 22px;
-      }
-
-      .ux-page .service-card {
-        position: relative;
-        min-width: 0;
-        padding: 30px;
-        overflow: hidden;
-        border: 1px solid rgba(22, 134, 180, 0.12);
-        border-radius: 18px;
-        background: rgba(255, 255, 255, 0.95);
-        box-shadow: 0 12px 35px rgba(16, 42, 67, 0.045);
-        transition: 0.35s;
-      }
-
-      .ux-page .service-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 0;
-        height: 3px;
-        background: linear-gradient(90deg, var(--blue), var(--cyan));
-        transition: 0.35s;
-      }
-
-      .ux-page .service-card:hover {
-        transform: translateY(-8px);
-        border-color: rgba(22, 134, 180, 0.3);
-        box-shadow: var(--shadow);
-      }
-
-      .ux-page .service-card:hover::before {
-        width: 100%;
-      }
-
-      .ux-page .service-number {
-        position: absolute;
-        top: 25px;
-        right: 25px;
-        color: #b7dce9;
-        font-size: 13px;
-        font-weight: 900;
-      }
-
-      .ux-page .service-icon {
-        display: grid;
-        place-items: center;
-        width: 55px;
-        height: 55px;
-        border-radius: 15px;
-        background: linear-gradient(140deg, #e3f5fc, #f2fbff);
-        font-size: 25px;
-      }
-
-      .ux-page .service-card h3 {
-        margin-top: 23px;
-        font-size: 18px;
-        font-weight: 900;
-      }
-
-      .ux-page .service-card p {
-        min-height: 83px;
-        margin-top: 13px;
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.8;
-      }
-
-      .ux-page .service-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        margin-top: 20px;
-        color: var(--blue);
-        font-size: 12px;
-        font-weight: 900;
-        transition: 0.3s;
-      }
-
-      .ux-page .service-link:hover {
-        gap: 13px;
-      }
-
-      /* TECHNOLOGY */
-
-      .ux-page .technology-panel {
-        padding: 40px;
-        border: 1px solid var(--border);
-        border-radius: 25px;
-        background: linear-gradient(140deg, #fff, #edf8fc);
-        box-shadow: var(--shadow);
-      }
-
-      .ux-page .technology-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 15px;
-      }
-
-      .ux-page .technology-item {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        min-height: 125px;
-        padding: 15px;
-        border: 1px solid rgba(22, 134, 180, 0.12);
-        border-radius: 14px;
-        background: white;
-        transition: 0.3s;
-      }
-
-      .ux-page .technology-item:hover {
-        transform: translateY(-5px);
-        border-color: var(--cyan);
-        box-shadow: 0 12px 25px rgba(22, 134, 180, 0.1);
-      }
-
-      .ux-page .technology-item span {
-        font-size: 28px;
-      }
-
-      .ux-page .technology-item strong {
-        font-size: 12px;
-        text-align: center;
-      }
-
-      /* PROCESS - LIGHT THEME */
-
-      .ux-page .process-section {
-        position: relative;
-        padding: 95px 0;
-        overflow: hidden;
-        background: linear-gradient(180deg, #f0f9fd, #f8fcff);
-      }
-
-      .ux-page .process-section .container {
-        max-width: 1200px;
-      }
-
-      .ux-page .process-section .section-label {
-        color: var(--blue);
-        letter-spacing: 2px;
-      }
-
-      .ux-page .process-section .section-heading h2 {
-        background: none;
-        color: var(--navy);
-        -webkit-text-fill-color: initial;
-      }
-
-      .ux-page .process-section .section-heading h2 span {
-        background: linear-gradient(100deg, #1686b4, #5cc3e6);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-      }
-
-      .ux-page .process-section .section-heading p {
-        color: var(--muted);
-      }
-
-      .ux-page .process-carousel {
-        max-width: 1100px;
-        margin: auto;
-        overflow: hidden;
-      }
-
-      .ux-page .process-track {
-        display: flex;
-        gap: 22px;
-        transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
-        will-change: transform;
-      }
-
-      .ux-page .process-card {
-        position: relative;
-        flex: 0 0 calc((100% - 44px) / 3);
-        min-width: 0;
-        min-height: 285px;
-        padding: 32px 27px;
-        border: 1px solid var(--border);
-        border-radius: 20px;
-        background: white;
-        box-shadow: 0 12px 35px rgba(16, 42, 67, 0.06);
-        transition: 0.3s;
-      }
-
-      .ux-page .process-card:hover {
-        transform: translateY(-6px);
-        border-color: var(--cyan);
-        box-shadow: var(--shadow);
-      }
-
-      .ux-page .step-number {
-        position: absolute;
-        top: 22px;
-        right: 25px;
-        color: #8dbed1;
-        font-size: 14px;
-        font-weight: 800;
-        letter-spacing: 2px;
-      }
-
-      .ux-page .step-icon {
-        display: grid;
-        place-items: center;
-        width: 55px;
-        height: 55px;
-        margin-bottom: 28px;
-        border: 1px solid rgba(22, 134, 180, 0.15);
-        border-radius: 15px;
-        background: #eaf7fc;
-        color: var(--blue);
-        font-size: 27px;
-      }
-
-      .ux-page .process-card h3 {
-        margin-bottom: 13px;
-        color: var(--navy);
-        font-size: 19px;
-      }
-
-      .ux-page .process-card p {
-        color: var(--muted);
-        font-size: 14px;
-        line-height: 1.8;
-      }
-
-      .ux-page .process-pagination {
-        display: flex;
-        justify-content: center;
-        gap: 9px;
-        margin-top: 35px;
-      }
-
-      .ux-page .process-pagination button {
-        width: 9px;
-        height: 9px;
-        padding: 0;
-        border: 0;
-        border-radius: 20px;
-        background: #b8d5e2;
-        cursor: pointer;
-        transition: 0.3s;
-      }
-
-      .ux-page .process-pagination button.active {
-        width: 30px;
-        background: var(--blue);
-        box-shadow: 0 0 12px rgba(22, 134, 180, 0.25);
-      }
-
-      /* FAQ */
-
-      .ux-page .faq-section {
-        background: #f1f9fd;
-      }
-
-      .ux-page .faq-list {
-        display: grid;
-        max-width: 850px;
-        gap: 13px;
-        margin: auto;
-      }
-
-      .ux-page .faq-item {
-        padding: 21px 24px;
-        border: 1px solid var(--border);
-        border-radius: 13px;
-        background: white;
-        box-shadow: 0 8px 22px rgba(16, 42, 67, 0.035);
-      }
-
-      .ux-page .faq-item summary {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 15px;
-        cursor: pointer;
-        list-style: none;
-        font-size: 14px;
-        font-weight: 800;
-      }
-
-      .ux-page .faq-item summary::-webkit-details-marker {
-        display: none;
-      }
-
-      .ux-page .faq-item summary::after {
-        content: "+";
-        color: var(--blue);
-        font-size: 23px;
-        font-weight: 500;
-      }
-
-      .ux-page .faq-item[open] summary::after {
-        content: "−";
-      }
-
-      .ux-page .faq-item p {
-        padding-top: 15px;
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.85;
-      }
-
-      /* CONTACT */
-
-      .ux-page .contact-grid {
-        display: grid;
-        grid-template-columns: 0.85fr 1.15fr;
-        align-items: start;
-        gap: 45px;
-      }
-
-      .ux-page .contact-info h3 {
-        font-size: 30px;
-        line-height: 1.25;
-        font-weight: 900;
-      }
-
-      .ux-page .contact-info > p {
-        margin-top: 17px;
-        color: var(--muted);
-        font-size: 14px;
-        line-height: 1.9;
-      }
-
-      .ux-page .contact-details {
-        display: grid;
-        gap: 18px;
-        margin-top: 32px;
-      }
-
-      .ux-page .contact-detail {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        min-width: 0;
-      }
-
-      .ux-page .contact-detail > span {
-        display: grid;
-        place-items: center;
-        flex-shrink: 0;
-        width: 44px;
-        height: 44px;
-        border-radius: 12px;
-        background: #e5f5fb;
-        font-size: 20px;
-      }
-
-      .ux-page .contact-detail small {
-        display: block;
-        margin-bottom: 5px;
-        color: var(--muted);
-        font-size: 10px;
-      }
-
-      .ux-page .contact-detail strong {
-        display: block;
-        overflow-wrap: anywhere;
-        font-size: 13px;
-      }
-
-      .ux-page .contact-form {
-        width: 100%;
-        min-width: 0;
-        padding: 35px;
-        border: 1px solid rgba(22, 134, 180, 0.13);
-        border-radius: 20px;
-        background: white;
-        box-shadow: var(--shadow);
-      }
-
-      .ux-page .contact-form h3 {
-        margin-bottom: 7px;
-        font-size: 22px;
-        font-weight: 900;
-      }
-
-      .ux-page .contact-form > p {
-        margin-bottom: 25px;
-        color: var(--muted);
-        font-size: 12px;
-      }
-
-      .ux-page .form-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 17px;
-      }
-
-      .ux-page .form-group {
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-        gap: 8px;
-      }
-
-      .ux-page .form-group.full {
-        grid-column: 1 / -1;
-      }
-
-      .ux-page .form-group label {
-        color: var(--navy);
-        font-size: 11px;
-        font-weight: 800;
-      }
-
-      .ux-page .form-group input,
-      .ux-page .form-group select,
-      .ux-page .form-group textarea {
-        width: 100%;
-        min-width: 0;
-        padding: 13px 14px;
-        border: 1px solid #dcebf1;
-        border-radius: 9px;
-        outline: none;
-        background: #f8fcfe;
-        color: var(--navy);
-        font-size: 13px;
-        transition: 0.3s;
-      }
-
-      .ux-page .form-group input:focus,
-      .ux-page .form-group select:focus,
-      .ux-page .form-group textarea:focus {
-        border-color: var(--blue);
-        box-shadow: 0 0 0 3px rgba(22, 134, 180, 0.09);
-      }
-
-      .ux-page .form-group textarea {
-        min-height: 110px;
-        resize: vertical;
-      }
-
-      .ux-page .consent-row {
-        display: flex;
-        align-items: flex-start;
-        gap: 9px;
-        margin: 17px 0;
-        color: var(--muted);
-        font-size: 11px;
-        line-height: 1.6;
-      }
-
-      .ux-page .consent-row input {
-        flex-shrink: 0;
-        margin-top: 3px;
-        accent-color: var(--blue);
-      }
-
-      .ux-page .submit-btn {
-        width: 100%;
-        border: 0;
-      }
-
-      .ux-page .submit-btn:disabled {
-        opacity: 0.65;
-        cursor: not-allowed;
-      }
-
-      .ux-page .form-message {
-        display: none;
-        margin-top: 15px;
-        padding: 12px;
-        border-radius: 8px;
-        font-size: 12px;
-        line-height: 1.6;
-      }
-
-      .ux-page .form-message.success {
-        display: block;
-        background: #e8f8ef;
-        color: #167545;
-      }
-
-      .ux-page .form-message.error {
-        display: block;
-        background: #fff0f0;
-        color: #b42318;
-      }
-
-      /* FINAL CTA */
-
-      .ux-page .final-cta {
-        padding: 75px 0;
-        background: linear-gradient(110deg, #e5f5fb, #f4fbff);
-        text-align: center;
-      }
-
-      .ux-page .final-cta h2 {
-        font-size: clamp(29px, 4vw, 43px);
-        font-weight: 900;
-        letter-spacing: -1.5px;
-      }
-
-      .ux-page .final-cta p {
-        max-width: 600px;
-        margin: 15px auto 25px;
-        color: var(--muted);
-        font-size: 14px;
-        line-height: 1.8;
-      }
-
-      /* FOOTER */
-
-      .ux-page .footer {
-        padding: 65px 0 25px;
-        background: #071c30;
-        color: white;
-      }
-
-      .ux-page .footer-grid {
-        display: grid;
-        grid-template-columns: 1.3fr 1fr 1fr;
-        gap: 55px;
-        padding-bottom: 45px;
-      }
-
-      .ux-page .footer-brand {
-        font-size: 22px;
-        font-weight: 900;
-      }
-
-      .ux-page .footer-brand span {
-        color: var(--cyan);
-      }
-
-      .ux-page .footer-about {
-        max-width: 350px;
-        margin-top: 17px;
-        color: #a8bfd0;
-        font-size: 12px;
-        line-height: 1.9;
-      }
-
-      .ux-page .footer h4 {
-        margin-bottom: 20px;
-        font-size: 13px;
-      }
-
-      .ux-page .footer-links {
-        display: grid;
-        gap: 13px;
-      }
-
-      .ux-page .footer-links a {
-        width: fit-content;
-        color: #a8bfd0;
-        font-size: 12px;
-        transition: 0.3s;
-      }
-
-      .ux-page .footer-links a:hover {
-        color: var(--cyan);
-        transform: translateX(4px);
-      }
-
-      .ux-page .footer-bottom {
-        display: flex;
-        justify-content: space-between;
-        gap: 15px;
-        padding-top: 22px;
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
-        color: #91aabd;
-        font-size: 11px;
-      }
-
-      /* SCROLL UI */
-
-      .ux-page .scroll-progress {
-        position: fixed;
-        z-index: 1200;
-        top: 0;
-        left: 0;
-        width: 0;
-        height: 3px;
-        background: linear-gradient(90deg, var(--blue), var(--cyan));
-      }
-
-      .ux-page .back-to-top {
-        position: fixed;
-        z-index: 900;
-        right: 25px;
-        bottom: 25px;
-        width: 43px;
-        height: 43px;
-        border: 0;
-        border-radius: 12px;
-        background: var(--gradient);
-        color: white;
-        font-size: 20px;
-        cursor: pointer;
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(10px);
-        transition: 0.3s;
-        box-shadow: 0 8px 25px rgba(22, 134, 180, 0.25);
-      }
-
-      .ux-page .back-to-top.visible {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0);
-      }
-
-      .ux-page .reveal {
-        opacity: 0;
-        transform: translateY(25px);
-        transition:
-          opacity 0.7s ease,
-          transform 0.7s ease;
-      }
-
-      .ux-page .reveal.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      /* TABLET */
-
-      @media (max-width: 1000px) {
-        .ux-page .hero {
-          min-height: auto;
-        }
-
-        .ux-page .hero-inner {
-          grid-template-columns: 1fr;
-          gap: 35px;
-        }
-
-        .ux-page .hero-content {
-          max-width: 750px;
-        }
-
-        .ux-page .design-wrap {
-          width: 100%;
-          max-width: 570px;
-          margin: 0 auto;
-        }
-
-        .ux-page .about-grid {
-          gap: 35px;
-        }
-
-        .ux-page .services-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .ux-page .process-card {
-          flex-basis: calc((100% - 22px) / 2);
-        }
-
-        .ux-page .contact-grid {
-          gap: 30px;
-        }
-
-        .ux-page .footer-grid {
-          gap: 30px;
-        }
-      }
-
-      /* SMALL MOBILE */
-
-      @media (max-width: 520px) {
-        .ux-page .container {
-          width: 92%;
-        }
-
-        .ux-page .brand {
-          font-size: 14px;
-        }
-
-        .ux-page .nav-inner {
-          grid-template-columns: minmax(0, 1fr) 35px 38px;
-          gap: 6px;
-        }
-
-        .ux-page .menu-toggle {
-          width: 35px;
-        }
-
-        .ux-page .nav-whatsapp {
-          width: 38px;
-          height: 38px;
-        }
-
-        .ux-page .hero h1 {
-          letter-spacing: -1.5px;
-        }
-
-        .ux-page .hero-buttons {
-          flex-direction: column;
-          align-items: stretch;
-        }
-
-        .ux-page .hero-buttons .btn {
-          width: 100%;
-        }
-
-        .ux-page .hero-metrics {
-          gap: 18px;
-        }
-
-        .ux-page .design-board {
-          padding: 15px;
-        }
-
-        .ux-page .design-stats {
-          gap: 6px;
-        }
-
-        .ux-page .design-stat {
-          padding: 10px 5px;
-        }
-
-        .ux-page .float-chip {
-          padding: 9px 11px;
-          font-size: 9px;
-        }
-
-        .ux-page .services-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .ux-page .about-points {
-          grid-template-columns: 1fr;
-        }
-
-        .ux-page .technology-panel {
-          padding: 16px;
-        }
-
-        .ux-page .contact-form {
-          padding: 20px;
-        }
-
-        .ux-page .footer-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .ux-page .footer-grid > div:first-child {
-          grid-column: auto;
-        }
-      }
-
-      /* ACCESSIBILITY */
-
-      @media (prefers-reduced-motion: reduce) {
-        .ux-page *,
-        .ux-page *::before,
-        .ux-page *::after {
-          scroll-behavior: auto !important;
-          animation-duration: 0.01ms !important;
-          animation-iteration-count: 1 !important;
-          transition-duration: 0.01ms !important;
-        }
-
-        .ux-page .reveal {
-          opacity: 1;
-          transform: none;
-        }
-      }
-      /* MOBILE NAVBAR (single source of truth) */
-      @media (max-width: 760px) {
-        .ux-page .navbar {
-          overflow: visible;
-        }
-
-        .ux-page .nav-inner {
-          width: 92%;
-          display: flex;
-          align-items: center;
-          gap: 8px;
-        }
-
-        .ux-page .brand {
-          flex: 1 1 auto;
-          min-width: 0;
-          margin: 0;
-          font-size: clamp(13px, 4.4vw, 17px);
-          white-space: nowrap;
-        }
-
-        .ux-page .menu-toggle {
-          display: flex;
-          flex: 0 0 38px;
-          height: 40px;
-          align-items: center;
-          justify-content: center;
-          padding: 0;
-          font-size: 25px;
-        }
-
-        .ux-page .nav-whatsapp {
-          flex: 0 0 40px;
-          width: 40px;
-          min-width: 40px;
-          height: 40px;
-          margin: 0;
-          background: #25d366;
-          color: #fff !important;
-        }
-
-        .ux-page .nav-whatsapp svg {
-          width: 22px;
-          height: 22px;
-          fill: #fff;
-        }
-
-        .ux-page .nav-links {
-          position: absolute;
-          top: 100%;
-          left: 50%;
-          transform: translateX(-50%);
-          width: 100vw;
-          margin-top: 15px;
-          padding: 12px 6%;
-          display: none;
-          flex-direction: column;
-          align-items: stretch;
-          gap: 0;
-          background: rgba(255, 255, 255, 0.99);
-          border-bottom: 1px solid var(--border);
-          box-shadow: 0 15px 25px rgba(16, 42, 67, 0.1);
-        }
-
-        .ux-page .nav-links.open {
-          display: flex;
-        }
-
-        .ux-page .nav-links a {
-          padding: 13px 0;
-        }
-      }
-
-      @media (max-width: 360px) {
-        .ux-page .nav-inner {
-          gap: 5px;
-        }
-      }
-    </style>
-    <link rel="stylesheet" href="features.css" />
   </head>
 
-  <body class="ux-page">
-    <div class="scroll-progress" id="uxScrollProgress"></div>
+  <body class="site-theme ux-page">
+    <div id="scrollProgress"></div>
 
-    <header class="navbar">
-      <div class="nav-inner">
-        <a href="index.html" class="brand"> AI TAGS <span>INNOVATION</span> </a>
+    <!-- NAVBAR -->
+    <header class="header">
+      <div class="nav-container">
+        <a href="index.html" class="logo" aria-label="AI TAGS INNOVATION Home">
+          <span class="logo-mark">AI</span>
+          <span class="logo-name">AI TAGS <span>INNOVATION</span></span>
+        </a>
 
         <button
-          class="menu-toggle"
-          id="uxMenuToggle"
-          aria-label="Open navigation"
+          class="nav-toggle"
+          id="navToggle"
+          type="button"
+          aria-label="Toggle navigation"
           aria-expanded="false"
-          aria-controls="uxNavLinks"
+          aria-controls="mainNavbar"
         >
-          ☰
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
 
-        <nav class="nav-links" id="uxNavLinks">
-          <a href="index.html">Home</a>
+        <nav class="navbar" id="mainNavbar" aria-label="Main navigation">
+          <a href="index.html#home">Home</a>
+          <a href="services.html">All Services</a>
           <a href="#about">About</a>
           <a href="#services">Services</a>
           <a href="#technology">Technology</a>
           <a href="#process">Process</a>
           <a href="#faq">FAQ</a>
-        </nav>
+          <a href="#contact">Contact</a>
 
-        <a
-          class="nav-whatsapp"
-          href="https://wa.me/917603898500"
-          target="_blank"
-          rel="noopener"
-          aria-label="Chat on WhatsApp"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 448 512"
-            aria-hidden="true"
+          <a
+            href="https://wa.me/917603898500"
+            class="nav-cta"
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            <path
-              d="M380.9 97.1C339 55.1 283.2 32 223.9 32 101.5 32 1.9 131.6 1.9 254c0 39.1 10.2 77.3 29.6 111L0 480l118-30.9c32.5 17.7 69.1 27 105.7 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25-115.9-67-157.9zM223.8 438.7c-33 0-65.3-8.9-93.4-25.6l-6.7-4-70 18.3 18.7-68.2-4.4-7C49.5 322.4 40 288.7 40 254 40 152.6 122.5 70.1 224 70.1c49.1 0 95.3 19.1 130 53.8 34.7 34.7 55.9 80.9 55.9 130.1 0 101.5-84.6 184.7-186.1 184.7zm101.7-138.3c-5.6-2.8-33.1-16.3-38.2-18.1-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.4 18.1-17.7 21.8-3.3 3.7-6.5 4.2-12.1 1.4-5.6-2.8-23.6-8.7-44.9-27.7-16.6-14.8-27.8-33.1-31.1-38.7-3.3-5.6-.4-8.6 2.5-11.4 2.5-2.5 5.6-6.5 8.4-9.7 2.8-3.3 3.7-5.6 5.6-9.3 1.9-3.7.9-7-0.5-9.7-1.4-2.8-12.5-30.2-17.2-41.4-4.5-10.8-9.1-9.3-12.5-9.5h-10.7c-3.7 0-9.7 1.4-14.9 7-5.1 5.6-19.5 19-19.5 46.4s20 53.8 22.8 57.5c2.8 3.7 39.3 60 95.2 84.1 13.3 5.7 23.7 9.1 31.8 11.7 13.4 4.3 25.6 3.7 35.2 2.2 10.7-1.6 33.1-13.5 37.8-26.5 4.7-13 4.7-24.1 3.3-26.5-1.4-2.3-5.1-3.7-10.7-6.5z"
-            />
-          </svg>
-        </a>
+            Let's Talk
+          </a>
+        </nav>
       </div>
     </header>
 
     <main>
       <!-- HERO -->
-      <section class="hero">
-        <div class="container hero-inner">
-          <div class="hero-content reveal">
-            <div class="hero-label">
-              <i></i>
+      <section class="page-hero">
+        <div class="hero-bg" aria-hidden="true">
+          <span class="hero-blob blob-a"></span>
+          <span class="hero-blob blob-b"></span>
+          <span class="hero-blob blob-c"></span>
+
+          <svg
+            class="hero-waves wave-back"
+            viewBox="0 0 2880 420"
+            preserveAspectRatio="none"
+            focusable="false"
+          >
+            <defs>
+              <linearGradient
+                id="waveGradBack"
+                gradientUnits="userSpaceOnUse"
+                x1="0"
+                y1="0"
+                x2="1440"
+                y2="0"
+                spreadMethod="reflect"
+              >
+                <stop offset="0" stop-color="#17dcd8" stop-opacity="0.55" />
+                <stop offset="0.55" stop-color="#4f8dff" stop-opacity="0.45" />
+                <stop offset="1" stop-color="#9b4dff" stop-opacity="0.5" />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#waveGradBack)"
+              d="M0 210 C262 90 458 90 720 210 S1178 330 1440 210 C1702 90 1898 90 2160 210 S2618 330 2880 210 V420 H0 Z"
+            />
+          </svg>
+
+          <svg
+            class="hero-waves wave-mid"
+            viewBox="0 0 2880 420"
+            preserveAspectRatio="none"
+            focusable="false"
+          >
+            <defs>
+              <linearGradient
+                id="waveGradMid"
+                gradientUnits="userSpaceOnUse"
+                x1="0"
+                y1="0"
+                x2="1440"
+                y2="0"
+                spreadMethod="reflect"
+              >
+                <stop offset="0" stop-color="#12d4d6" stop-opacity="0.8" />
+                <stop offset="0.5" stop-color="#3b82ff" stop-opacity="0.72" />
+                <stop offset="1" stop-color="#8a3ffc" stop-opacity="0.78" />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#waveGradMid)"
+              d="M0 250 C262 170 458 170 720 250 S1178 330 1440 250 C1702 170 1898 170 2160 250 S2618 330 2880 250 V420 H0 Z"
+            />
+          </svg>
+
+          <svg
+            class="hero-waves wave-front"
+            viewBox="0 0 2880 420"
+            preserveAspectRatio="none"
+            focusable="false"
+          >
+            <path
+              fill="rgba(255,255,255,0.28)"
+              d="M0 300 C262 240 458 240 720 300 S1178 360 1440 300 C1702 240 1898 240 2160 300 S2618 360 2880 300 V420 H0 Z"
+            />
+          </svg>
+        </div>
+
+        <div class="page-hero-container">
+          <div class="page-hero-content">
+            <span class="hero-eyebrow">
               AI TAGS INNOVATION · CREATIVE EXPERIENCES
-            </div>
+            </span>
 
             <h1>
-              DESIGN<br />
-              <span class="gradient-text">THAT CONNECTS.</span>
+              DESIGN
+              <span>THAT CONNECTS.</span>
             </h1>
 
             <div class="hero-subtitle">IMAGINE · DESIGN · EXPERIENCE</div>
 
-            <p class="hero-description">
+            <p>
               Great design is more than appearance. It creates meaningful
               experiences. We design modern, user-friendly websites, mobile
               applications and digital interfaces that make every interaction
               simple, clear and engaging.
             </p>
 
-            <div class="hero-buttons">
-              <a href="#contact" class="btn btn-primary">Start Your Design ↗</a>
-              <a href="#services" class="btn btn-outline">Explore Services →</a>
+            <div class="hero-actions">
+              <a href="#contact" class="primary-btn">Start Your Design</a>
+              <a href="#services" class="secondary-btn">Explore Services</a>
             </div>
 
-            <div class="hero-metrics">
-              <div class="metric">
-                <strong>User Focused</strong>
-                <span>Designed around people</span>
-              </div>
-              <div class="metric">
-                <strong>Modern Interface</strong>
-                <span>Clean and creative layouts</span>
-              </div>
-              <div class="metric">
-                <strong>Responsive Design</strong>
-                <span>Across screen sizes</span>
-              </div>
+            <div class="hero-trust">
+              <span>User Focused</span>
+              <span>Modern Interface</span>
+              <span>Responsive Design</span>
             </div>
           </div>
 
-          <div class="design-wrap reveal">
-            <div class="float-chip chip-one">✦ CREATIVE INTERFACES</div>
+          <div class="hero-panel-wrap">
+            <div class="hero-float-pill pill-top">
+              <span>✦</span>
+              <div>
+                <strong>CREATIVE INTERFACES</strong>
+                <small>Modern UI systems</small>
+              </div>
+            </div>
 
-            <div class="design-board">
-              <div class="design-top">
-                <div class="design-brand">UI / UX DESIGN STUDIO</div>
-                <div class="design-status">DESIGN READY</div>
+            <div class="hero-glass-panel">
+              <div class="hero-panel-top">
+                <span class="hero-panel-brand">UI / UX DESIGN STUDIO</span>
+                <span class="hero-panel-status">DESIGN READY</span>
               </div>
 
-              <h3>Ideas into Experiences.</h3>
-              <p class="design-sub">A preview of thoughtful digital design.</p>
+              <div class="hero-panel-heading">
+                <small>INTERACTIVE PROTOTYPE</small>
+                <h3>Ideas into <span>Experiences.</span></h3>
+              </div>
 
-              <div class="mockup-window">
-                <div class="mockup-browser"><i></i><i></i><i></i></div>
-                <div class="mockup-content">
-                  <div class="mockup-nav">
+              <p class="hero-panel-sub">
+                A preview of thoughtful digital design.
+              </p>
+
+              <div class="ux-mockup-frame">
+                <div class="ux-mockup-bar"><i></i><i></i><i></i></div>
+                <div class="ux-mockup-inner">
+                  <div class="ux-mockup-nav">
                     <span>YOUR BRAND</span>
                     <span>Explore</span>
                   </div>
-                  <div class="mockup-title">
+                  <div class="ux-mockup-title">
                     Design a better <span>experience.</span>
                   </div>
-                  <div class="mockup-line"></div>
-                  <div class="mockup-line short"></div>
-                  <div class="mockup-button"></div>
+                  <div class="ux-mockup-line"></div>
+                  <div class="ux-mockup-line short"></div>
+                  <div class="ux-mockup-btn"></div>
                 </div>
               </div>
 
-              <div class="design-stats">
-                <div class="design-stat">
-                  <span>✦</span>
+              <div class="hero-panel-stats cols-3">
+                <div class="hero-panel-stat">
+                  <small>✦</small>
                   <strong>Creative</strong>
+                  <span>Visual craft</span>
                 </div>
-                <div class="design-stat">
-                  <span>⌘</span>
+                <div class="hero-panel-stat">
+                  <small>⌘</small>
                   <strong>Functional</strong>
+                  <span>Clear flow</span>
                 </div>
-                <div class="design-stat">
-                  <span>◎</span>
+                <div class="hero-panel-stat">
+                  <small>◎</small>
                   <strong>User First</strong>
+                  <span>Intuitive UX</span>
                 </div>
               </div>
             </div>
 
-            <div class="float-chip chip-two">↗ BETTER USER EXPERIENCE</div>
+            <div class="hero-float-pill pill-bottom">
+              <span>↗</span>
+              <div>
+                <strong>BETTER USER EXPERIENCE</strong>
+                <small>Across all devices</small>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- ABOUT -->
-      <section class="section-padding" id="about">
-        <div class="container about-grid">
-          <div class="about-visual reveal">
-            <div class="orbit"></div>
-            <div class="orbit orbit-two"></div>
-            <div class="orbit orbit-three"></div>
-            <div class="orbit-dot dot-one"></div>
-            <div class="orbit-dot dot-two"></div>
-            <div class="orbit-dot dot-three"></div>
-            <div class="about-core">DESIGN</div>
-          </div>
-
-          <div class="about-content reveal">
-            <span class="section-label">ABOUT UI/UX DESIGN</span>
+      <section class="section section-alt" id="about">
+        <div class="split-intro reverse reveal">
+          <div class="split-intro-copy">
+            <span class="section-tag">ABOUT UI/UX DESIGN</span>
 
             <h2>
               BEAUTIFUL DESIGN.
-              <span class="gradient-text">BETTER EXPERIENCE.</span>
+              <span>BETTER EXPERIENCE.</span>
             </h2>
 
             <p>
@@ -1761,617 +324,558 @@
               easy to navigate and aligned with your business goals.
             </p>
 
-            <div class="about-points">
-              <div class="about-point"><span>✓</span> User-Centred Design</div>
-              <div class="about-point"><span>✓</span> Clean Interfaces</div>
-              <div class="about-point"><span>✓</span> Consistent Visuals</div>
-              <div class="about-point"><span>✓</span> Responsive Layouts</div>
+            <div class="check-pills">
+              <div class="check-pill"><span>✓</span> User-Centred Design</div>
+              <div class="check-pill"><span>✓</span> Clean Interfaces</div>
+              <div class="check-pill"><span>✓</span> Consistent Visuals</div>
+              <div class="check-pill"><span>✓</span> Responsive Layouts</div>
+            </div>
+          </div>
+
+          <div class="orbit-showcase">
+            <div class="orbit-ring" aria-hidden="true"></div>
+            <div class="orbit-ring ring-two" aria-hidden="true"></div>
+            <div class="orbit-core">
+              <strong>DESIGN</strong>
+              <small>UI · UX · Prototypes</small>
             </div>
           </div>
         </div>
       </section>
 
       <!-- SERVICES -->
-      <section class="section-padding services-section" id="services">
-        <div class="container">
-          <div class="section-heading reveal">
-            <span class="section-label">WHAT WE DESIGN</span>
-            <h2>CREATIVE DESIGN FOR <span>DIGITAL EXPERIENCES.</span></h2>
+      <section class="section" id="services">
+        <div class="section-heading reveal">
+          <span class="section-tag">WHAT WE DESIGN</span>
+          <h2>CREATIVE DESIGN FOR <span>DIGITAL EXPERIENCES.</span></h2>
+          <p>
+            Explore design solutions that help your business communicate
+            clearly, look professional and deliver better user experiences.
+          </p>
+        </div>
+
+        <div class="cards-grid-3">
+          <article class="glass-card reveal">
+            <span class="card-num">01</span>
+            <div class="card-icon">🌐</div>
+            <h3>Website UI Design</h3>
             <p>
-              Explore design solutions that help your business communicate
-              clearly, look professional and deliver better user experiences.
+              Modern website layouts with clear visual hierarchy, attractive
+              sections and intuitive navigation for your visitors.
             </p>
-          </div>
+            <a
+              href="#contact"
+              class="card-action-link service-link"
+              data-service="Website UI Design"
+              >Enquire Now →</a
+            >
+          </article>
 
-          <div class="services-grid">
-            <article class="service-card reveal">
-              <span class="service-number">01</span>
-              <div class="service-icon">🌐</div>
-              <h3>Website UI Design</h3>
-              <p>
-                Modern website layouts with clear visual hierarchy, attractive
-                sections and intuitive navigation for your visitors.
-              </p>
-              <a
-                href="#contact"
-                class="service-link"
-                data-service="Website UI Design"
-                >Enquire Now →</a
-              >
-            </article>
+          <article class="glass-card reveal">
+            <span class="card-num">02</span>
+            <div class="card-icon">📱</div>
+            <h3>Mobile App Design</h3>
+            <p>
+              User-friendly mobile application interfaces designed to make
+              navigation, actions and everyday interactions simple.
+            </p>
+            <a
+              href="#contact"
+              class="card-action-link service-link"
+              data-service="Mobile App Design"
+              >Enquire Now →</a
+            >
+          </article>
 
-            <article class="service-card reveal">
-              <span class="service-number">02</span>
-              <div class="service-icon">📱</div>
-              <h3>Mobile App Design</h3>
-              <p>
-                User-friendly mobile application interfaces designed to make
-                navigation, actions and everyday interactions simple.
-              </p>
-              <a
-                href="#contact"
-                class="service-link"
-                data-service="Mobile App Design"
-                >Enquire Now →</a
-              >
-            </article>
+          <article class="glass-card reveal">
+            <span class="card-num">03</span>
+            <div class="card-icon">📊</div>
+            <h3>Dashboard Design</h3>
+            <p>
+              Structured dashboards that present information, data and important
+              actions in a clear and organised way.
+            </p>
+            <a
+              href="#contact"
+              class="card-action-link service-link"
+              data-service="Dashboard Design"
+              >Enquire Now →</a
+            >
+          </article>
 
-            <article class="service-card reveal">
-              <span class="service-number">03</span>
-              <div class="service-icon">📊</div>
-              <h3>Dashboard Design</h3>
-              <p>
-                Structured dashboards that present information, data and
-                important actions in a clear and organised way.
-              </p>
-              <a
-                href="#contact"
-                class="service-link"
-                data-service="Dashboard Design"
-                >Enquire Now →</a
-              >
-            </article>
+          <article class="glass-card reveal">
+            <span class="card-num">04</span>
+            <div class="card-icon">🎨</div>
+            <h3>Visual &amp; Brand Design</h3>
+            <p>
+              Consistent colours, typography, visual elements and design
+              direction that help your brand build a recognisable identity.
+            </p>
+            <a
+              href="#contact"
+              class="card-action-link service-link"
+              data-service="Visual & Brand Design"
+              >Enquire Now →</a
+            >
+          </article>
 
-            <article class="service-card reveal">
-              <span class="service-number">04</span>
-              <div class="service-icon">🎨</div>
-              <h3>Visual &amp; Brand Design</h3>
-              <p>
-                Consistent colours, typography, visual elements and design
-                direction that help your brand build a recognisable identity.
-              </p>
-              <a
-                href="#contact"
-                class="service-link"
-                data-service="Visual & Brand Design"
-                >Enquire Now →</a
-              >
-            </article>
+          <article class="glass-card reveal">
+            <span class="card-num">05</span>
+            <div class="card-icon">🔍</div>
+            <h3>UX Research &amp; Planning</h3>
+            <p>
+              Understand user needs, plan user journeys and organise content
+              before moving into the visual design stage.
+            </p>
+            <a
+              href="#contact"
+              class="card-action-link service-link"
+              data-service="UX Research & Planning"
+              >Enquire Now →</a
+            >
+          </article>
 
-            <article class="service-card reveal">
-              <span class="service-number">05</span>
-              <div class="service-icon">🔍</div>
-              <h3>UX Research &amp; Planning</h3>
-              <p>
-                Understand user needs, plan user journeys and organise content
-                before moving into the visual design stage.
-              </p>
-              <a
-                href="#contact"
-                class="service-link"
-                data-service="UX Research & Planning"
-                >Enquire Now →</a
-              >
-            </article>
-
-            <article class="service-card reveal">
-              <span class="service-number">06</span>
-              <div class="service-icon">🧩</div>
-              <h3>Prototype &amp; Interaction</h3>
-              <p>
-                Interactive design previews that demonstrate screen flow,
-                navigation and how users interact with your product.
-              </p>
-              <a
-                href="#contact"
-                class="service-link"
-                data-service="Prototype & Interaction"
-                >Enquire Now →</a
-              >
-            </article>
-          </div>
+          <article class="glass-card reveal">
+            <span class="card-num">06</span>
+            <div class="card-icon">🧩</div>
+            <h3>Prototype &amp; Interaction</h3>
+            <p>
+              Interactive design previews that demonstrate screen flow,
+              navigation and how users interact with your product.
+            </p>
+            <a
+              href="#contact"
+              class="card-action-link service-link"
+              data-service="Prototype & Interaction"
+              >Enquire Now →</a
+            >
+          </article>
         </div>
       </section>
 
       <!-- TECHNOLOGY -->
-      <section class="section-padding" id="technology">
-        <div class="container">
-          <div class="section-heading reveal">
-            <span class="section-label">OUR DESIGN TOOLKIT</span>
-            <h2>FROM IDEAS TO <span>INTERACTIVE DESIGN.</span></h2>
-            <p>
-              We use structured design methods and digital tools to plan, create
-              and refine meaningful user experiences.
-            </p>
-          </div>
+      <section class="section section-alt" id="technology">
+        <div class="section-heading reveal">
+          <span class="section-tag">OUR DESIGN TOOLKIT</span>
+          <h2>FROM IDEAS TO <span>INTERACTIVE DESIGN.</span></h2>
+          <p>
+            We use structured design methods and digital tools to plan, create
+            and refine meaningful user experiences.
+          </p>
+        </div>
 
-          <div class="technology-panel reveal">
-            <div class="technology-grid">
-              <div class="technology-item">
-                <span>🎨</span><strong>UI Design</strong>
-              </div>
-              <div class="technology-item">
-                <span>📝</span><strong>Wireframing</strong>
-              </div>
-              <div class="technology-item">
-                <span>🧩</span><strong>Design Systems</strong>
-              </div>
-              <div class="technology-item">
-                <span>🖱️</span><strong>Prototyping</strong>
-              </div>
-              <div class="technology-item">
-                <span>📱</span><strong>Responsive Design</strong>
-              </div>
-              <div class="technology-item">
-                <span>🔍</span><strong>UX Evaluation</strong>
-              </div>
-              <div class="technology-item">
-                <span>🗺️</span><strong>User Journey</strong>
-              </div>
-              <div class="technology-item">
-                <span>✏️</span><strong>Visual Hierarchy</strong>
-              </div>
+        <div class="tech-panel-wrap reveal">
+          <div class="tech-stack-grid">
+            <div class="tech-stack-card">
+              <span>🎨</span><strong>UI Design</strong>
+            </div>
+            <div class="tech-stack-card">
+              <span>📝</span><strong>Wireframing</strong>
+            </div>
+            <div class="tech-stack-card">
+              <span>🧩</span><strong>Design Systems</strong>
+            </div>
+            <div class="tech-stack-card">
+              <span>🖱️</span><strong>Prototyping</strong>
+            </div>
+            <div class="tech-stack-card">
+              <span>📱</span><strong>Responsive Design</strong>
+            </div>
+            <div class="tech-stack-card">
+              <span>🔍</span><strong>UX Evaluation</strong>
+            </div>
+            <div class="tech-stack-card">
+              <span>🗺️</span><strong>User Journey</strong>
+            </div>
+            <div class="tech-stack-card">
+              <span>✏️</span><strong>Visual Hierarchy</strong>
             </div>
           </div>
         </div>
       </section>
 
       <!-- PROCESS -->
-      <section class="section-padding process-section" id="process">
-        <div class="container">
-          <div class="section-heading reveal">
-            <span class="section-label">HOW WE WORK</span>
-            <h2>OUR <span>DESIGN PROCESS.</span></h2>
-            <p>
-              A clear and collaborative approach to turning your ideas into
-              thoughtful digital experiences.
-            </p>
-          </div>
-
-          <div class="process-carousel" id="uxProcessCarousel">
-            <div class="process-track" id="uxProcessTrack">
-              <article class="process-card">
-                <div class="step-number">STEP 01</div>
-                <div class="step-icon">🔍</div>
-                <h3>Discover</h3>
-                <p>
-                  We understand your business, audience, requirements and goals
-                  to define the right design direction.
-                </p>
-              </article>
-
-              <article class="process-card">
-                <div class="step-number">STEP 02</div>
-                <div class="step-icon">✏️</div>
-                <h3>Design</h3>
-                <p>
-                  We create layouts, visual concepts and interface elements that
-                  bring structure and clarity to your product.
-                </p>
-              </article>
-
-              <article class="process-card">
-                <div class="step-number">STEP 03</div>
-                <div class="step-icon">🧩</div>
-                <h3>Prototype</h3>
-                <p>
-                  We connect screens and interactions to demonstrate how users
-                  will navigate and experience your digital product.
-                </p>
-              </article>
-
-              <article class="process-card">
-                <div class="step-number">STEP 04</div>
-                <div class="step-icon">🚀</div>
-                <h3>Deliver</h3>
-                <p>
-                  We refine the design and prepare organised design outputs for
-                  the next stage of development.
-                </p>
-              </article>
-            </div>
-          </div>
-
-          <div
-            class="process-pagination"
-            id="uxProcessPagination"
-            aria-label="Process carousel pagination"
-          ></div>
+      <section class="section" id="process">
+        <div class="section-heading reveal">
+          <span class="section-tag">HOW WE WORK</span>
+          <h2>OUR <span>DESIGN PROCESS.</span></h2>
+          <p>
+            A clear and collaborative approach to turning your ideas into
+            thoughtful digital experiences.
+          </p>
         </div>
+
+        <div class="process-carousel" id="uxProcessCarousel">
+          <div class="process-track" id="uxProcessTrack">
+            <article class="process-card">
+              <div class="step-badge">STEP 01</div>
+              <div class="step-icon">🔍</div>
+              <h3>Discover</h3>
+              <p>
+                We understand your business, audience, requirements and goals to
+                define the right design direction.
+              </p>
+            </article>
+
+            <article class="process-card">
+              <div class="step-badge">STEP 02</div>
+              <div class="step-icon">✏️</div>
+              <h3>Design</h3>
+              <p>
+                We create layouts, visual concepts and interface elements that
+                bring structure and clarity to your product.
+              </p>
+            </article>
+
+            <article class="process-card">
+              <div class="step-badge">STEP 03</div>
+              <div class="step-icon">🧩</div>
+              <h3>Prototype</h3>
+              <p>
+                We connect screens and interactions to demonstrate how users
+                will navigate and experience your digital product.
+              </p>
+            </article>
+
+            <article class="process-card">
+              <div class="step-badge">STEP 04</div>
+              <div class="step-icon">🚀</div>
+              <h3>Deliver</h3>
+              <p>
+                We refine the design and prepare organised design outputs for
+                the next stage of development.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div
+          class="process-pagination"
+          id="uxProcessPagination"
+          aria-label="Process carousel pagination"
+        ></div>
       </section>
 
       <!-- FAQ -->
-      <section class="section-padding faq-section" id="faq">
-        <div class="container">
-          <div class="section-heading reveal">
-            <span class="section-label">GOT QUESTIONS?</span>
-            <h2>FREQUENTLY ASKED <span>QUESTIONS.</span></h2>
+      <section class="section section-alt" id="faq">
+        <div class="section-heading reveal">
+          <span class="section-tag">GOT QUESTIONS?</span>
+          <h2>FREQUENTLY ASKED <span>QUESTIONS.</span></h2>
+          <p>
+            Find answers to common questions about our UI/UX design services.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item reveal">
+            <summary>What is UI/UX design?</summary>
             <p>
-              Find answers to common questions about our UI/UX design services.
+              UI design focuses on the visual elements of a digital product,
+              such as colours, typography, buttons and layouts. UX design
+              focuses on the overall user journey and how easy the product is to
+              use.
             </p>
-          </div>
+          </details>
 
-          <div class="faq-list">
-            <details class="faq-item reveal">
-              <summary>What is UI/UX design?</summary>
-              <p>
-                UI design focuses on the visual elements of a digital product,
-                such as colours, typography, buttons and layouts. UX design
-                focuses on the overall user journey and how easy the product is
-                to use.
-              </p>
-            </details>
+          <details class="faq-item reveal">
+            <summary>What UI/UX design services do you provide?</summary>
+            <p>
+              We provide website UI design, mobile app design, dashboard design,
+              visual and brand design, UX research, wireframing and interactive
+              prototyping.
+            </p>
+          </details>
 
-            <details class="faq-item reveal">
-              <summary>What UI/UX design services do you provide?</summary>
-              <p>
-                We provide website UI design, mobile app design, dashboard
-                design, visual and brand design, UX research, wireframing and
-                interactive prototyping.
-              </p>
-            </details>
+          <details class="faq-item reveal">
+            <summary>Why is UI/UX design important for a website?</summary>
+            <p>
+              Good UI/UX design helps visitors understand your website, navigate
+              easily and find the information or actions they need. It supports
+              a more useful and professional digital experience.
+            </p>
+          </details>
 
-            <details class="faq-item reveal">
-              <summary>Why is UI/UX design important for a website?</summary>
-              <p>
-                Good UI/UX design helps visitors understand your website,
-                navigate easily and find the information or actions they need.
-                It supports a more useful and professional digital experience.
-              </p>
-            </details>
+          <details class="faq-item reveal">
+            <summary>Do you create mobile-friendly designs?</summary>
+            <p>
+              Yes. We plan responsive layouts so the interface can adapt to
+              different screen sizes, including mobile phones, tablets and
+              desktop devices.
+            </p>
+          </details>
 
-            <details class="faq-item reveal">
-              <summary>Do you create mobile-friendly designs?</summary>
-              <p>
-                Yes. We plan responsive layouts so the interface can adapt to
-                different screen sizes, including mobile phones, tablets and
-                desktop devices.
-              </p>
-            </details>
+          <details class="faq-item reveal">
+            <summary>What is a design prototype?</summary>
+            <p>
+              A prototype is an interactive preview of a digital product. It
+              helps demonstrate screen layouts, navigation and user interactions
+              before development begins.
+            </p>
+          </details>
 
-            <details class="faq-item reveal">
-              <summary>What is a design prototype?</summary>
-              <p>
-                A prototype is an interactive preview of a digital product. It
-                helps demonstrate screen layouts, navigation and user
-                interactions before development begins.
-              </p>
-            </details>
+          <details class="faq-item reveal">
+            <summary>How long does a UI/UX design project take?</summary>
+            <p>
+              Project duration depends on the number of screens, complexity,
+              required features and feedback cycles. We discuss the scope before
+              confirming a timeline.
+            </p>
+          </details>
 
-            <details class="faq-item reveal">
-              <summary>How long does a UI/UX design project take?</summary>
-              <p>
-                Project duration depends on the number of screens, complexity,
-                required features and feedback cycles. We discuss the scope
-                before confirming a timeline.
-              </p>
-            </details>
-
-            <details class="faq-item reveal">
-              <summary>
-                Do you provide UI/UX design services across Tamil Nadu?
-              </summary>
-              <p>
-                Yes. We work with businesses across Tamil Nadu and can discuss
-                project requirements and design feedback remotely.
-              </p>
-            </details>
-          </div>
+          <details class="faq-item reveal">
+            <summary>
+              Do you provide UI/UX design services across Tamil Nadu?
+            </summary>
+            <p>
+              Yes. We work with businesses across Tamil Nadu and can discuss
+              project requirements and design feedback remotely.
+            </p>
+          </details>
         </div>
       </section>
 
       <!-- CONTACT -->
-      <section class="section-padding" id="contact">
-        <div class="container">
-          <div class="section-heading reveal">
-            <span class="section-label">LET'S CONNECT</span>
-            <h2>LET'S CREATE A <span>BETTER EXPERIENCE.</span></h2>
+      <section class="section contact-section" id="contact">
+        <div class="section-heading reveal">
+          <span class="section-tag">LET'S CONNECT</span>
+          <h2>LET'S CREATE A <span>BETTER EXPERIENCE.</span></h2>
+          <p>
+            Tell us about your idea or project. Let's discuss how thoughtful
+            UI/UX design can bring it to life.
+          </p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-info reveal">
+            <h2>Have a design idea <span>in mind?</span></h2>
+
             <p>
-              Tell us about your idea or project. Let's discuss how thoughtful
-              UI/UX design can bring it to life.
+              Whether you need a website interface, mobile app design or a
+              complete user experience, let's discuss your requirements.
             </p>
-          </div>
 
-          <div class="contact-grid">
-            <div class="contact-info reveal">
-              <h3>Have a design idea in mind?</h3>
+            <div class="contact-detail-list">
+              <a
+                class="contact-detail-card"
+                href="mailto:aitagsinnovation@gmail.com"
+              >
+                <span class="contact-detail-icon">✉️</span>
+                <div>
+                  <small>EMAIL US</small>
+                  <strong>aitagsinnovation@gmail.com</strong>
+                </div>
+              </a>
 
-              <p>
-                Whether you need a website interface, mobile app design or a
-                complete user experience, let's discuss your requirements.
-              </p>
+              <a
+                class="contact-detail-card"
+                href="https://wa.me/917603898500"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="contact-detail-icon">💬</span>
+                <div>
+                  <small>WHATSAPP</small>
+                  <strong>+91 76038 98500</strong>
+                </div>
+              </a>
 
-              <div class="contact-details">
-                <a
-                  class="contact-detail"
-                  href="mailto:aitagsinnovation@gmail.com"
-                >
-                  <span>✉️</span>
-                  <div>
-                    <small>EMAIL US</small>
-                    <strong>aitagsinnovation@gmail.com</strong>
-                  </div>
-                </a>
-
-                <a
-                  class="contact-detail"
-                  href="https://wa.me/917603898500"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <span>💬</span>
-                  <div>
-                    <small>WHATSAPP</small>
-                    <strong>+91 76038 98500</strong>
-                  </div>
-                </a>
-
-                <div class="contact-detail">
-                  <span>📍</span>
-                  <div>
-                    <small>OUR SERVICE AREAS</small>
-                    <strong>Dharmapuri · Salem · Hosur</strong>
-                  </div>
+              <div class="contact-detail-card">
+                <span class="contact-detail-icon">📍</span>
+                <div>
+                  <small>OUR SERVICE AREAS</small>
+                  <strong>Dharmapuri · Salem · Hosur</strong>
                 </div>
               </div>
             </div>
+          </div>
 
-            <form class="contact-form reveal" id="uxEnquiryForm">
-              <h3>Send an Enquiry</h3>
-              <p>Share your requirements. We'll get back to you.</p>
+          <form
+            class="feature-enquiry-form reveal"
+            id="uxEnquiryForm"
+            data-inline-submit="true"
+          >
+            <h3>Send an Enquiry</h3>
+            <p>Share your requirements. We'll get back to you.</p>
 
-              <div class="form-grid">
-                <div class="form-group">
-                  <label for="uxCustomerName">Your Name *</label>
-                  <input
-                    type="text"
-                    id="uxCustomerName"
-                    name="customerName"
-                    placeholder="Enter your name"
-                    required
-                  />
-                </div>
-
-                <div class="form-group">
-                  <label for="uxPhoneNumber">Phone Number *</label>
-                  <input
-                    type="tel"
-                    id="uxPhoneNumber"
-                    name="phoneNumber"
-                    placeholder="Enter phone number"
-                    pattern="[+]?[0-9]{10,15}"
-                    title="Enter a valid phone number"
-                    required
-                  />
-                </div>
-                <div class="form-group full">
-                  <label for="uxCustomerEmail">Email Address *</label>
-                  <input
-                    type="email"
-                    id="uxCustomerEmail"
-                    name="customerEmail"
-                    placeholder="Enter your email address"
-                    maxlength="150"
-                    required
-                  />
-                </div>
-                <div class="form-group full">
-                  <label for="uxServiceType">Select Service *</label>
-                  <select id="uxServiceType" name="serviceType" required>
-                    <option value="UI/UX Design" selected>UI/UX Design</option>
-                    <option value="Website UI Design">Website UI Design</option>
-                    <option value="Mobile App Design">Mobile App Design</option>
-                    <option value="Dashboard Design">Dashboard Design</option>
-                    <option value="Visual & Brand Design">
-                      Visual &amp; Brand Design
-                    </option>
-                    <option value="UX Research & Planning">
-                      UX Research &amp; Planning
-                    </option>
-                    <option value="Prototype & Interaction">
-                      Prototype &amp; Interaction
-                    </option>
-                    <option value="Other">Other</option>
-                  </select>
-                </div>
-
-                <div class="form-group full">
-                  <label for="uxProjectDetails">Project Details *</label>
-                  <textarea
-                    id="uxProjectDetails"
-                    name="projectDetails"
-                    placeholder="Tell us about your design requirements..."
-                    required
-                  ></textarea>
-                </div>
+            <div class="ux-form-grid">
+              <div class="form-group">
+                <label for="uxCustomerName">Your Name *</label>
+                <input
+                  type="text"
+                  id="uxCustomerName"
+                  name="customerName"
+                  placeholder="Enter your name"
+                  required
+                />
               </div>
 
-              <label class="consent-row">
-                <input type="checkbox" id="uxWhatsappConsent" />
-                <span>
-                  I agree to receive enquiry-related updates through WhatsApp.
-                </span>
-              </label>
+              <div class="form-group">
+                <label for="uxPhoneNumber">Phone Number *</label>
+                <input
+                  type="tel"
+                  id="uxPhoneNumber"
+                  name="phoneNumber"
+                  placeholder="Enter phone number"
+                  pattern="[+]?[0-9]{10,15}"
+                  title="Enter a valid phone number"
+                  required
+                />
+              </div>
 
-              <button
-                type="submit"
-                class="btn btn-primary submit-btn"
-                id="uxSubmitBtn"
-              >
-                Send Enquiry →
-              </button>
+              <div class="form-group full">
+                <label for="uxCustomerEmail">Email Address *</label>
+                <input
+                  type="email"
+                  id="uxCustomerEmail"
+                  name="customerEmail"
+                  placeholder="Enter your email address"
+                  maxlength="150"
+                  required
+                />
+              </div>
 
-              <div
-                class="form-message"
-                id="uxEnquiryMessage"
-                role="status"
-                aria-live="polite"
-              ></div>
-            </form>
-          </div>
+              <div class="form-group full">
+                <label for="uxServiceType">Select Service *</label>
+                <select id="uxServiceType" name="serviceType" required>
+                  <option value="UI/UX Design" selected>UI/UX Design</option>
+                  <option value="Website UI Design">Website UI Design</option>
+                  <option value="Mobile App Design">Mobile App Design</option>
+                  <option value="Dashboard Design">Dashboard Design</option>
+                  <option value="Visual & Brand Design">
+                    Visual &amp; Brand Design
+                  </option>
+                  <option value="UX Research & Planning">
+                    UX Research &amp; Planning
+                  </option>
+                  <option value="Prototype & Interaction">
+                    Prototype &amp; Interaction
+                  </option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <label for="uxProjectDetails">Project Details *</label>
+                <textarea
+                  id="uxProjectDetails"
+                  name="projectDetails"
+                  placeholder="Tell us about your design requirements..."
+                  required
+                ></textarea>
+              </div>
+            </div>
+
+            <label class="consent-label" for="uxWhatsappConsent">
+              <input type="checkbox" id="uxWhatsappConsent" />
+              <span>
+                I agree to receive enquiry-related updates through WhatsApp.
+              </span>
+            </label>
+
+            <button
+              type="submit"
+              class="form-submit-btn"
+              id="uxSubmitBtn"
+            >
+              Send Enquiry →
+            </button>
+
+            <div
+              class="form-message"
+              id="uxEnquiryMessage"
+              role="status"
+              aria-live="polite"
+            ></div>
+          </form>
         </div>
       </section>
 
       <!-- FINAL CTA -->
-      <section class="final-cta">
-        <div class="container reveal">
+      <section class="final-cta-section">
+        <div class="final-cta-box reveal">
           <h2>
             LET'S DESIGN YOUR
-            <span class="gradient-text">NEXT BIG IDEA.</span>
+            <span>NEXT BIG IDEA.</span>
           </h2>
           <p>
             Every great digital product starts with a thoughtful experience.
             Let's create something meaningful together.
           </p>
-          <a href="#contact" class="btn btn-primary">Start a Conversation ↗</a>
+          <a href="#contact" class="primary-btn">Start a Conversation</a>
         </div>
       </section>
     </main>
 
     <!-- FOOTER -->
-    <footer class="footer">
-      <div class="container">
-        <div class="footer-grid">
-          <div>
-            <a href="index.html" class="footer-brand">
-              AI TAGS <span>INNOVATION</span>
-            </a>
-            <p class="footer-about">
-              Building meaningful digital experiences through technology,
-              creativity and smart digital solutions. Helping businesses move
-              forward in the digital world.
-            </p>
-          </div>
-
-          <div>
-            <h4>QUICK LINKS</h4>
-            <div class="footer-links">
-              <a href="index.html">Home</a>
-              <a href="#about">About</a>
-              <a href="#services">Services</a>
-              <a href="#technology">Technology</a>
-              <a href="#process">Process</a>
-              <a href="#contact">Contact</a>
-            </div>
-          </div>
-
-          <div>
-            <h4>OUR SERVICES</h4>
-            <div class="footer-links">
-              <a href="#services">Website UI Design</a>
-              <a href="#services">Mobile App Design</a>
-              <a href="#services">Dashboard Design</a>
-              <a href="#services">Visual &amp; Brand Design</a>
-              <a href="#services">UX Research</a>
-              <a href="#services">Prototyping</a>
-            </div>
-          </div>
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-column footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-mark">AI</span>
+            <span class="logo-name">AI TAGS <span>INNOVATION</span></span>
+          </a>
+          <p>
+            Building meaningful digital experiences through technology,
+            creativity and smart digital solutions. Helping businesses move
+            forward in the digital world.
+          </p>
         </div>
 
-        <div class="footer-bottom">
-          <span>
-            © <span id="uxCurrentYear"></span> AI TAGS INNOVATION. All Rights
-            Reserved.
-          </span>
-          <span>Innovation · Technology · Creativity</span>
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <a href="index.html#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#technology">Technology</a>
+          <a href="#process">Process</a>
+          <a href="#contact">Contact</a>
         </div>
+
+        <div class="footer-column">
+          <h3>Our Services</h3>
+          <a href="web-development.html">Web Development</a>
+          <a href="ai-automation.html">AI &amp; Automation</a>
+          <a href="digital-marketing.html">Digital Marketing</a>
+          <a href="software-development.html">Software Development</a>
+          <a href="ui-ux-design.html">UI/UX Design</a>
+        </div>
+
+        <div class="footer-column">
+          <h3>Contact</h3>
+          <a
+            href="https://wa.me/917603898500"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            +91 76038 98500
+          </a>
+          <a href="mailto:aitagsinnovation@gmail.com">
+            aitagsinnovation@gmail.com
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          © <span id="uxCurrentYear"></span> AI TAGS INNOVATION. All Rights
+          Reserved.
+        </p>
       </div>
     </footer>
 
-    <button class="back-to-top" id="uxBackToTop" aria-label="Back to top">
-      ↑
-    </button>
+    <button type="button" id="backToTop" aria-label="Back to top">↑</button>
 
+    <script type="module" src="script.js"></script>
     <script>
       document.addEventListener("DOMContentLoaded", function () {
-        /* MOBILE NAVIGATION */
-
-        const menuToggle = document.getElementById("uxMenuToggle");
-        const navLinks = document.getElementById("uxNavLinks");
-
-        menuToggle.addEventListener("click", function () {
-          const isOpen = navLinks.classList.toggle("open");
-          menuToggle.setAttribute("aria-expanded", String(isOpen));
-          menuToggle.textContent = isOpen ? "×" : "☰";
-        });
-
-        navLinks.querySelectorAll("a").forEach(function (link) {
-          link.addEventListener("click", function () {
-            navLinks.classList.remove("open");
-            menuToggle.setAttribute("aria-expanded", "false");
-            menuToggle.textContent = "☰";
-          });
-        });
-
-        /* CURRENT YEAR */
-
         document.getElementById("uxCurrentYear").textContent =
           new Date().getFullYear();
 
-        /* SCROLL PROGRESS + BACK TO TOP */
-
-        const progress = document.getElementById("uxScrollProgress");
-        const backToTop = document.getElementById("uxBackToTop");
-
-        function updateScrollUI() {
-          const scrollable =
-            document.documentElement.scrollHeight - window.innerHeight;
-
-          const percentage =
-            scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-
-          progress.style.width = percentage + "%";
-          backToTop.classList.toggle("visible", window.scrollY > 400);
-        }
-
-        window.addEventListener("scroll", updateScrollUI, { passive: true });
-        updateScrollUI();
-
-        backToTop.addEventListener("click", function () {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-
-        /* REVEAL ANIMATIONS */
-
-        const revealElements = document.querySelectorAll(".ux-page .reveal");
         const reducedMotion = window.matchMedia(
           "(prefers-reduced-motion: reduce)",
         ).matches;
 
-        if ("IntersectionObserver" in window && !reducedMotion) {
-          const observer = new IntersectionObserver(
-            function (entries) {
-              entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                  entry.target.classList.add("visible");
-                  observer.unobserve(entry.target);
-                }
-              });
-            },
-            { threshold: 0.12 },
-          );
-
-          revealElements.forEach(function (element) {
-            observer.observe(element);
-          });
-        } else {
-          revealElements.forEach(function (element) {
-            element.classList.add("visible");
-          });
-        }
-
         /* SERVICE ENQUIRY LINKS */
-
         document
           .querySelectorAll(".service-link[data-service]")
           .forEach(function (link) {
@@ -2390,7 +894,6 @@
           });
 
         /* PROCESS CAROUSEL */
-
         const carousel = document.getElementById("uxProcessCarousel");
         const track = document.getElementById("uxProcessTrack");
         const pagination = document.getElementById("uxProcessPagination");
@@ -2403,8 +906,8 @@
         let autoSlide = null;
 
         function getVisibleCount() {
-          if (window.innerWidth <= 760) return 1;
-          if (window.innerWidth <= 1000) return 2;
+          if (window.innerWidth <= 680) return 1;
+          if (window.innerWidth <= 1120) return 2;
           return 3;
         }
 
@@ -2498,7 +1001,6 @@
         refreshCarousel();
 
         /* ENQUIRY FORM */
-
         const enquiryForm = document.getElementById("uxEnquiryForm");
         const submitButton = document.getElementById("uxSubmitBtn");
         const messageBox = document.getElementById("uxEnquiryMessage");
@@ -2549,7 +1051,6 @@
             const savedEnquiry = await response.json();
 
             messageBox.textContent = `Thank you! Your enquiry has been submitted successfully. Your Enquiry ID is ${savedEnquiry.id}. Please save it for tracking.`;
-
             messageBox.className = "form-message success";
 
             enquiryForm.reset();
