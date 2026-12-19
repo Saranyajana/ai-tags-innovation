@@ -31,6 +31,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
+  overflow-x: hidden;
 }
 
 body {
@@ -1362,6 +1363,8 @@ section {
   .navbar.open,
   .navbar.active {
     display: flex;
+    max-height: calc(100dvh - 82px);
+    overflow-y: auto;
   }
 
   .navbar > a {
@@ -1411,11 +1414,18 @@ section {
   }
 
   .about-layout {
-    gap: 40px;
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .about-visual {
+    min-height: auto;
+    padding: 16px;
   }
 
   .contact-layout {
-    gap: 35px;
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
 
   .footer-grid {
@@ -1600,6 +1610,13 @@ section {
     font-size: 13px;
   }
 
+  body.home-page .technology-category:nth-child(4) .technology-card,
+  body.home-page .technology-category:nth-child(6) .technology-card {
+    height: auto;
+    min-height: 105px;
+    overflow: visible;
+  }
+
   .about-layout {
     grid-template-columns: 1fr;
     gap: 35px;
@@ -1633,11 +1650,11 @@ section {
   }
 
   .contact-info {
-    text-align: center;
+    text-align: left;
   }
 
   .contact-detail {
-    align-items: center;
+    align-items: flex-start;
   }
 
   .feature-enquiry-form {
@@ -1666,6 +1683,12 @@ section {
   #backToTop {
     right: 15px;
     bottom: 15px;
+  }
+}
+
+@media (max-width: 540px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1702,10 +1725,6 @@ section {
 
   .service-card {
     min-height: 310px;
-  }
-
-  .footer-grid {
-    grid-template-columns: 1fr;
   }
 }
 /* =====================================
@@ -2985,4 +3004,202 @@ body.home-page #technology .technology-category h3 {
 
 .technology-category:nth-child(4) .technology-card span {
   font-size: 14px !important;
+}
+/* DIGITAL MARKETING ICON SIZE */
+
+.technology-category .technology-card img.technology-icon {
+  width: 38px !important;
+  height: 38px !important;
+  max-width: 38px !important;
+  max-height: 38px !important;
+  object-fit: contain !important;
+  display: block;
+  margin: 0 auto 10px;
+}
+/* AI & MACHINE LEARNING - NORMAL CARD SIZE */
+
+body.home-page .technology-category:nth-child(5) .technology-card {
+  min-height: 110px !important;
+  padding: 18px 12px !important;
+  width: auto !important;
+  flex: 0 1 150px !important;
+}
+
+body.home-page .technology-category:nth-child(5) .technology-card i,
+body.home-page .technology-category:nth-child(5) .technology-card svg {
+  width: 38px !important;
+  height: 38px !important;
+  font-size: 38px !important;
+}
+
+body.home-page .technology-category:nth-child(5) .technology-card span {
+  font-size: 13px !important;
+}
+
+/* Normal dropdown */
+#serviceType {
+  background: transparent;
+  color: inherit;
+  border: inherit;
+  box-shadow: none;
+}
+
+/* Click / Focus */
+#serviceType:focus {
+  background-color: #eaf8ff;
+  color: #123b5d;
+  border: 1px solid #42c5f5;
+  box-shadow: 0 0 12px rgba(66, 197, 245, 0.2);
+}
+
+/* Dropdown options */
+#serviceType option {
+  background-color: #ffffff;
+  color: #123b5d;
+}
+
+#serviceType option:checked {
+  background-color: #d8f2ff;
+  color: #007eae;
+}
+
+/* CUSTOM SERVICE DROPDOWN */
+
+.custom-service-dropdown {
+  position: relative;
+  width: 100%;
+}
+
+.service-dropdown-trigger {
+  width: 100%;
+  padding: 15px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  color: #173b64;
+  border: 1px solid #b9dff5;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.service-dropdown-trigger:hover,
+.custom-service-dropdown.open .service-dropdown-trigger {
+  border-color: #16b9ed;
+  box-shadow: 0 0 12px rgba(22, 185, 237, 0.2);
+}
+
+.service-arrow {
+  font-size: 22px;
+  color: #009fd2;
+  transition: transform 0.3s ease;
+}
+
+.custom-service-dropdown.open .service-arrow {
+  transform: rotate(180deg);
+}
+
+.service-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 100%;
+  padding: 8px;
+  background: linear-gradient(135deg, #087fbd, #12b9e8, #4779ed);
+  border: 1px solid #54d8ff;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 100, 180, 0.25);
+  display: none;
+  z-index: 9999;
+}
+
+.custom-service-dropdown.open .service-dropdown-menu {
+  display: block;
+  animation: serviceDropIn 0.2s ease;
+}
+
+.service-dropdown-menu button {
+  display: block;
+  width: 100%;
+  padding: 13px 14px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #ffffff;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.service-dropdown-menu button:hover,
+.service-dropdown-menu button.selected {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+@keyframes serviceDropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.custom-service-dropdown {
+  position: relative;
+  width: 100%;
+  z-index: 20;
+}
+
+.service-dropdown-trigger {
+  width: 100%;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+}
+
+.service-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 100%;
+  display: none !important;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 99999;
+  background: linear-gradient(135deg, #087fbd, #12b9e8, #4779ed);
+  border: 1px solid #54d8ff;
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 12px 30px rgba(0, 100, 180, 0.25);
+}
+
+.custom-service-dropdown.open .service-dropdown-menu {
+  display: block !important;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.service-dropdown-menu button {
+  display: block;
+  width: 100%;
+  padding: 13px 14px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+}
+
+.service-dropdown-menu button:hover,
+.service-dropdown-menu button.selected {
+  background: rgba(255, 255, 255, 0.25);
 }

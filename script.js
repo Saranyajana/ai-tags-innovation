@@ -242,11 +242,8 @@ async function submitEnquiry(form) {
       ),
       customerEmail: getValue("customerEmail"),
       serviceType:
-        getValue(
-          "serviceType",
-          "softwareService",
-          "civilService",
-        ) || "General Enquiry",
+        getValue("serviceType", "softwareService", "civilService") ||
+        "General Enquiry",
       projectDetails: getValue("projectDetails", "softwareProjectDetails"),
       whatsappConsent: Boolean(consentField && consentField.checked),
     };
@@ -289,6 +286,118 @@ async function submitEnquiry(form) {
   });
 }
 
+/* CUSTOM SERVICE DROPDOWN - SHARED SCRIPT */
+
+const serviceDropdown = document.getElementById("serviceDropdown");
+
+if (serviceDropdown && !serviceDropdown.dataset.initialized) {
+  serviceDropdown.dataset.initialized = "true";
+
+  const trigger = serviceDropdown.querySelector(".service-dropdown-trigger");
+  const hiddenInput = serviceDropdown.querySelector("#serviceType");
+  const selectedText = serviceDropdown.querySelector("#selectedServiceText");
+  const options = serviceDropdown.querySelectorAll("[data-value]");
+
+  if (trigger && hiddenInput && selectedText) {
+    trigger.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+
+      const isOpen = serviceDropdown.classList.toggle("open");
+      trigger.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    options.forEach((option) => {
+      option.addEventListener("click", (event) => {
+        event.stopPropagation();
+
+        const value = option.dataset.value;
+
+        hiddenInput.value = value;
+        selectedText.textContent = value;
+
+        options.forEach((item) => {
+          item.classList.toggle("selected", item === option);
+        });
+
+        serviceDropdown.classList.remove("open");
+        trigger.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!serviceDropdown.contains(event.target)) {
+        serviceDropdown.classList.remove("open");
+        trigger.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+}
+/* SOFTWARE SERVICE DROPDOWN */
+
+const softwareDropdown = document.getElementById("softwareServiceDropdown");
+
+if (softwareDropdown && !softwareDropdown.dataset.initialized) {
+  softwareDropdown.dataset.initialized = "true";
+
+  const trigger = softwareDropdown.querySelector(".service-dropdown-trigger");
+
+  const hiddenInput = softwareDropdown.querySelector("#softwareService");
+
+  const selectedText = softwareDropdown.querySelector(
+    "#softwareSelectedServiceText",
+  );
+
+  const options = softwareDropdown.querySelectorAll("[data-value]");
+
+  trigger.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    const isOpen = softwareDropdown.classList.toggle("open");
+
+    trigger.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  options.forEach((option) => {
+    option.addEventListener("click", (event) => {
+      event.stopPropagation();
+
+      const value = option.dataset.value;
+
+      hiddenInput.value = value;
+      selectedText.textContent = value;
+
+      options.forEach((item) => {
+        item.classList.toggle("selected", item === option);
+      });
+
+      softwareDropdown.classList.remove("open");
+      trigger.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!softwareDropdown.contains(event.target)) {
+      softwareDropdown.classList.remove("open");
+      trigger.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  const softwareForm = softwareDropdown.closest("form");
+
+  if (softwareForm) {
+    softwareForm.addEventListener("reset", () => {
+      hiddenInput.value = "";
+      selectedText.textContent = "Choose a service";
+
+      options.forEach((item) => item.classList.remove("selected"));
+
+      softwareDropdown.classList.remove("open");
+      trigger.setAttribute("aria-expanded", "false");
+    });
+  }
+}
 [
   document.getElementById("enquiryForm"),
   document.getElementById("civilEnquiryForm"),
