@@ -1,0 +1,127 @@
+/* Mobile/tablet image framing corrections.
+   Desktop declarations and original image assets remain unchanged. */
+
+@media (max-width: 768px) {
+  /* Main hero backgrounds: retain full-bleed cover without distortion. */
+  body.home-page .hero,
+  .about-hero,
+  body.dm-page section.page-hero,
+  .web-page .page-hero,
+  .software-page .page-hero,
+  .services-page .page-hero,
+  body.site-theme .page-hero {
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    background-position: center 42% !important;
+  }
+
+  /* The AI hero previously used 100% 100%, which distorted its image. */
+  .ai-page .page-hero .hero-bg {
+    background-size: cover !important;
+    background-position: center 38% !important;
+    background-repeat: no-repeat !important;
+  }
+
+  /* Layered hero images stay behind content; preserve overlay contrast. */
+  body.site-theme .page-hero .hero-bg {
+    background-size: cover !important;
+    background-position: center 40% !important;
+    background-repeat: no-repeat !important;
+  }
+
+  /* Background-image cards and enquiry/contact panels. */
+  body.home-page .contact-section,
+  body.home-page .contact-info,
+  body.home-page .contact-form-wrapper,
+  body.home-page .contact-layout,
+  body.home-page #projectDetails,
+  body.home-page .why-card,
+  .ai-page .contact-info,
+  .ai-page .feature-enquiry-form,
+  .ai-page .contact-form-bg,
+  .software-page .contact-section,
+  .software-page .contact-info,
+  .software-page .feature-enquiry-form,
+  .about-page .innovation-section {
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center 42%;
+  }
+
+  /* Keep image-card focal points in frame on narrower card proportions. */
+  .dm-page .dm-card-image,
+  .ai-page #services .glass-card,
+  .software-page [class*="software-bg-"],
+  .services-page .sub-service-card {
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center 38%;
+  }
+
+  /* Project/gallery previews: keep the full subject visible where possible. */
+  body.site-theme .project-image img,
+  body.site-theme #previewMedia img,
+  body.site-theme .project-preview img,
+  body.site-theme .related-card img {
+    object-position: center 35%;
+  }
+}
+
+@media (max-width: 430px) {
+  body.home-page .hero {
+    background-position: 58% center !important;
+  }
+
+  .about-hero {
+    background-position: 62% center !important;
+  }
+
+  body.dm-page section.page-hero {
+    background-position: 58% center !important;
+  }
+
+  .web-page .page-hero,
+  .software-page .page-hero,
+  .services-page .page-hero,
+  body.site-theme .page-hero {
+    background-position: 60% center !important;
+  }
+
+  .ai-page .page-hero .hero-bg,
+  body.site-theme .page-hero .hero-bg {
+    background-position: 60% center !important;
+  }
+
+  body.home-page .contact-section,
+  body.home-page .contact-info,
+  body.home-page .contact-form-wrapper,
+  .ai-page .contact-info,
+  .ai-page .feature-enquiry-form,
+  .software-page .contact-section,
+  .software-page .contact-info {
+    background-position: 55% center;
+  }
+}
+
+@media (max-width: 360px) {
+  /* Slightly favour the subject area on the narrowest phones. */
+  body.home-page .hero,
+  .about-hero,
+  body.dm-page section.page-hero,
+  .web-page .page-hero,
+  .software-page .page-hero,
+  .services-page .page-hero,
+  body.site-theme .page-hero {
+    background-position: 62% center !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Admin portfolio uploads can contain logos, text, or portrait artwork. */
+  .admin-portfolio-card img,
+  .admin-portfolio-card video {
+    object-fit: contain;
+    object-position: center;
+    background: #0b1b2d;
+  }
+}
